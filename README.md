@@ -1,2 +1,82 @@
-# -french-shorts-studio
-Automated 3D animation video studio
+# French Shorts Studio
+
+Студия 2D-мультфильмов для французского TikTok на [Remotion](https://www.remotion.dev/).
+Вертикальное видео **1080×1920**, **60 FPS**, французские субтитры, персонажи рисуются кодом (SVG) — никаких платных API.
+
+История целиком описана в одном файле: **`story/story.json`**. Код менять не нужно.
+
+## Быстрый старт
+
+```bash
+npm install
+npm run studio       # предпросмотр в браузере
+npm run render       # → out/video.mp4
+npm run typecheck    # проверка TypeScript
+npm run voiceover    # → out/voiceover/ (script.txt, voiceover.json, subtitles.srt)
+```
+
+В GitHub: **Actions → Render French Short → Run workflow**. Готовый MP4 лежит в артефакте `french-short-video`,
+текст для озвучки и SRT — в артефакте `french-short-script`.
+
+## Структура story.json
+
+```jsonc
+{
+  "meta": { "title": "...", "series": "PARTIE 1", "endCard": "À SUIVRE…", "fps": 60 },   // fps: 50 или 60
+  "characters": { "camille": { "name": "Camille", "color": "#ff9ec0", "hairStyle": "curly", ... } },
+  "scenes": [{
+    "id": "reveil",
+    "background": "bedroom_night",
+    "transition": { "type": "wipe", "dur": 0.35 },
+    "camera":   [{ "t": 0, "zoom": 2.7, "x": 0.13, "y": 0.45 }, { "t": 1.6, "zoom": 1.1, "x": 0.5, "y": 0.5, "dur": 1.4 }],
+    "characters": [{ "character": "camille", "timeline": [
+       { "t": 0,   "x": 0.5, "y": 0.71, "pose": "sit_up", "face": "sleep" },
+       { "t": 1.5, "pose": "surprised", "face": "surprised", "hop": 30 } ] }],
+    "lines":  [{ "speaker": "narrator", "text": "…", "at": 0.6 }, { "speaker": "camille", "text": "…" }],
+    "popups": [{ "text": "3:07", "at": 0.3, "dur": 1.5, "style": "slam" }],
+    "fx": ["vignette", "dust"]
+  }]
+}
+```
+
+* Время `t`, `at`, `dur` — в секундах от начала сцены. Пропущенные поля ключевого кадра наследуются от предыдущего.
+* Если у реплики нет `at`, она идёт сразу после предыдущей; если нет `dur` — длительность оценивается по числу слов.
+  Длина сцены = конец последней реплики + 0,55 с (или `duration`). Реплики не должны перекрываться.
+* При ошибке в JSON сборка остановится с понятным сообщением вида `story.json → scenes[2].characters[0].timeline[1].pose: …`.
+
+Допустимые значения:
+
+| Поле | Значения |
+|---|---|
+| `background` | `bedroom_night`, `hallway`, `street_night`, `bakery_outside`, `bakery_inside` |
+| `pose` (люди) | `idle scared surprised point shrug think hold cheer crouch sneak knead hips run freeze phone wave sad reach sit_up` |
+| `pose` (кот) | `sit stand arch pounce` |
+| `face` | `neutral happy scared surprised shocked angry sad worried sly sleep determined laugh tired` |
+| `hold` | `baguette note key phone flashlight rolling_pin handcuffs` (или `null`) |
+| `loop` | `bounce tremble sway wave knead gesture pace` |
+| `fx` | `vignette rain flour fog sirens flicker fireflies speedlines dust glow_warm` |
+| `transition.type` | `cut fade wipe iris zoom flash slide` |
+| `hairStyle` | `short long curly bun bald spiky` |
+| `topStyle` | `plain stripes apron coat robe uniform` |
+| `accessories` | `glasses mustache beard scarf freckles earrings kepi beanie chef_hat hood` |
+
+`facing`: −1 влево, 0 анфас, 1 вправо (дробные значения — ракурс 3/4). Если персонаж идёт, а `facing` не задан,
+он поворачивается по направлению движения; ходьба/бег анимируются автоматически. Камера: `zoom`, `x`, `y`, `rot` (наклон), `shake`.
+
+## Озвучка (AI или живая)
+
+Движок уже готов к озвучке, но сам голос не синтезирует.
+
+1. `npm run voiceover` — создаёт `out/voiceover/script.txt` (реплики с подсказкой голоса из поля `voice`), `voiceover.json` и `subtitles.srt`.
+2. Озвучьте реплики любым TTS (бесплатные варианты: Piper, edge-tts, Coqui) и положите файлы в `public/audio/` под именами
+   `<id-сцены>_<номер-реплики>.mp3`, например `reveil_0.mp3`.
+3. `npm run voiceover:link` — впишет файлы в `story.json` (`audio`) и подгонит длительность реплик (нужен `ffprobe`).
+4. Запустите рендер — звук воспроизводится в нужный момент, рот персонажа двигается во время реплики.
+
+Фоновая музыка: `"music": { "file": "audio/music.mp3", "volume": 0.2 }` в корне `story.json`.
+
+## Как устроен код
+
+* `src/engine/` — тайминги, камера, субтитры, эффекты, проверка JSON.
+* `src/characters/` — «риг» человека и кота (IK-ноги, автоматическая ходьба, мимика, моргание).
+* `src/backgrounds/` — анимированные фоны (мерцание, огонь печи, звёзды).

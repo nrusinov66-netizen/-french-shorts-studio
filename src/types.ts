@@ -1,0 +1,175 @@
+// Типы формата истории (story/story.json). Все поля, кроме обязательных, имеют значения по умолчанию.
+
+export type HairStyle = "short" | "long" | "curly" | "bun" | "bald" | "spiky";
+export type TopStyle = "plain" | "stripes" | "apron" | "coat" | "robe" | "uniform";
+export type Accessory =
+  | "glasses"
+  | "mustache"
+  | "beard"
+  | "scarf"
+  | "freckles"
+  | "earrings"
+  | "kepi"
+  | "beanie"
+  | "chef_hat"
+  | "hood";
+
+export type CharacterDef = {
+  /** Имя, которое показывается рядом с репликой. */
+  name: string;
+  /** Тип персонажа: человек или кот. */
+  kind?: "human" | "cat";
+  /** Цвет подписи говорящего в субтитрах. */
+  color: string;
+  /** Подсказка для будущей AI-озвучки (используется скриптом scripts/export-script.mjs). */
+  voice?: string;
+  skin?: string;
+  hair?: string;
+  hairStyle?: HairStyle;
+  eyeColor?: string;
+  top?: string;
+  topStyle?: TopStyle;
+  /** Цвет рисунка на одежде (полосы, фартук, пуговицы). */
+  topAccent?: string;
+  longSleeves?: boolean;
+  bottom?: string;
+  shoes?: string;
+  /** Масштаб роста персонажа, 1 = обычный. */
+  height?: number;
+  build?: "slim" | "normal" | "round";
+  accessories?: Accessory[];
+  /** Цвет шерсти (для кота). */
+  fur?: string;
+  furAccent?: string;
+};
+
+export type FaceName =
+  | "neutral" | "happy" | "scared" | "surprised" | "shocked" | "angry"
+  | "sad" | "worried" | "sly" | "sleep" | "determined" | "laugh" | "tired";
+
+export type PoseName =
+  | "idle" | "scared" | "surprised" | "point" | "shrug" | "think" | "hold"
+  | "cheer" | "crouch" | "sneak" | "knead" | "hips" | "run" | "freeze"
+  | "phone" | "wave" | "sad" | "reach" | "sit_up"
+  // позы кота
+  | "sit" | "stand" | "arch" | "pounce";
+
+export type HeldItem = "baguette" | "note" | "key" | "phone" | "flashlight" | "rolling_pin" | "handcuffs";
+
+export type LoopName = "none" | "bounce" | "tremble" | "sway" | "wave" | "knead" | "gesture" | "pace";
+
+export type Keyframe = {
+  /** Время в секундах от начала сцены. */
+  t: number;
+  /** Положение по горизонтали (0..1 ширины кадра). */
+  x?: number;
+  /** Положение ног по вертикали (0..1 высоты кадра). */
+  y?: number;
+  scale?: number;
+  /** -1 = смотрит влево, 0 = анфас, 1 = вправо (дробные = ракурс 3/4). */
+  facing?: number;
+  pose?: PoseName;
+  face?: FaceName;
+  /** Предмет в правой руке или null, чтобы убрать. */
+  hold?: HeldItem | null;
+  hood?: boolean;
+  /** Видимость персонажа. */
+  visible?: boolean;
+  /** Длительность перехода к этому ключу, сек. */
+  dur?: number;
+  loop?: LoopName;
+  /** Наклон всего персонажа в градусах. */
+  rot?: number;
+  /** Добавляет «прыжок» (px) в середине перехода. */
+  hop?: number;
+};
+
+export type SceneCharacter = {
+  /** Ключ из словаря characters. */
+  character: string;
+  /** Уникальное имя на сцене (по умолчанию = character). */
+  id?: string;
+  timeline: Keyframe[];
+};
+
+export type LineDef = {
+  /** Ключ персонажа или "narrator". */
+  speaker: string;
+  text: string;
+  /** Начало внутри сцены, сек. Если не указано — сразу после предыдущей реплики. */
+  at?: number;
+  /** Длительность, сек. Если не указано — оценивается по числу слов. */
+  dur?: number;
+  /** Подпись говорящего вместо имени персонажа (например «???» до раскрытия). */
+  label?: string;
+  /** Файл озвучки в public/ (например "audio/s1_l1.mp3"). Необязательно. */
+  audio?: string;
+};
+
+export type CameraKey = {
+  t: number;
+  /** 1 = весь кадр, 2 = крупный план. */
+  zoom?: number;
+  /** Точка, на которую смотрит камера (0..1). */
+  x?: number;
+  y?: number;
+  /** Поворот камеры в градусах («голландский угол»). */
+  rot?: number;
+  dur?: number;
+  shake?: number;
+};
+
+export type FxName =
+  | "vignette" | "rain" | "flour" | "fog" | "sirens" | "flicker" | "fireflies"
+  | "speedlines" | "dust" | "glow_warm";
+
+export type PopupDef = {
+  text: string;
+  at: number;
+  dur: number;
+  /** Позиция по вертикали 0..1. */
+  y?: number;
+  color?: string;
+  size?: number;
+  rot?: number;
+  style?: "pop" | "slam" | "shake";
+};
+
+export type TransitionDef = {
+  type: "cut" | "fade" | "wipe" | "iris" | "zoom" | "flash" | "slide";
+  dur?: number;
+};
+
+export type BackgroundName =
+  | "bedroom_night" | "hallway" | "street_night" | "bakery_outside" | "bakery_inside";
+
+export type SceneDef = {
+  id: string;
+  background: BackgroundName;
+  /** Цветовой фильтр поверх сцены. */
+  tint?: { color: string; opacity: number };
+  duration?: number;
+  transition?: TransitionDef;
+  camera?: CameraKey[];
+  characters: SceneCharacter[];
+  lines: LineDef[];
+  fx?: FxName[];
+  popups?: PopupDef[];
+};
+
+export type StoryMeta = {
+  title: string;
+  series?: string;
+  /** Текст финальной плашки, например «À suivre… Partie 2». */
+  endCard?: string;
+  endCardDuration?: number;
+  fps?: number;
+};
+
+export type StoryData = {
+  meta: StoryMeta;
+  characters: Record<string, CharacterDef>;
+  scenes: SceneDef[];
+  /** Фоновая музыка из public/ (необязательно) и громкость 0..1. */
+  music?: { file: string; volume?: number };
+};

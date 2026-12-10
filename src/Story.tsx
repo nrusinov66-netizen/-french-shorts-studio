@@ -1,0 +1,129 @@
+import React, { useMemo } from "react";
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { story } from "./storyData";
+import { resolveStory, type ResolvedScene } from "./engine/timing";
+import { SceneView } from "./engine/SceneView";
+import { clamp, easeInOut, easeOutBack } from "./engine/anim";
+
+const Transitioned: React.FC<{ scene: ResolvedScene; children: React.ReactNode }> = ({ scene, children }) => {
+  const frame = useCurrentFrame();
+  const type = scene.def.transition?.type ?? "cut";
+  const n = scene.transitionFrames;
+  if (n === 0 || frame >= n) return <AbsoluteFill>{children}</AbsoluteFill>;
+  const p = easeInOut(frame / n);
+  const style: React.CSSProperties = {};
+  switch (type) {
+    case "fade":
+      style.opacity = p;
+      break;
+    case "wipe":
+      style.clipPath = `inset(0 ${((1 - p) * 100).toFixed(2)}% 0 0)`;
+      break;
+    case "iris":
+      style.clipPath = `circle(${(p * 90).toFixed(2)}% at 50% 55%)`;
+      break;
+    case "zoom":
+      style.opacity = clamp(p * 1.6);
+      style.transform = `scale(${1.35 - 0.35 * p})`;
+      break;
+    case "slide":
+      style.transform = `translateX(${((1 - p) * 100).toFixed(2)}%)`;
+      break;
+    default:
+      break;
+  }
+  return (
+    <AbsoluteFill style={style}>
+      {children}
+      {type === "flash" && <AbsoluteFill style={{ background: "#fff", opacity: 1 - p }} />}
+    </AbsoluteFill>
+  );
+};
+
+const EndCard: React.FC<{ text: string }> = ({ text }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  const pop = easeOutBack(clamp(t / 0.5), 1.8);
+  return (
+    <AbsoluteFill style={{ background: "linear-gradient(180deg,#14143a,#3a1f4f)", alignItems: "center", justifyContent: "center" }}>
+      <div
+        style={{
+          fontFamily: "'Arial Black', Impact, 'DejaVu Sans', sans-serif",
+          fontWeight: 900,
+          fontSize: 130,
+          textAlign: "center",
+          color: "#ffe14a",
+          WebkitTextStroke: "16px #0b0b14",
+          paintOrder: "stroke fill",
+          transform: `scale(${0.4 + 0.6 * pop}) rotate(${Math.sin(t * 3) * 2}deg)`,
+          padding: 60,
+          whiteSpace: "pre-line",
+        }}
+      >
+        {text}
+      </div>
+      <div style={{ position: "absolute", bottom: 360, fontSize: 90, color: "#fff", opacity: 0.5 + 0.5 * Math.abs(Math.sin(t * 4)), transform: `translateY(${Math.sin(t * 6) * 14}px)` }}>
+        ▼
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+export const Story: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const resolved = useMemo(() => resolveStory(story), []);
+  const progress = clamp(frame / Math.max(1, durationInFrames - 1));
+
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      {resolved.scenes.map((s) => (
+        <Sequence key={s.def.id} from={s.startFrame} durationInFrames={s.frames + s.tailFrames}>
+          <Transitioned scene={s}>
+            <SceneView scene={s} story={story} />
+          </Transitioned>
+        </Sequence>
+      ))}
+      {resolved.scenes.flatMap((s) =>
+        s.lines
+          .filter((l) => l.audio)
+          .map((l) => (
+            <Sequence key={`${s.def.id}-a${l.index}`} from={s.startFrame + Math.round(l.start * fps)}>
+              <Audio src={staticFile(l.audio as string)} />
+            </Sequence>
+          )),
+      )}
+      {story.music && <Audio src={staticFile(story.music.file)} volume={story.music.volume ?? 0.25} loop />}
+      {resolved.endCardFrames > 0 && story.meta.endCard && (
+        <Sequence from={resolved.storyFrames} durationInFrames={resolved.endCardFrames}>
+          <EndCard text={story.meta.endCard} />
+        </Sequence>
+      )}
+      {/* верхняя полоса прогресса и бейдж серии */}
+      <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: 12, background: "rgba(0,0,0,.45)" }}>
+        <div style={{ width: `${progress * 100}%`, height: "100%", background: "#ffe14a" }} />
+      </div>
+      {story.meta.series && (
+        <div
+          style={{
+            position: "absolute",
+            left: 40,
+            top: 60,
+            padding: "6px 24px",
+            borderRadius: 30,
+            background: "#ffe14a",
+            border: "5px solid #0b0b14",
+            color: "#0b0b14",
+            fontFamily: "'Arial Black', Impact, 'DejaVu Sans', sans-serif",
+            fontWeight: 900,
+            fontSize: 36,
+            opacity: 1 - clamp((frame / fps - 3) / 0.5),
+          }}
+        >
+          {story.meta.series}
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};

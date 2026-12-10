@@ -4,7 +4,10 @@
   "private": true,
   "scripts": {
     "render": "remotion render src/index.tsx Main out/video.mp4",
-    "studio": "remotion studio src/index.tsx"
+    "studio": "remotion studio src/index.tsx",
+    "typecheck": "tsc --noEmit",
+    "voiceover": "node scripts/export-script.mjs",
+    "voiceover:link": "node scripts/export-script.mjs --link"
   },
   "dependencies": {
     "@remotion/cli": "4.0.309",
