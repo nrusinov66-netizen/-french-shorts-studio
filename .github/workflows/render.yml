@@ -7,9 +7,28 @@ permissions:
   contents: read
 
 jobs:
+  # Проверка типов идёт отдельно и не блокирует рендер.
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: TypeScript check
+        run: npm run typecheck
+
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 120
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -30,5 +49,16 @@ jobs:
         with:
           name: french-short-video
           path: out/video.mp4
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Export voice-over script and subtitles
+        run: npm run voiceover
+
+      - name: Upload voice-over script
+        uses: actions/upload-artifact@v4
+        with:
+          name: french-short-script
+          path: out/voiceover/
           if-no-files-found: error
           retention-days: 7

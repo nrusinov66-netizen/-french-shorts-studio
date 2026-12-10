@@ -1,0 +1,17 @@
+import React from "react";
+import type { BackgroundName } from "../types";
+import type { BgProps } from "./shared";
+import { BedroomBack, BedroomFront } from "./bedroom";
+import { HallwayBack, HallwayFront } from "./hallway";
+import { StreetBack } from "./street";
+import { BakeryInsideBack, BakeryInsideFront, BakeryOutsideBack } from "./bakery";
+
+type Layers = { Back: React.FC<BgProps>; Front?: React.FC<BgProps> };
+
+export const BACKGROUND_LAYERS: Record<BackgroundName, Layers> = {
+  bedroom_night: { Back: BedroomBack, Front: BedroomFront },
+  hallway: { Back: HallwayBack, Front: HallwayFront },
+  street_night: { Back: StreetBack },
+  bakery_outside: { Back: BakeryOutsideBack },
+  bakery_inside: { Back: BakeryInsideBack, Front: BakeryInsideFront },
+};
