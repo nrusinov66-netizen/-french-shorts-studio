@@ -4,6 +4,7 @@ import { story } from "./storyData";
 import { resolveStory, type ResolvedScene } from "./engine/timing";
 import { SceneView } from "./engine/SceneView";
 import { clamp, easeInOut, easeOutBack } from "./engine/anim";
+import type { SfxName } from "./types";
 
 const Transitioned: React.FC<{ scene: ResolvedScene; children: React.ReactNode }> = ({ scene, children }) => {
   const frame = useCurrentFrame();
@@ -70,10 +71,33 @@ const EndCard: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
+type SfxCue = { frame: number; name: SfxName; volume: number };
+
+/** Собирает все звуковые эффекты: переходы, титры и явные `sfx` из story.json. */
+function collectSfx(scenes: ResolvedScene[], fps: number, auto: boolean): SfxCue[] {
+  const cues: SfxCue[] = [];
+  for (const s of scenes) {
+    const at = (sec: number) => s.startFrame + Math.round(sec * fps);
+    if (auto) {
+      const t = s.def.transition?.type;
+      if (s.index > 0 && t && t !== "cut") {
+        if (t === "flash") cues.push({ frame: s.startFrame, name: "impact", volume: 0.55 });
+        else if (t !== "fade") cues.push({ frame: s.startFrame, name: "whoosh", volume: 0.5 });
+      }
+      for (const p of s.def.popups ?? []) {
+        cues.push({ frame: at(p.at), name: p.style === "slam" ? "impact" : "pop", volume: p.style === "slam" ? 0.7 : 0.5 });
+      }
+    }
+    for (const e of s.def.sfx ?? []) cues.push({ frame: at(e.at), name: e.name, volume: e.volume ?? 0.6 });
+  }
+  return cues;
+}
+
 export const Story: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const resolved = useMemo(() => resolveStory(story), []);
+  const sfxCues = useMemo(() => collectSfx(resolved.scenes, fps, story.meta.autoSfx !== false), [resolved, fps]);
   const progress = clamp(frame / Math.max(1, durationInFrames - 1));
 
   return (
@@ -94,6 +118,11 @@ export const Story: React.FC = () => {
             </Sequence>
           )),
       )}
+      {sfxCues.map((c, i) => (
+        <Sequence key={`sfx-${i}`} from={Math.max(0, c.frame)}>
+          <Audio src={staticFile(`sfx/${c.name}.wav`)} volume={c.volume} />
+        </Sequence>
+      ))}
       {story.music && <Audio src={staticFile(story.music.file)} volume={story.music.volume ?? 0.25} loop />}
       {resolved.endCardFrames > 0 && story.meta.endCard && (
         <Sequence from={resolved.storyFrames} durationInFrames={resolved.endCardFrames}>

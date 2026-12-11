@@ -52,6 +52,31 @@ if (link) {
       }
     });
   }
+  // Реплики стали длиннее/короче — разводим перекрытия и сдвигаем привязанные к времени ключи сцены.
+  const r2 = (x) => Math.round(x * 100) / 100;
+  for (const scene of story.scenes) {
+    let delta = 0;
+    let prevEnd = 0;
+    const marks = [];
+    for (const l of linesOf(scene).map((x) => ({ ...x }))) {
+      const orig = scene.lines[l.index];
+      const old = l.start;
+      let start = old + delta;
+      if (start < prevEnd + GAP) {
+        delta += prevEnd + GAP - start;
+        start = prevEnd + GAP;
+      }
+      marks.push([old, delta]);
+      orig.at = r2(start);
+      prevEnd = start + l.dur;
+    }
+    const shift = (t) => r2(t + marks.reduce((d, [o, dd]) => (t >= o - 1e-9 ? dd : d), 0));
+    for (const c of scene.characters) for (const k of c.timeline) k.t = shift(k.t);
+    for (const k of scene.camera ?? []) k.t = shift(k.t);
+    for (const p of scene.popups ?? []) p.at = shift(p.at);
+    for (const e of scene.sfx ?? []) e.at = shift(e.at);
+    if (scene.duration) scene.duration = r2(scene.duration + delta);
+  }
   writeFileSync(storyPath, JSON.stringify(story, null, 2) + "\n");
   console.log(`Подключено файлов озвучки: ${linked}`);
 }

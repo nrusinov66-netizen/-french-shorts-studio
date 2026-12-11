@@ -73,6 +73,24 @@ npm run voiceover    # → out/voiceover/ (script.txt, voiceover.json, subtitles
 3. `npm run voiceover:link` — впишет файлы в `story.json` (`audio`) и подгонит длительность реплик (нужен `ffprobe`).
 4. Запустите рендер — звук воспроизводится в нужный момент, рот персонажа двигается во время реплики.
 
+### Автоозвучка через ElevenLabs
+
+В `story.json` уже прописаны голоса: рассказчик — `Martin Dupont – Thriller Narrator` (`meta.narratorVoiceId`), у остальных
+персонажей свои `voiceId`. Реплика с `"tts": false` не озвучивается.
+
+1. GitHub → Settings → Secrets and variables → Actions → **New repository secret**: `ELEVENLABS_API_KEY` (ключ из ElevenLabs → Developers → API keys).
+2. Actions → Render French Short → Run workflow → включите галочку **voice**.
+3. Раннер сам сгенерирует mp3, подгонит тайминги реплик под длину аудио и запишет голос в видео.
+   Уже существующие файлы в `public/audio/` повторно не генерируются (кредиты не тратятся).
+
+Локально: `ELEVENLABS_API_KEY=... npm run voice:generate`. Модель по умолчанию `eleven_multilingual_v2` (меняется переменной `ELEVEN_MODEL`).
+
+### Звуковые эффекты
+
+`npm run sfx` создаёт WAV-файлы в `public/sfx` (whoosh, impact, riser, pop, sting, heartbeat, creak, ding, steps, siren) без внешних сервисов.
+Автоматически звучат: переходы (`whoosh`, для `flash` — `impact`) и титры (`slam` → `impact`, остальные → `pop`); отключить: `meta.autoSfx: false`.
+Свои звуки — массив `sfx` в сцене: `{ "name": "creak", "at": 7.7, "volume": 0.6 }`.
+
 Фоновая музыка: `"music": { "file": "audio/music.mp3", "volume": 0.2 }` в корне `story.json`.
 
 ## Как устроен код

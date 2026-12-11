@@ -19,6 +19,8 @@ export type CharacterDef = {
   name: string;
   /** Тип персонажа: человек или кот. */
   kind?: "human" | "cat";
+  /** ID голоса ElevenLabs для автоозвучки (npm run voice:generate). */
+  voiceId?: string;
   /** Цвет подписи говорящего в субтитрах. */
   color: string;
   /** Подсказка для будущей AI-озвучки (используется скриптом scripts/export-script.mjs). */
@@ -102,6 +104,8 @@ export type LineDef = {
   dur?: number;
   /** Подпись говорящего вместо имени персонажа (например «???» до раскрытия). */
   label?: string;
+  /** false — не озвучивать через TTS (например, «Miaou !»). */
+  tts?: boolean;
   /** Файл озвучки в public/ (например "audio/s1_l1.mp3"). Необязательно. */
   audio?: string;
 };
@@ -143,6 +147,16 @@ export type TransitionDef = {
 export type BackgroundName =
   | "bedroom_night" | "hallway" | "street_night" | "bakery_outside" | "bakery_inside";
 
+export type SfxName =
+  | "whoosh" | "impact" | "riser" | "pop" | "sting" | "heartbeat" | "creak" | "ding" | "steps" | "siren";
+
+export type SfxEvent = {
+  name: SfxName;
+  /** Время внутри сцены, сек. */
+  at: number;
+  volume?: number;
+};
+
 export type SceneDef = {
   id: string;
   background: BackgroundName;
@@ -155,6 +169,8 @@ export type SceneDef = {
   lines: LineDef[];
   fx?: FxName[];
   popups?: PopupDef[];
+  /** Звуковые эффекты сцены (файлы public/sfx, создаются npm run sfx). */
+  sfx?: SfxEvent[];
 };
 
 export type StoryMeta = {
@@ -164,6 +180,10 @@ export type StoryMeta = {
   endCard?: string;
   endCardDuration?: number;
   fps?: number;
+  /** ID голоса рассказчика ElevenLabs. */
+  narratorVoiceId?: string;
+  /** false — отключить автоматические звуки переходов и титров. */
+  autoSfx?: boolean;
 };
 
 export type StoryData = {

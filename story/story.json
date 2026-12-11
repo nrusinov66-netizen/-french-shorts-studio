@@ -4,7 +4,8 @@
     "series": "PARTIE 1",
     "endCard": "À SUIVRE…\nPARTIE 2",
     "endCardDuration": 3,
-    "fps": 60
+    "fps": 60,
+    "narratorVoiceId": "wyZnrAs18zdIj8UgFSV8"
   },
   "characters": {
     "camille": {
@@ -24,7 +25,8 @@
       "height": 0.96,
       "accessories": [
         "freckles"
-      ]
+      ],
+      "voiceId": "Ks54DzNvjcJBeuNFg97e"
     },
     "gaston": {
       "name": "Gaston",
@@ -44,7 +46,8 @@
         "mustache",
         "glasses",
         "hood"
-      ]
+      ],
+      "voiceId": "fbG3vSol1gca9q1gLOwR"
     },
     "odette": {
       "name": "Mamie Odette",
@@ -65,7 +68,8 @@
         "glasses",
         "earrings",
         "hood"
-      ]
+      ],
+      "voiceId": "HlwEtSUp6DC4PIOmS3NR"
     },
     "marchand": {
       "name": "Inspecteur Marchand",
@@ -84,7 +88,8 @@
       "accessories": [
         "mustache",
         "kepi"
-      ]
+      ],
+      "voiceId": "dA8FBAV3PyQ1kS8tHqyE"
     },
     "biscotte": {
       "name": "Biscotte",
@@ -182,6 +187,13 @@
           "speaker": "camille",
           "text": "Et ce soir… j'ai entendu des pas.",
           "at": 6.58
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 1.6,
+          "volume": 0.5
         }
       ]
     },
@@ -288,6 +300,13 @@
           "speaker": "camille",
           "text": "Qui ça, ils ?!",
           "at": 8.24
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "at": 0.4,
+          "volume": 0.35
         }
       ]
     },
@@ -514,6 +533,13 @@
           "text": "Par instinct, j'ai lancé l'enregistrement de mon téléphone.",
           "at": 9.02
         }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 8.2,
+          "volume": 0.55
+        }
       ]
     },
     {
@@ -672,7 +698,25 @@
           "speaker": "biscotte",
           "text": "Miaou !",
           "at": 8.56,
-          "dur": 1.2
+          "dur": 1.2,
+          "tts": false
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "at": 0.4,
+          "volume": 0.4
+        },
+        {
+          "name": "steps",
+          "at": 1.6,
+          "volume": 0.4
+        },
+        {
+          "name": "steps",
+          "at": 2.8,
+          "volume": 0.4
         }
       ]
     },
@@ -762,6 +806,13 @@
           "at": 7.2,
           "dur": 1.6
         }
+      ],
+      "sfx": [
+        {
+          "name": "creak",
+          "at": 7.7,
+          "volume": 0.6
+        }
       ]
     },
     {
@@ -849,6 +900,13 @@
           "speaker": "camille",
           "text": "Qui… qui êtes-vous ?!",
           "at": 5.9
+        }
+      ],
+      "sfx": [
+        {
+          "name": "riser",
+          "at": 4.1,
+          "volume": 0.5
         }
       ]
     },
@@ -1088,6 +1146,13 @@
           "text": "Gaston… après vingt ans.",
           "at": 5.66
         }
+      ],
+      "sfx": [
+        {
+          "name": "sting",
+          "at": 1.9,
+          "volume": 0.55
+        }
       ]
     },
     {
@@ -1196,6 +1261,13 @@
           "at": 3.5,
           "dur": 1.4
         }
+      ],
+      "sfx": [
+        {
+          "name": "sting",
+          "at": 3.4,
+          "volume": 0.5
+        }
       ]
     },
     {
@@ -1282,6 +1354,13 @@
           "speaker": "gaston",
           "text": "Vingt ans… pour une simple recette !",
           "at": 4.26
+        }
+      ],
+      "sfx": [
+        {
+          "name": "siren",
+          "at": 0,
+          "volume": 0.3
         }
       ]
     },
@@ -1427,6 +1506,13 @@
           "text": "Et l'écriture… c'était la mienne.",
           "at": 11.6,
           "dur": 2.6
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 7.6,
+          "volume": 0.5
         }
       ]
     }
