@@ -75,8 +75,10 @@ npm run voiceover    # → out/voiceover/ (script.txt, voiceover.json, subtitles
 
 ### Автоозвучка через ElevenLabs
 
-В `story.json` уже прописаны голоса: рассказчик — `Martin Dupont – Thriller Narrator` (`meta.narratorVoiceId`), у остальных
-персонажей свои `voiceId`. Реплика с `"tts": false` не озвучивается.
+В `story.json` прописаны голоса категории **premade** (Default voices) — только они доступны через API на бесплатном тарифе:
+рассказчик — Brian (`meta.narratorVoiceId`), Camille — Jessica, Gaston — Charlie, Odette — Lily, Marchand — Eric.
+Французский текст читает `eleven_multilingual_v2`. Голоса из Voice Library на free-плане дают ошибку 402.
+Реплика с `"tts": false` не озвучивается.
 
 1. GitHub → Settings → Secrets and variables → Actions → **New repository secret**: `ELEVENLABS_API_KEY` (ключ из ElevenLabs → Developers → API keys).
 2. Actions → Render French Short → Run workflow → включите галочку **voice**.

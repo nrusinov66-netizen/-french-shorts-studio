@@ -5,7 +5,7 @@
     "endCard": "À SUIVRE…\nPARTIE 2",
     "endCardDuration": 3,
     "fps": 60,
-    "narratorVoiceId": "wyZnrAs18zdIj8UgFSV8"
+    "narratorVoiceId": "nPczCjzI2devNBz1zQrb"
   },
   "characters": {
     "camille": {
@@ -26,7 +26,7 @@
       "accessories": [
         "freckles"
       ],
-      "voiceId": "Ks54DzNvjcJBeuNFg97e"
+      "voiceId": "cgSgspJ2msm6clMCkdW9"
     },
     "gaston": {
       "name": "Gaston",
@@ -47,7 +47,7 @@
         "glasses",
         "hood"
       ],
-      "voiceId": "fbG3vSol1gca9q1gLOwR"
+      "voiceId": "IKne3meq5aSn9XLyUdCD"
     },
     "odette": {
       "name": "Mamie Odette",
@@ -69,7 +69,7 @@
         "earrings",
         "hood"
       ],
-      "voiceId": "HlwEtSUp6DC4PIOmS3NR"
+      "voiceId": "pFZP5JQG7iQjIQuC4Bku"
     },
     "marchand": {
       "name": "Inspecteur Marchand",
@@ -89,7 +89,7 @@
         "mustache",
         "kepi"
       ],
-      "voiceId": "dA8FBAV3PyQ1kS8tHqyE"
+      "voiceId": "cjVigY5qzO86Huf0OWal"
     },
     "biscotte": {
       "name": "Biscotte",

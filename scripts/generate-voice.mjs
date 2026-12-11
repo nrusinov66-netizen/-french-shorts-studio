@@ -42,13 +42,15 @@ for (const scene of story.scenes) {
       skipped++;
       continue;
     }
-    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
+    const res = await fetch(`${process.env.ELEVEN_API_BASE || "https://api.elevenlabs.io"}/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
       method: "POST",
       headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: "audio/mpeg" },
       body: JSON.stringify({ text: clean(line.text), model_id: model, voice_settings: settings(line.speaker) }),
     });
     if (!res.ok) {
       console.error(`ElevenLabs ${res.status} для ${scene.id}[${i}]: ${(await res.text()).slice(0, 300)}`);
+      if (res.status === 402)
+        console.error("Голос из Voice Library недоступен на бесплатном тарифе. Укажите в story.json голос категории premade (Default voices) из вашего аккаунта.");
       process.exit(1);
     }
     writeFileSync(file, Buffer.from(await res.arrayBuffer()));
