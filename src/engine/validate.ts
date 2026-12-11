@@ -20,6 +20,7 @@ export const ACCESSORIES = [
 ];
 export const HAIR_STYLES = ["short", "long", "curly", "bun", "bald", "spiky"];
 export const TOP_STYLES = ["plain", "stripes", "apron", "coat", "robe", "uniform"];
+export const SFX = ["whoosh", "impact", "riser", "pop", "sting", "heartbeat", "creak", "ding", "steps", "siren"];
 export const TRANSITIONS = ["cut", "fade", "wipe", "iris", "zoom", "flash", "slide"];
 
 type Obj = Record<string, unknown>;
@@ -127,6 +128,15 @@ export function parseStory(raw: unknown): StoryData {
         if (!isObj(k)) return fail(`${p}.camera[${ki}]`, "ожидался объект");
         num(`${p}.camera[${ki}].t`, k.t, 0, 600);
         if (k.zoom !== undefined) num(`${p}.camera[${ki}].zoom`, k.zoom, 0.8, 4);
+      });
+    }
+    if (scene.sfx !== undefined) {
+      if (!Array.isArray(scene.sfx)) fail(`${p}.sfx`, "ожидался массив");
+      (scene.sfx as unknown[]).forEach((e, ei) => {
+        if (!isObj(e)) return fail(`${p}.sfx[${ei}]`, "ожидался объект");
+        oneOf(`${p}.sfx[${ei}].name`, e.name, SFX);
+        num(`${p}.sfx[${ei}].at`, e.at, 0, 600);
+        if (e.volume !== undefined) num(`${p}.sfx[${ei}].volume`, e.volume, 0, 1);
       });
     }
     if (scene.fx !== undefined) {
