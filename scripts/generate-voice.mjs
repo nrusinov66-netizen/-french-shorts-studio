@@ -45,7 +45,7 @@ for (const scene of story.scenes) {
     const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
       method: "POST",
       headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: "audio/mpeg" },
-      body: JSON.stringify({ text: clean(line.text), model_id: model, language_code: "fr", voice_settings: settings(line.speaker) }),
+      body: JSON.stringify({ text: clean(line.text), model_id: model, voice_settings: settings(line.speaker) }),
     });
     if (!res.ok) {
       console.error(`ElevenLabs ${res.status} для ${scene.id}[${i}]: ${(await res.text()).slice(0, 300)}`);

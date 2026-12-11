@@ -83,6 +83,7 @@ if (link) {
 
 let t = 0;
 const items = [];
+const cues = { fps, voice: [], sfx: [], totalSec: 0 };
 for (const scene of story.scenes) {
   const lines = linesOf(scene);
   const end = lines.reduce((m, l) => Math.max(m, l.start + l.dur), 0);
@@ -100,8 +101,14 @@ for (const scene of story.scenes) {
       audioFile: `public/audio/${scene.id}_${l.index}.mp3`,
     });
   }
+  for (const l of lines) {
+    const file = `public/audio/${scene.id}_${l.index}.mp3`;
+    if (existsSync(join(root, file))) cues.voice.push({ file, start: t + l.start, end: t + l.start + l.dur });
+  }
+  for (const e of scene.sfx ?? []) cues.sfx.push({ name: e.name, scene: scene.id, t: t + e.at });
   t += Math.round(sceneDur * fps) / fps;
 }
+cues.totalSec = t;
 
 const ts = (sec) => {
   const ms = Math.round(sec * 1000);
@@ -112,6 +119,7 @@ const ts = (sec) => {
 const out = join(root, "out", "voiceover");
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "voiceover.json"), JSON.stringify(items, null, 2));
+writeFileSync(join(out, "cues.json"), JSON.stringify(cues, null, 2));
 writeFileSync(
   join(out, "script.txt"),
   items.map((i) => `[${i.scene} #${i.index}] ${i.speaker.toUpperCase()} (${i.voice})\n${i.text}\n→ ${i.audioFile}\n`).join("\n"),

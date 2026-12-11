@@ -54,6 +54,9 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm run voice:generate
 
+      - name: Generate sound effects
+        run: npm run sfx
+
       - name: Render MP4
         run: npm run render
 
@@ -75,3 +78,9 @@ jobs:
           path: out/voiceover/
           if-no-files-found: error
           retention-days: 7
+
+      # Проверка звука в готовом MP4 идёт после выгрузки артефактов: даже если она упадёт, видео не потеряется.
+      - name: Verify audio in final MP4
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          node scripts/verify-audio.mjs out/video.mp4

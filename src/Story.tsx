@@ -93,11 +93,36 @@ function collectSfx(scenes: ResolvedScene[], fps: number, auto: boolean): SfxCue
   return cues;
 }
 
+/** Интервалы (в кадрах), когда звучит озвучка, — на них приглушаются эффекты и музыка. */
+function voiceWindows(scenes: ResolvedScene[], fps: number): Array<[number, number]> {
+  const out: Array<[number, number]> = [];
+  for (const s of scenes) {
+    for (const l of s.lines) {
+      if (l.audio) out.push([s.startFrame + Math.round(l.start * fps), s.startFrame + Math.round(l.end * fps)]);
+    }
+  }
+  return out;
+}
+
+const DUCK = 0.4; // во время голоса эффекты и музыка тише в 2,5 раза
+const makeDuck = (windows: Array<[number, number]>, fps: number) => {
+  const ramp = Math.max(1, Math.round(fps * 0.12));
+  return (abs: number): number => {
+    let factor = 1;
+    for (const [a, b] of windows) {
+      const r = abs < a ? clamp((a - abs) / ramp) : abs > b ? clamp((abs - b) / ramp) : 0;
+      factor = Math.min(factor, DUCK + (1 - DUCK) * r);
+    }
+    return factor;
+  };
+};
+
 export const Story: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const resolved = useMemo(() => resolveStory(story), []);
   const sfxCues = useMemo(() => collectSfx(resolved.scenes, fps, story.meta.autoSfx !== false), [resolved, fps]);
+  const duck = useMemo(() => makeDuck(voiceWindows(resolved.scenes, fps), fps), [resolved, fps]);
   const progress = clamp(frame / Math.max(1, durationInFrames - 1));
 
   return (
@@ -120,10 +145,10 @@ export const Story: React.FC = () => {
       )}
       {sfxCues.map((c, i) => (
         <Sequence key={`sfx-${i}`} from={Math.max(0, c.frame)}>
-          <Audio src={staticFile(`sfx/${c.name}.wav`)} volume={c.volume} />
+          <Audio src={staticFile(`sfx/${c.name}.wav`)} volume={(f) => c.volume * duck(c.frame + f)} />
         </Sequence>
       ))}
-      {story.music && <Audio src={staticFile(story.music.file)} volume={story.music.volume ?? 0.25} loop />}
+      {story.music && <Audio src={staticFile(story.music.file)} volume={(f) => (story.music?.volume ?? 0.25) * duck(f)} loop />}
       {resolved.endCardFrames > 0 && story.meta.endCard && (
         <Sequence from={resolved.storyFrames} durationInFrames={resolved.endCardFrames}>
           <EndCard text={story.meta.endCard} />
