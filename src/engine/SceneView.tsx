@@ -70,12 +70,18 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
     { zoom: 1.06, x: 0.5, y: 0.5, rot: 0, shake: 0 },
   ) as unknown as CamFull[];
   const cam = cameraAt(camKeys, time);
-  const drift = Math.sin(time * 0.6) * 0.012;
-  const zoom = Math.max(1, cam.zoom + drift) * (1 + Math.abs(cam.rot) * 0.018);
+  // Камера никогда не стоит: медленный наезд на всю сцену + «ручная» дрожь, сильнее в напряжённых сценах.
+  const sceneSec = Math.max(1, scene.frames / fps);
+  const tens = def.tension ?? 0.3;
+  const push = 1 + 0.055 * easeInOut(clamp(time / sceneSec));
+  const hx = Math.sin(time * 0.9) * 0.0045 + Math.sin(time * 2.3 + 1) * 0.0024;
+  const hy = Math.cos(time * 0.8) * 0.0035 + Math.sin(time * 2.9 + 2) * 0.002;
+  const roll = Math.sin(time * 0.7) * (0.12 + tens * 0.35);
+  const zoom = Math.max(1, cam.zoom * push + Math.sin(time * 0.6) * 0.012) * (1 + Math.abs(cam.rot + roll) * 0.018);
   const halfW = 0.5 / zoom;
   const halfH = 0.5 / zoom;
-  const fxPos = clamp(cam.x + Math.sin(time * 0.45) * 0.004, halfW, 1 - halfW);
-  const fyPos = clamp(cam.y + Math.cos(time * 0.4) * 0.003, halfH, 1 - halfH);
+  const fxPos = clamp(cam.x + hx, halfW, 1 - halfW);
+  const fyPos = clamp(cam.y + hy, halfH, 1 - halfH);
   const shakeAmt = cam.shake * 18;
   const sh = Math.floor(time * 30);
   const shx = (hash(sh) - 0.5) * 2 * shakeAmt;
@@ -85,10 +91,11 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
     const cdef = story.characters[sc.character];
     const keys = buildKeys(sc.timeline, cdef.kind === "cat");
     const line = scene.lines.find((l) => l.speaker === sc.character && time >= l.start - 0.03 && time <= l.end);
+    const others = scene.lines.some((l) => l.speaker !== sc.character && l.speaker !== "narrator" && time >= l.start && time <= l.end);
     const speaking = line ? clamp(Math.min((time - line.start + 0.03) / 0.1, (line.end - time) / 0.1 + 0.2)) : 0;
     const seg = findSegment(keys, time, 0.4);
     const yNow = lerp(seg.a.y, seg.b.y, easeInOut(seg.raw));
-    return { sc, cdef, keys, speaking, yNow, seed: i * 7 + sc.character.length * 3, id: sc.id ?? sc.character };
+    return { sc, cdef, keys, speaking, listening: others && !line ? 1 : 0, yNow, seed: i * 7 + sc.character.length * 3, id: sc.id ?? sc.character };
   });
   actors.sort((a, b) => a.yNow - b.yNow);
 
@@ -104,7 +111,7 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
           width: WORLD_W,
           height: WORLD_H,
           transformOrigin: "0 0",
-          transform: `translate(${WORLD_W / 2 + shx}px, ${WORLD_H / 2 + shy}px) rotate(${cam.rot}deg) scale(${zoom}) translate(${-fxPos * WORLD_W}px, ${-fyPos * WORLD_H}px)`,
+          transform: `translate(${WORLD_W / 2 + shx}px, ${WORLD_H / 2 + shy}px) rotate(${cam.rot + roll}deg) scale(${zoom}) translate(${-fxPos * WORLD_W}px, ${-fyPos * WORLD_H}px)`,
         }}
       >
         <svg width={WORLD_W} height={WORLD_H} viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} style={{ position: "absolute", left: 0, top: 0 }}>
@@ -117,6 +124,7 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
               uid={`${def.id}-${a.id}`}
               time={time}
               speaking={a.speaking}
+              listening={a.listening}
               seed={a.seed}
             />
           ))}

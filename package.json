@@ -13,6 +13,7 @@
     "music": "node scripts/make-music.mjs",
     "check:audio": "node scripts/check-audio-assets.mjs",
     "verify:audio": "node scripts/verify-audio.mjs",
+    "verify:motion": "node scripts/verify-motion.mjs",
     "voice:generate": "node scripts/generate-voice.mjs"
   },
   "dependencies": {

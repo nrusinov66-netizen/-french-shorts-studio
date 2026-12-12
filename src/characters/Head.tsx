@@ -11,6 +11,7 @@ export type HeadProps = {
   blink: number; // 0..1
   hood: boolean;
   gazeX?: number;
+  gazeY?: number;
 };
 
 const has = (def: CharacterDef, a: string): boolean => (def.accessories ?? []).includes(a as never);
@@ -28,7 +29,7 @@ const mouthShape = (w: number, open: number, curve: number): { fill: string; lin
 };
 
 /** Голова: лицо, волосы, головные уборы. Начало координат — центр головы. */
-export const Head: React.FC<HeadProps> = ({ def, uid, face, look, blink, hood, gazeX = 0 }) => {
+export const Head: React.FC<HeadProps> = ({ def, uid, face, look, blink, hood, gazeX = 0, gazeY = 0 }) => {
   const skin = def.skin ?? "#f2c9a0";
   const hair = def.hair ?? "#4a3020";
   const style = def.hairStyle ?? "short";
@@ -63,8 +64,8 @@ export const Head: React.FC<HeadProps> = ({ def, uid, face, look, blink, hood, g
     return (
       <g transform={`translate(${cx} -2) scale(${sx} ${eyeOpen})`}>
         <ellipse cx={0} cy={0} rx={19} ry={25} fill="#fff" {...S} strokeWidth={LINE_W / Math.max(0.5, Math.min(eyeOpen, 1)) > 9 ? 9 : LINE_W} />
-        <circle cx={gx} cy={3} r={10.5 * face.pupil} fill={eyeColor} />
-        <circle cx={gx - 3.5} cy={-2} r={3.4} fill="#fff" />
+        <circle cx={gx} cy={3 + gazeY} r={10.5 * face.pupil} fill={eyeColor} />
+        <circle cx={gx - 3.5} cy={-2 + gazeY} r={3.4} fill="#fff" />
       </g>
     );
   };

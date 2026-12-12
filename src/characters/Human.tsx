@@ -22,6 +22,8 @@ export type HumanProps = {
   face: FaceParams;
   look: number;
   blink: number;
+  gazeX?: number;
+  gazeY?: number;
   hood: boolean;
   hold: HeldItem | null;
   mainSide: "L" | "R";
@@ -51,7 +53,7 @@ const arm = (sh: P, s: number, b: number, out: 1 | -1, l1 = 68, l2 = 66): { el: 
   return { el, hand };
 };
 
-export const Human: React.FC<HumanProps> = ({ def, uid, rig, face, look, blink, hood, hold, mainSide, time }) => {
+export const Human: React.FC<HumanProps> = ({ def, uid, rig, face, look, blink, hood, hold, mainSide, time, gazeX, gazeY }) => {
   const skin = def.skin ?? "#f2c9a0";
   const top = def.top ?? "#4a6fd1";
   const accent = def.topAccent ?? "#ffffff";
@@ -194,7 +196,7 @@ export const Human: React.FC<HumanProps> = ({ def, uid, rig, face, look, blink, 
         {farFirst ? drawArm(shL, aL, false) : drawArm(shR, aR, false)}
         <rect x={-14} y={-322} width={28} height={26} fill={skin} {...S} />
         <g transform={`translate(0 -392) rotate(${rig.head} 0 78)`}>
-          <Head def={def} uid={uid} face={face} look={look} blink={blink} hood={hood} />
+          <Head def={def} uid={uid} face={face} look={look} blink={blink} hood={hood} gazeX={gazeX} gazeY={gazeY} />
         </g>
         {farFirst ? drawArm(shR, aR, true) : drawArm(shL, aL, true)}
         {/* предмет рисуется внутри главной руки; заглушка, чтобы main использовался */}

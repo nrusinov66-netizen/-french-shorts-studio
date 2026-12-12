@@ -109,3 +109,6 @@ jobs:
       # Проверка звука в готовом MP4 идёт после выгрузки артефактов: даже если она упадёт, видео не потеряется.
       - name: Verify audio in final MP4
         run: node scripts/verify-audio.mjs out/video.mp4
+
+      - name: Verify motion in final MP4
+        run: node scripts/verify-motion.mjs out/video.mp4

@@ -46,6 +46,8 @@ export type ActorProps = {
   time: number;
   /** 0..1 — персонаж говорит прямо сейчас. */
   speaking: number;
+  /** 0..1 — говорит кто-то другой (кивки слушателя). */
+  listening?: number;
   seed: number;
 };
 
@@ -62,7 +64,7 @@ const mixFace = (a: FaceParams, b: FaceParams, p: number): FaceParams => ({
   arc: lerp(a.arc, b.arc, p),
 });
 
-export const Actor: React.FC<ActorProps> = ({ def, keys, uid, time, speaking, seed }) => {
+export const Actor: React.FC<ActorProps> = ({ def, keys, uid, time, speaking, seed, listening = 0 }) => {
   const isCat = def.kind === "cat";
   const seg = findSegment(keys, time, 0.4);
   const { a, b, raw } = seg;
@@ -140,6 +142,21 @@ export const Actor: React.FC<ActorProps> = ({ def, keys, uid, time, speaking, se
     pose.bR += Math.sin(T * 5.3) * 10 * speaking;
     bob -= Math.abs(Math.sin(T * 8.5 + seed)) * 1.5 * speaking;
   }
+  // «жизнь» в покое: микро-движения головы, рук и корпуса, перенос веса — герой никогда не замирает как картинка
+  {
+    const still = 1 - Math.min(1, gaitAmt * 1.5);
+    const fear = b.face === "scared" || b.face === "shocked" || b.face === "worried" ? 1.8 : 1;
+    pose.head += (Math.sin(T * 0.7 + seed) * 1.6 + Math.sin(T * 1.9 + seed * 2) * 0.8) * fear * still;
+    pose.lean += Math.sin(T * 0.5 + seed * 3) * 0.9 * still;
+    pose.sL += Math.sin(T * 1.1 + seed) * 2.2 * still;
+    pose.sR += Math.sin(T * 0.9 + seed * 2 + 1) * 2.2 * still;
+    pose.bL += Math.sin(T * 1.7 + seed) * 3 * still;
+    pose.bR += Math.sin(T * 1.4 + seed * 2) * 3 * still;
+    dx += Math.sin(T * 0.6 + seed) * 3 * still;
+    // слушатель кивает и чуть подаётся вперёд
+    pose.head += Math.sin(T * 2.3 + seed) * 1.7 * listening * still;
+    pose.lean += listening * 0.8 * still;
+  }
   // дыхание
   pose.sy += Math.sin(T * Math.PI * 0.9 + seed) * 0.008;
   bob += Math.sin(T * Math.PI * 0.9 + seed) * 1.4;
@@ -184,6 +201,14 @@ export const Actor: React.FC<ActorProps> = ({ def, keys, uid, time, speaking, se
   const bt = (T + hash(seed + 3) * period) % period;
   const blink = bt < 0.15 ? 1 - Math.abs(bt / 0.075 - 1) : 0;
 
+  // взгляд: быстрые «перескоки» глаз (саккады) каждые 1–2,5 с; во время речи — спокойнее
+  const gp = 1.3 + hash(seed + 11) * 1.2;
+  const gi = Math.floor((T + seed * 0.37) / gp);
+  const gt = clamp(((T + seed * 0.37) - gi * gp) / 0.09);
+  const amp = speaking > 0.01 ? 0.45 : 1;
+  const gx = lerp((hash(gi * 3 + seed - 3) - 0.5) * 9, (hash(gi * 3 + seed) - 0.5) * 9, gt) * amp;
+  const gy = lerp((hash(gi * 5 + seed - 4) - 0.5) * 5, (hash(gi * 5 + seed + 1) - 0.5) * 5, gt) * amp;
+
   // говорим: рот
   const talk = speaking > 0.01 ? speaking * (0.2 + 0.7 * hash(Math.floor(T * 9) + seed)) * (0.6 + 0.4 * Math.abs(Math.sin(T * 17))) : 0;
   const faceTalk: FaceParams = { ...face, mouthO: Math.max(face.mouthO, talk), mouthW: face.mouthW + talk * 4 };
@@ -215,6 +240,8 @@ export const Actor: React.FC<ActorProps> = ({ def, keys, uid, time, speaking, se
             face={faceTalk}
             look={clamp(facing, -1, 1)}
             blink={blink}
+            gazeX={gx}
+            gazeY={gy}
             hood={hood}
             hold={hold}
             mainSide={mainSide}
