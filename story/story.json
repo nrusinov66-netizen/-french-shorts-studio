@@ -3,7 +3,7 @@
     "title": "La baguette de 3h07",
     "series": "PARTIE 1",
     "endCard": "À SUIVRE…\nPARTIE 2",
-    "endCardDuration": 3,
+    "endCardDuration": 2.5,
     "fps": 60,
     "narratorVoiceId": "nPczCjzI2devNBz1zQrb"
   },
@@ -110,20 +110,20 @@
       ],
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 2.7,
           "x": 0.13,
           "y": 0.45
         },
         {
-          "t": 1.6,
+          "t": 0.68,
           "zoom": 1.08,
           "x": 0.5,
           "y": 0.5,
           "dur": 1.4
         },
         {
-          "t": 7.08,
+          "t": 3.92,
           "zoom": 1.6,
           "x": 0.5,
           "y": 0.43,
@@ -133,7 +133,7 @@
       "popups": [
         {
           "text": "3:07",
-          "at": 0.3,
+          "at": 0.06,
           "dur": 1.5,
           "y": 0.2,
           "style": "slam",
@@ -146,21 +146,21 @@
           "character": "camille",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.5,
               "y": 0.71,
               "pose": "sit_up",
               "face": "sleep"
             },
             {
-              "t": 1.5,
+              "t": 0.62,
               "pose": "surprised",
               "face": "surprised",
               "hop": 30,
               "dur": 0.3
             },
             {
-              "t": 3.0,
+              "t": 1.45,
               "pose": "scared",
               "face": "scared",
               "loop": "tremble",
@@ -168,7 +168,7 @@
               "dur": 0.4
             },
             {
-              "t": 6.2,
+              "t": 3.23,
               "pose": "scared",
               "face": "worried",
               "facing": 0.5,
@@ -180,22 +180,42 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Depuis trois nuits, à 3 h 07 pile, quelqu'un dépose une baguette devant ma porte.",
-          "at": 0.6
+          "text": "3 h 07. Encore une baguette devant ma porte.",
+          "at": 0.12
         },
         {
           "speaker": "camille",
-          "text": "Et ce soir… j'ai entendu des pas.",
-          "at": 6.58
+          "text": "Et ce soir… des pas.",
+          "at": 3.59
         }
       ],
       "sfx": [
         {
+          "name": "lowhit",
+          "at": 0,
+          "volume": 0.55
+        },
+        {
+          "name": "tick",
+          "at": 0.15,
+          "volume": 0.3
+        },
+        {
+          "name": "steps",
+          "at": 4.49,
+          "volume": 0.3
+        },
+        {
           "name": "heartbeat",
-          "at": 1.6,
-          "volume": 0.5
+          "at": 4.99,
+          "volume": 0.45
         }
-      ]
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.06
+      },
+      "tension": 0.2
     },
     {
       "id": "baguette",
@@ -210,20 +230,34 @@
       },
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 1.05,
           "x": 0.5,
           "y": 0.55
         },
         {
-          "t": 3.6,
+          "t": 2.06,
           "zoom": 1.9,
           "x": 0.5,
           "y": 0.45,
           "dur": 1.2
         },
         {
-          "t": 8.04,
+          "t": 4.08,
+          "zoom": 2.32,
+          "x": 0.5,
+          "y": 0.45,
+          "shake": 0,
+          "dur": 0.18
+        },
+        {
+          "t": 4.93,
+          "zoom": 1.9,
+          "shake": 0,
+          "dur": 0.6
+        },
+        {
+          "t": 6.27,
           "zoom": 1.45,
           "x": 0.5,
           "y": 0.45,
@@ -234,7 +268,7 @@
       "popups": [
         {
           "text": "?!",
-          "at": 8.14,
+          "at": 6.34,
           "dur": 1.2,
           "y": 0.18,
           "style": "slam",
@@ -247,19 +281,19 @@
           "character": "camille",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": -0.2,
               "y": 0.68,
               "pose": "sneak",
               "face": "worried"
             },
             {
-              "t": 0.3,
+              "t": 0.12,
               "x": 0.5,
               "dur": 2.0
             },
             {
-              "t": 2.8,
+              "t": 1.59,
               "pose": "hold",
               "hold": "baguette",
               "face": "scared",
@@ -267,14 +301,14 @@
               "dur": 0.3
             },
             {
-              "t": 4.0,
+              "t": 2.29,
               "pose": "hold",
               "hold": "note",
               "face": "shocked",
               "dur": 0.3
             },
             {
-              "t": 8.04,
+              "t": 6.27,
               "pose": "surprised",
               "face": "shocked",
               "loop": "tremble",
@@ -287,28 +321,42 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Cette fois, il y a un mot, glissé dans le pain.",
-          "at": 0.3
+          "text": "Cette fois, un mot dans le pain.",
+          "at": 0.12
         },
         {
           "speaker": "camille",
           "text": "« NE LA MANGE PAS. ILS TE REGARDENT. »",
-          "at": 4.84,
-          "dur": 3.0
+          "at": 2.93
         },
         {
           "speaker": "camille",
           "text": "Qui ça, ils ?!",
-          "at": 8.24
+          "at": 6.4
         }
       ],
       "sfx": [
         {
           "name": "steps",
-          "at": 0.4,
+          "at": 0,
           "volume": 0.35
+        },
+        {
+          "name": "paper",
+          "at": 0.62,
+          "volume": 0.5
+        },
+        {
+          "name": "lowhit",
+          "at": 4.23,
+          "volume": 0.5
         }
-      ]
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.06
+      },
+      "tension": 0.3
     },
     {
       "id": "voisin",
@@ -322,13 +370,13 @@
       },
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 1.05,
           "x": 0.5,
           "y": 0.55
         },
         {
-          "t": 1.8,
+          "t": 0.24,
           "zoom": 1.7,
           "x": 0.3,
           "y": 0.45,
@@ -336,7 +384,7 @@
           "dur": 1.4
         },
         {
-          "t": 8.22,
+          "t": 3.92,
           "zoom": 1.7,
           "x": 0.72,
           "y": 0.45,
@@ -344,7 +392,7 @@
           "dur": 0.8
         },
         {
-          "t": 12.42,
+          "t": 7.0,
           "zoom": 2.3,
           "x": 0.3,
           "y": 0.4,
@@ -357,7 +405,7 @@
           "character": "camille",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.78,
               "y": 0.68,
               "pose": "idle",
@@ -365,14 +413,14 @@
               "facing": -0.7
             },
             {
-              "t": 8.42,
+              "t": 4.02,
               "pose": "surprised",
               "face": "surprised",
               "hop": 22,
               "dur": 0.25
             },
             {
-              "t": 12.02,
+              "t": 6.43,
               "pose": "scared",
               "face": "scared",
               "dur": 0.4
@@ -383,25 +431,25 @@
           "character": "gaston",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": -0.2,
               "y": 0.66,
               "pose": "idle",
               "face": "worried"
             },
             {
-              "t": 0.2,
+              "t": 0.01,
               "x": 0.28,
               "dur": 1.3
             },
             {
-              "t": 1.6,
+              "t": 0.12,
               "facing": 0.7,
               "loop": "gesture",
               "dur": 0.3
             },
             {
-              "t": 6.42,
+              "t": 3.07,
               "pose": "point",
               "face": "determined",
               "facing": 0.8,
@@ -409,13 +457,13 @@
               "dur": 0.3
             },
             {
-              "t": 10.62,
+              "t": 5.24,
               "pose": "idle",
               "face": "worried",
               "dur": 0.4
             },
             {
-              "t": 12.42,
+              "t": 7.0,
               "face": "sly",
               "dur": 0.5
             }
@@ -425,24 +473,61 @@
       "lines": [
         {
           "speaker": "gaston",
-          "text": "Camille… ça fait trois nuits que j'entends des pas.",
-          "at": 1.6
+          "text": "J'entends des pas depuis trois nuits.",
+          "at": 0.12
         },
         {
           "speaker": "gaston",
-          "text": "Mais ils ne viennent pas du couloir. Ils viennent de chez toi.",
-          "at": 5.42
+          "text": "Mais ils viennent de chez toi.",
+          "at": 2.6
         },
         {
           "speaker": "camille",
           "text": "De chez moi ?!",
-          "at": 10.32
+          "at": 4.98
         },
         {
           "speaker": "narrator",
           "text": "Pourquoi souriait-il ?",
-          "at": 12.42,
-          "dur": 1.8
+          "at": 7.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "door_open",
+          "at": 0,
+          "volume": 0.45
+        },
+        {
+          "name": "lowhit",
+          "at": 3.8,
+          "volume": 0.5
+        },
+        {
+          "name": "sting",
+          "at": 4.98,
+          "volume": 0.35
+        },
+        {
+          "name": "heartbeat",
+          "at": 7.1,
+          "volume": 0.4
+        }
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.06
+      },
+      "tension": 0.4,
+      "popups": [
+        {
+          "text": "CHEZ TOI ?!",
+          "at": 4.98,
+          "dur": 1.0,
+          "y": 0.22,
+          "style": "shake",
+          "color": "#ff4a5a",
+          "size": 150
         }
       ]
     },
@@ -459,20 +544,20 @@
       },
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 1.5,
           "x": 0.5,
           "y": 0.45
         },
         {
-          "t": 3.5,
+          "t": 2.3,
           "zoom": 2.1,
           "x": 0.5,
           "y": 0.5,
           "dur": 1.5
         },
         {
-          "t": 9.92,
+          "t": 7.2,
           "zoom": 1.9,
           "x": 0.5,
           "y": 0.5,
@@ -484,7 +569,7 @@
           "character": "camille",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.5,
               "y": 0.68,
               "pose": "hold",
@@ -493,7 +578,7 @@
               "facing": 0
             },
             {
-              "t": 3.8,
+              "t": 2.51,
               "hold": "key",
               "pose": "hold",
               "face": "surprised",
@@ -501,14 +586,14 @@
               "dur": 0.25
             },
             {
-              "t": 8.2,
+              "t": 6.14,
               "hold": "phone",
               "pose": "phone",
               "face": "determined",
               "dur": 0.4
             },
             {
-              "t": 11.62,
+              "t": 7.84,
               "hold": null,
               "pose": "idle",
               "face": "sly",
@@ -520,27 +605,37 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Dans la baguette, il y avait une clé rouillée et une adresse.",
-          "at": 0.3
+          "text": "Dans la baguette : une clé et une adresse.",
+          "at": 0.12
         },
         {
           "speaker": "camille",
           "text": "12 rue des Lilas… la boulangerie de Mamie !",
-          "at": 5.2
+          "at": 3.49
         },
         {
           "speaker": "narrator",
-          "text": "Par instinct, j'ai lancé l'enregistrement de mon téléphone.",
-          "at": 9.02
+          "text": "J'ai lancé l'enregistrement.",
+          "at": 6.86
         }
       ],
       "sfx": [
         {
+          "name": "paper",
+          "at": 0.2,
+          "volume": 0.45
+        },
+        {
           "name": "ding",
-          "at": 8.2,
-          "volume": 0.55
+          "at": 6.86,
+          "volume": 0.4
         }
-      ]
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.06
+      },
+      "tension": 0.5
     },
     {
       "id": "rue",
@@ -555,20 +650,20 @@
       },
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 1.1,
           "x": 0.35,
           "y": 0.58
         },
         {
-          "t": 3.5,
+          "t": 1.94,
           "zoom": 1.25,
           "x": 0.7,
           "y": 0.58,
           "dur": 3.0
         },
         {
-          "t": 8.66,
+          "t": 4.95,
           "zoom": 1.5,
           "x": 0.45,
           "y": 0.58,
@@ -578,7 +673,7 @@
       "popups": [
         {
           "text": "MIAOU !",
-          "at": 8.56,
+          "at": 4.85,
           "dur": 1.0,
           "y": 0.3,
           "style": "shake",
@@ -591,7 +686,7 @@
           "character": "camille",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": -0.15,
               "y": 0.66,
               "pose": "run",
@@ -599,19 +694,19 @@
               "hold": "phone"
             },
             {
-              "t": 0.2,
+              "t": 0.08,
               "x": 0.45,
               "dur": 3.2
             },
             {
-              "t": 5.66,
+              "t": 3.31,
               "x": 0.62,
               "pose": "sneak",
               "face": "worried",
               "dur": 1.4
             },
             {
-              "t": 8.06,
+              "t": 4.47,
               "pose": "scared",
               "face": "scared",
               "facing": -0.7,
@@ -625,7 +720,7 @@
           "character": "gaston",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "visible": false,
               "x": -0.4,
               "y": 0.62,
@@ -635,18 +730,18 @@
               "face": "determined"
             },
             {
-              "t": 3.0,
+              "t": 1.66,
               "visible": true,
               "x": -0.05,
               "dur": 0.8
             },
             {
-              "t": 3.8,
+              "t": 2.11,
               "x": 0.18,
               "dur": 1.8
             },
             {
-              "t": 7.26,
+              "t": 4.08,
               "visible": false,
               "dur": 0.4
             }
@@ -656,7 +751,7 @@
           "character": "biscotte",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "visible": false,
               "x": 1.2,
               "y": 0.72,
@@ -665,17 +760,17 @@
               "facing": -1
             },
             {
-              "t": 7.46,
+              "t": 4.18,
               "visible": true,
               "dur": 0.1
             },
             {
-              "t": 7.66,
+              "t": 4.28,
               "x": 0.88,
               "dur": 0.8
             },
             {
-              "t": 8.56,
+              "t": 4.85,
               "pose": "arch",
               "face": "scared",
               "dur": 0.2
@@ -686,39 +781,54 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "Il était 3 h 40 quand j'ai couru jusqu'à la rue des Lilas.",
-          "at": 0.3
+          "text": "3 h 40. Je cours rue des Lilas.",
+          "at": 0.12
         },
         {
           "speaker": "camille",
-          "text": "Il y a quelqu'un derrière moi…",
-          "at": 5.56
+          "text": "Quelqu'un me suit…",
+          "at": 3.26
         },
         {
           "speaker": "biscotte",
           "text": "Miaou !",
-          "at": 8.56,
+          "tts": false,
           "dur": 1.2,
-          "tts": false
+          "at": 4.85
         }
       ],
       "sfx": [
         {
           "name": "steps",
-          "at": 0.4,
+          "at": 0.12,
           "volume": 0.4
         },
         {
           "name": "steps",
-          "at": 1.6,
+          "at": 1.32,
           "volume": 0.4
         },
         {
           "name": "steps",
-          "at": 2.8,
+          "at": 2.52,
           "volume": 0.4
+        },
+        {
+          "name": "steps",
+          "at": 3.06,
+          "volume": 0.25
+        },
+        {
+          "name": "lowhit",
+          "at": 4.16,
+          "volume": 0.45
         }
-      ]
+      ],
+      "ambience": {
+        "name": "amb_street",
+        "volume": 0.07
+      },
+      "tension": 0.6
     },
     {
       "id": "porte",
@@ -734,20 +844,20 @@
       },
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 1.05,
           "x": 0.5,
           "y": 0.5
         },
         {
-          "t": 3.5,
+          "t": 2.02,
           "zoom": 1.9,
           "x": 0.65,
           "y": 0.58,
           "dur": 2.0
         },
         {
-          "t": 8.7,
+          "t": 5.98,
           "zoom": 1.2,
           "x": 0.65,
           "y": 0.58,
@@ -760,7 +870,7 @@
           "character": "camille",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.2,
               "y": 0.72,
               "pose": "sneak",
@@ -768,18 +878,18 @@
               "facing": 0.6
             },
             {
-              "t": 0.4,
+              "t": 0.12,
               "x": 0.62,
               "dur": 2.6
             },
             {
-              "t": 3.6,
+              "t": 2.08,
               "pose": "freeze",
               "face": "shocked",
               "dur": 0.3
             },
             {
-              "t": 7.1,
+              "t": 4.45,
               "pose": "reach",
               "hold": "key",
               "face": "determined",
@@ -792,28 +902,42 @@
       "lines": [
         {
           "speaker": "narrator",
-          "text": "La boulangerie était fermée depuis vingt ans. Pourtant… le four était allumé.",
-          "at": 0.4
+          "text": "Fermée depuis vingt ans. Pourtant, le four brûle.",
+          "at": 0.12
         },
         {
           "speaker": "camille",
-          "text": "C'est impossible…",
-          "at": 5.3
+          "text": "Impossible…",
+          "at": 3.16
         },
         {
           "speaker": "narrator",
           "text": "La clé a tourné.",
-          "at": 7.2,
-          "dur": 1.6
+          "at": 4.51
         }
       ],
       "sfx": [
         {
-          "name": "creak",
-          "at": 7.7,
+          "name": "steps",
+          "at": 0,
+          "volume": 0.35
+        },
+        {
+          "name": "lowhit",
+          "at": 2.02,
+          "volume": 0.4
+        },
+        {
+          "name": "door_open",
+          "at": 5.41,
           "volume": 0.6
         }
-      ]
+      ],
+      "ambience": {
+        "name": "amb_night",
+        "volume": 0.07
+      },
+      "tension": 0.65
     },
     {
       "id": "four",
@@ -829,13 +953,13 @@
       },
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 1.1,
           "x": 0.65,
           "y": 0.5
         },
         {
-          "t": 3.0,
+          "t": 0.6,
           "zoom": 1.6,
           "x": 0.45,
           "y": 0.5,
@@ -847,7 +971,7 @@
           "character": "odette",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.45,
               "y": 0.66,
               "facing": -0.8,
@@ -857,7 +981,7 @@
               "loop": "knead"
             },
             {
-              "t": 4.6,
+              "t": 2.0,
               "facing": -0.3,
               "dur": 0.8
             }
@@ -867,7 +991,7 @@
           "character": "camille",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 1.2,
               "y": 0.68,
               "pose": "sneak",
@@ -875,12 +999,12 @@
               "facing": -0.8
             },
             {
-              "t": 0.3,
+              "t": 0.04,
               "x": 0.82,
               "dur": 2.0
             },
             {
-              "t": 4.6,
+              "t": 2.0,
               "pose": "scared",
               "face": "shocked",
               "loop": "tremble",
@@ -892,23 +1016,42 @@
       "lines": [
         {
           "speaker": "odette",
-          "label": "???",
           "text": "Tu en as mis du temps, Camille.",
-          "at": 2.8
+          "label": "???",
+          "at": 0.42
         },
         {
           "speaker": "camille",
-          "text": "Qui… qui êtes-vous ?!",
-          "at": 5.9
+          "text": "Qui êtes-vous ?!",
+          "at": 3.13
         }
       ],
       "sfx": [
         {
+          "name": "door_close",
+          "at": 0,
+          "volume": 0.6
+        },
+        {
+          "name": "tick",
+          "at": 0.3,
+          "volume": 0.25
+        },
+        {
           "name": "riser",
-          "at": 4.1,
+          "at": 2.77,
           "volume": 0.5
         }
-      ]
+      ],
+      "ambience": {
+        "name": "amb_bakery",
+        "volume": 0.06
+      },
+      "tension": 0.8,
+      "musicRiser": {
+        "from": 2.57,
+        "to": 4.77
+      }
     },
     {
       "id": "mamie",
@@ -924,20 +1067,20 @@
       },
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 1.7,
           "x": 0.4,
           "y": 0.45
         },
         {
-          "t": 5.14,
+          "t": 3.52,
           "zoom": 1.25,
           "x": 0.6,
           "y": 0.5,
           "dur": 2.0
         },
         {
-          "t": 11.34,
+          "t": 6.84,
           "zoom": 1.8,
           "x": 0.55,
           "y": 0.45,
@@ -947,7 +1090,7 @@
       "popups": [
         {
           "text": "MAMIE ?!",
-          "at": 1.2,
+          "at": 0.47,
           "dur": 1.6,
           "y": 0.16,
           "style": "slam",
@@ -960,7 +1103,7 @@
           "character": "odette",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.35,
               "y": 0.66,
               "facing": 0.6,
@@ -969,7 +1112,7 @@
               "hood": true
             },
             {
-              "t": 0.6,
+              "t": 0.09,
               "hood": false,
               "face": "happy",
               "pose": "wave",
@@ -977,14 +1120,14 @@
               "dur": 0.4
             },
             {
-              "t": 3.94,
+              "t": 2.87,
               "pose": "shrug",
               "face": "worried",
               "loop": "none",
               "dur": 0.4
             },
             {
-              "t": 10.64,
+              "t": 6.49,
               "pose": "point",
               "face": "determined",
               "dur": 0.4
@@ -995,7 +1138,7 @@
           "character": "camille",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.8,
               "y": 0.68,
               "facing": -0.6,
@@ -1004,7 +1147,7 @@
               "loop": "tremble"
             },
             {
-              "t": 3.64,
+              "t": 2.7,
               "pose": "surprised",
               "face": "surprised",
               "loop": "none",
@@ -1018,19 +1161,40 @@
         {
           "speaker": "odette",
           "text": "C'est moi, ma puce. Ta mamie.",
-          "at": 0.8
+          "at": 0.12
         },
         {
           "speaker": "camille",
-          "text": "Mamie ?! Mais tu es morte il y a vingt ans !",
-          "at": 3.54
+          "text": "Mamie ?! Mais tu es morte !",
+          "at": 2.65
         },
         {
           "speaker": "odette",
-          "text": "J'ai disparu pour protéger ma recette. Quelqu'un voulait me la voler.",
-          "at": 8.44
+          "text": "J'ai disparu pour protéger ma recette.",
+          "at": 5.36
         }
-      ]
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 3.25,
+          "volume": 0.4
+        },
+        {
+          "name": "riser",
+          "at": 5.99,
+          "volume": 0.45
+        }
+      ],
+      "ambience": {
+        "name": "amb_bakery",
+        "volume": 0.06
+      },
+      "tension": 0.7,
+      "musicRiser": {
+        "from": 6.19,
+        "to": 7.99
+      }
     },
     {
       "id": "gaston",
@@ -1045,13 +1209,13 @@
       },
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 1.2,
           "x": 0.5,
           "y": 0.5
         },
         {
-          "t": 1.5,
+          "t": 0.22,
           "zoom": 1.9,
           "x": 0.15,
           "y": 0.45,
@@ -1059,7 +1223,7 @@
           "dur": 1.0
         },
         {
-          "t": 6.76,
+          "t": 3.97,
           "zoom": 1.4,
           "x": 0.5,
           "y": 0.5,
@@ -1073,7 +1237,7 @@
           "character": "odette",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.6,
               "y": 0.66,
               "facing": -0.6,
@@ -1081,7 +1245,7 @@
               "face": "worried"
             },
             {
-              "t": 5.2,
+              "t": 2.66,
               "pose": "hips",
               "face": "angry",
               "dur": 0.4
@@ -1092,7 +1256,7 @@
           "character": "camille",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.82,
               "y": 0.68,
               "facing": -0.7,
@@ -1100,7 +1264,7 @@
               "face": "scared"
             },
             {
-              "t": 6.26,
+              "t": 3.54,
               "pose": "idle",
               "face": "sly",
               "dur": 0.5
@@ -1111,7 +1275,7 @@
           "character": "gaston",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": -0.25,
               "y": 0.64,
               "hood": true,
@@ -1120,12 +1284,12 @@
               "hold": "rolling_pin"
             },
             {
-              "t": 0.4,
+              "t": 0.06,
               "x": 0.12,
               "dur": 1.6
             },
             {
-              "t": 2.6,
+              "t": 0.63,
               "pose": "hold",
               "face": "sly",
               "loop": "sway",
@@ -1138,20 +1302,46 @@
       "lines": [
         {
           "speaker": "gaston",
-          "text": "Merci, Camille. Tu m'as conduit droit jusqu'à elle.",
-          "at": 2.2
+          "text": "Merci, Camille. Tu m'as mené jusqu'à elle.",
+          "at": 0.32
         },
         {
           "speaker": "odette",
           "text": "Gaston… après vingt ans.",
-          "at": 5.66
+          "at": 3.03
         }
       ],
       "sfx": [
         {
+          "name": "door_open",
+          "at": 0,
+          "volume": 0.5
+        },
+        {
           "name": "sting",
-          "at": 1.9,
-          "volume": 0.55
+          "at": 0.32,
+          "volume": 0.5
+        },
+        {
+          "name": "steps",
+          "at": 0.5,
+          "volume": 0.4
+        }
+      ],
+      "ambience": {
+        "name": "amb_bakery",
+        "volume": 0.06
+      },
+      "tension": 0.75,
+      "popups": [
+        {
+          "text": "GASTON ?!",
+          "at": 0.52,
+          "dur": 1.0,
+          "y": 0.22,
+          "style": "slam",
+          "color": "#ffe14a",
+          "size": 150
         }
       ]
     },
@@ -1169,20 +1359,20 @@
       },
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 1.7,
           "x": 0.8,
           "y": 0.45
         },
         {
-          "t": 3.4,
+          "t": 2.48,
           "zoom": 1.6,
           "x": 0.2,
           "y": 0.45,
           "dur": 0.7
         },
         {
-          "t": 6.0,
+          "t": 4.61,
           "zoom": 1.2,
           "x": 0.5,
           "y": 0.5,
@@ -1192,7 +1382,7 @@
       "popups": [
         {
           "text": "PIÉGÉ !",
-          "at": 3.6,
+          "at": 2.71,
           "dur": 1.6,
           "y": 0.18,
           "style": "slam",
@@ -1205,7 +1395,7 @@
           "character": "camille",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.82,
               "y": 0.68,
               "facing": -0.7,
@@ -1214,7 +1404,7 @@
               "face": "sly"
             },
             {
-              "t": 2.6,
+              "t": 1.8,
               "pose": "cheer",
               "face": "laugh",
               "loop": "bounce",
@@ -1227,7 +1417,7 @@
           "character": "gaston",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.2,
               "y": 0.64,
               "facing": 0.7,
@@ -1237,7 +1427,7 @@
               "face": "sly"
             },
             {
-              "t": 3.4,
+              "t": 2.48,
               "pose": "surprised",
               "face": "shocked",
               "hold": null,
@@ -1252,23 +1442,41 @@
       "lines": [
         {
           "speaker": "camille",
-          "text": "Merci à toi, Gaston. J'ai tout enregistré.",
-          "at": 0.4
+          "text": "Merci à toi. J'ai tout enregistré.",
+          "at": 0.12
         },
         {
           "speaker": "gaston",
           "text": "Quoi ?!",
-          "at": 3.5,
-          "dur": 1.4
+          "at": 2.65
         }
       ],
       "sfx": [
         {
+          "name": "ding",
+          "at": 0.62,
+          "volume": 0.45
+        },
+        {
+          "name": "riser",
+          "at": 0.71,
+          "volume": 0.45
+        },
+        {
           "name": "sting",
-          "at": 3.4,
+          "at": 2.55,
           "volume": 0.5
         }
-      ]
+      ],
+      "ambience": {
+        "name": "amb_bakery",
+        "volume": 0.06
+      },
+      "tension": 0.9,
+      "musicRiser": {
+        "from": 0.91,
+        "to": 2.71
+      }
     },
     {
       "id": "arrestation",
@@ -1283,13 +1491,13 @@
       },
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 1.15,
           "x": 0.5,
           "y": 0.55
         },
         {
-          "t": 4.26,
+          "t": 3.26,
           "zoom": 1.8,
           "x": 0.35,
           "y": 0.58,
@@ -1301,7 +1509,7 @@
           "character": "marchand",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 1.25,
               "y": 0.72,
               "facing": -0.8,
@@ -1310,12 +1518,12 @@
               "face": "determined"
             },
             {
-              "t": 0.2,
+              "t": 0.06,
               "x": 0.66,
               "dur": 1.6
             },
             {
-              "t": 2.4,
+              "t": 1.63,
               "pose": "point",
               "facing": -0.7,
               "dur": 0.3
@@ -1326,7 +1534,7 @@
           "character": "gaston",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.3,
               "y": 0.72,
               "facing": 0.5,
@@ -1335,7 +1543,7 @@
               "loop": "tremble"
             },
             {
-              "t": 3.8,
+              "t": 2.86,
               "pose": "sad",
               "face": "sad",
               "loop": "none",
@@ -1348,19 +1556,40 @@
         {
           "speaker": "marchand",
           "text": "Gaston Brun, vous êtes en état d'arrestation !",
-          "at": 0.8
+          "at": 0.22
         },
         {
           "speaker": "gaston",
-          "text": "Vingt ans… pour une simple recette !",
-          "at": 4.26
+          "text": "Vingt ans… pour une recette !",
+          "at": 3.26
         }
       ],
       "sfx": [
         {
           "name": "siren",
           "at": 0,
+          "volume": 0.35
+        },
+        {
+          "name": "lowhit",
+          "at": 3.26,
           "volume": 0.3
+        }
+      ],
+      "ambience": {
+        "name": "amb_night",
+        "volume": 0.07
+      },
+      "tension": 0.55,
+      "popups": [
+        {
+          "text": "ARRÊTÉ !",
+          "at": 2.12,
+          "dur": 1.0,
+          "y": 0.22,
+          "style": "slam",
+          "color": "#4ab0ff",
+          "size": 150
         }
       ]
     },
@@ -1382,32 +1611,60 @@
       },
       "camera": [
         {
-          "t": 0,
+          "t": 0.0,
           "zoom": 1.15,
           "x": 0.5,
           "y": 0.5
         },
         {
-          "t": 4.0,
+          "t": 2.09,
           "zoom": 1.9,
           "x": 0.35,
           "y": 0.45,
           "dur": 1.5
         },
         {
-          "t": 9.5,
+          "t": 4.5,
+          "zoom": 2.24,
+          "x": 0.35,
+          "y": 0.45,
+          "shake": 0,
+          "dur": 0.18
+        },
+        {
+          "t": 5.35,
+          "zoom": 1.9,
+          "shake": 0,
+          "dur": 0.6
+        },
+        {
+          "t": 6.49,
           "zoom": 2.4,
           "x": 0.35,
           "y": 0.42,
           "rot": 4,
           "shake": 0.25,
           "dur": 1.0
+        },
+        {
+          "t": 9.03,
+          "zoom": 3.0,
+          "x": 0.35,
+          "y": 0.42,
+          "shake": 0.2,
+          "dur": 0.18
+        },
+        {
+          "t": 9.88,
+          "zoom": 2.4,
+          "shake": 0,
+          "dur": 0.6
         }
       ],
       "popups": [
         {
           "text": "MA MAIN ?!",
-          "at": 11.6,
+          "at": 10.48,
           "dur": 1.6,
           "y": 0.16,
           "style": "shake",
@@ -1420,7 +1677,7 @@
           "character": "odette",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.7,
               "y": 0.66,
               "facing": -0.7,
@@ -1429,7 +1686,7 @@
               "face": "happy"
             },
             {
-              "t": 12.6,
+              "t": 9.51,
               "face": "sly",
               "facing": -0.4,
               "dur": 0.6
@@ -1440,7 +1697,7 @@
           "character": "camille",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.3,
               "y": 0.68,
               "facing": 0.7,
@@ -1448,20 +1705,20 @@
               "face": "happy"
             },
             {
-              "t": 4.6,
+              "t": 2.14,
               "pose": "reach",
               "face": "surprised",
               "dur": 0.4
             },
             {
-              "t": 7.4,
+              "t": 4.4,
               "hold": "note",
               "pose": "hold",
               "face": "shocked",
               "dur": 0.4
             },
             {
-              "t": 11.4,
+              "t": 8.43,
               "pose": "scared",
               "face": "shocked",
               "loop": "tremble",
@@ -1473,7 +1730,7 @@
           "character": "biscotte",
           "timeline": [
             {
-              "t": 0,
+              "t": 0.0,
               "x": 0.52,
               "y": 0.74,
               "pose": "sit",
@@ -1486,35 +1743,67 @@
       "lines": [
         {
           "speaker": "odette",
-          "text": "Maintenant, mange-la. Ta vraie histoire commence.",
-          "at": 0.6
+          "text": "Mange-la. Ta vraie histoire commence.",
+          "at": 0.12
         },
         {
           "speaker": "narrator",
           "text": "Dans la mie, un deuxième mot.",
-          "at": 5.0,
-          "dur": 2.4
+          "at": 2.17
         },
         {
           "speaker": "narrator",
           "text": "« NE FAIS CONFIANCE À PERSONNE. MÊME PAS À MAMIE. »",
-          "at": 7.6,
-          "dur": 3.8
+          "at": 4.55
         },
         {
           "speaker": "narrator",
           "text": "Et l'écriture… c'était la mienne.",
-          "at": 11.6,
-          "dur": 2.6
+          "at": 8.78
+        },
+        {
+          "speaker": "odette",
+          "text": "Tu ne te souviens de rien ?",
+          "at": 11.83
         }
       ],
       "sfx": [
         {
-          "name": "heartbeat",
-          "at": 7.6,
+          "name": "paper",
+          "at": 1.97,
           "volume": 0.5
+        },
+        {
+          "name": "tick",
+          "at": 4.55,
+          "volume": 0.3
+        },
+        {
+          "name": "heartbeat",
+          "at": 8.28,
+          "volume": 0.5
+        },
+        {
+          "name": "heartbeat",
+          "at": 11.53,
+          "volume": 0.5
+        },
+        {
+          "name": "lowhit",
+          "at": 14.79,
+          "volume": 0.7
         }
-      ]
+      ],
+      "ambience": {
+        "name": "amb_bakery",
+        "volume": 0.06
+      },
+      "tension": 0.95,
+      "musicCut": 10.58
     }
-  ]
+  ],
+  "music": {
+    "file": "music/detective.wav",
+    "volume": 0.5
+  }
 }

@@ -20,7 +20,8 @@ export const ACCESSORIES = [
 ];
 export const HAIR_STYLES = ["short", "long", "curly", "bun", "bald", "spiky"];
 export const TOP_STYLES = ["plain", "stripes", "apron", "coat", "robe", "uniform"];
-export const SFX = ["whoosh", "impact", "riser", "pop", "sting", "heartbeat", "creak", "ding", "steps", "siren"];
+export const SFX = ["whoosh", "impact", "riser", "pop", "sting", "heartbeat", "creak", "ding", "steps", "siren", "door_open", "door_close", "thud", "paper", "tick", "lowhit"];
+export const AMB = ["amb_room", "amb_street", "amb_night", "amb_bakery"];
 export const TRANSITIONS = ["cut", "fade", "wipe", "iris", "zoom", "flash", "slide"];
 
 type Obj = Record<string, unknown>;
@@ -138,6 +139,22 @@ export function parseStory(raw: unknown): StoryData {
         num(`${p}.sfx[${ei}].at`, e.at, 0, 600);
         if (e.volume !== undefined) num(`${p}.sfx[${ei}].volume`, e.volume, 0, 1);
       });
+    }
+    if (scene.ambience !== undefined) {
+      if (!isObj(scene.ambience)) fail(`${p}.ambience`, "ожидался объект");
+      else {
+        oneOf(`${p}.ambience.name`, scene.ambience.name, AMB);
+        if (scene.ambience.volume !== undefined) num(`${p}.ambience.volume`, scene.ambience.volume, 0, 1);
+      }
+    }
+    if (scene.tension !== undefined) num(`${p}.tension`, scene.tension, 0, 1);
+    if (scene.musicCut !== undefined) num(`${p}.musicCut`, scene.musicCut, 0, 600);
+    if (scene.musicRiser !== undefined) {
+      if (!isObj(scene.musicRiser)) fail(`${p}.musicRiser`, "ожидался объект");
+      else {
+        num(`${p}.musicRiser.from`, scene.musicRiser.from, 0, 600);
+        num(`${p}.musicRiser.to`, scene.musicRiser.to, 0, 600);
+      }
     }
     if (scene.fx !== undefined) {
       if (!Array.isArray(scene.fx)) fail(`${p}.fx`, "ожидался массив");

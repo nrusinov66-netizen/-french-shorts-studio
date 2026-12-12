@@ -117,6 +117,86 @@ const sounds = {
   siren: sine(2.4, (p) => 760 + 360 * Math.sin(p * TAU * 2.5), (p) => bell(Math.min(1, p * 1.05)) * 0.35),
 };
 
+
+// ───────── Дополнительные эффекты и атмосферы ─────────
+const click = (g = 1) => lowpass(bandNoise(0.05, () => 2200, 1.5, (p) => decay(14)(p) * 2.4 * g), 5000);
+const creakShort = (sec, base) => {
+  const o = buf(sec);
+  let ph = 0;
+  for (let i = 0; i < o.length; i++) {
+    const p = i / o.length;
+    ph += (base + 90 * p + 25 * Math.sin(p * 17) + rnd() * 5) / SR;
+    o[i] = ((ph % 1) * 2 - 1) * bell(p) * 0.5;
+  }
+  return lowpass(o, 1300);
+};
+const heavy = (sec, f0, f1, g) => sine(sec, (p) => f1 + (f0 - f1) * Math.exp(-10 * p), (p) => decay(3.4)(p) * g);
+
+sounds.door_open = mix(click(1), delay(creakShort(1.1, 110), 0.08), delay(heavy(0.5, 90, 55, 0.35), 0.9));
+sounds.door_close = mix(heavy(0.7, 110, 48, 1), lowpass(bandNoise(0.35, () => 420, 1, (p) => decay(10)(p) * 1.6), 900), delay(click(0.8), 0.12));
+// Падение/удар предмета об пол + отскок.
+sounds.thud = mix(
+  heavy(0.9, 85, 38, 1),
+  lowpass(bandNoise(0.5, () => 500, 0.9, (p) => decay(11)(p) * 1.8), 900),
+  delay(heavy(0.5, 70, 40, 0.4), 0.22),
+);
+// Шорох бумаги.
+sounds.paper = (() => {
+  const o = buf(0.95);
+  const n = bandNoise(0.95, (p) => 4200 + 2500 * Math.sin(p * 40), 0.9, () => 1);
+  for (let i = 0; i < o.length; i++) {
+    const t = i / SR;
+    const crinkle = Math.abs(Math.sin(t * 61) * Math.sin(t * 23.7 + 1.3) * Math.sin(t * 9.1));
+    o[i] = n[i] * crinkle ** 1.6 * bell(t / 0.95) * 2.2;
+  }
+  return o;
+})();
+// Тиканье часов: 4 тика с чередованием высоты.
+sounds.tick = (() => {
+  const t1 = (f) => mix(sine(0.05, () => f, (p) => decay(18)(p) * 0.7), lowpass(bandNoise(0.03, () => 3000, 1.5, (p) => decay(25)(p) * 1.4), 6000));
+  return mix(...[0, 1, 2, 3].map((k) => delay(t1(k % 2 ? 1900 : 2400), k * 1.0)));
+})();
+// Тревожный низкий удар.
+sounds.lowhit = mix(
+  sine(2.2, (p) => 46 + 30 * Math.exp(-7 * p), (p) => decay(1.9)(p) * 1.0),
+  sine(2.2, (p) => 49 + 28 * Math.exp(-7 * p), (p) => decay(2.1)(p) * 0.7),
+  lowpass(bandNoise(0.8, () => 300, 0.7, (p) => decay(7)(p) * 1.2), 700),
+);
+
+// Атмосферы длиной 18 с (фон сцены; громкость задаётся в story.json).
+const AMB = 18;
+const slow = (t, f, ph = 0) => 0.5 + 0.5 * Math.sin(TAU * f * t + ph);
+const scale = (b, g) => b.map((x) => x * g);
+sounds.amb_room = (() => {
+  const rumble = lowpass(buf(AMB).map(() => rnd()), 110);
+  const hum = sine(AMB, () => 50, () => 0.05);
+  const air = bandNoise(AMB, () => 900, 0.7, (p) => 0.05 * (0.6 + 0.4 * slow(p * AMB, 0.13)));
+  return mix(scale(rumble, 9), hum, air);
+})();
+sounds.amb_street = (() => {
+  const traffic = lowpass(buf(AMB).map(() => rnd()), 260).map((x, i) => x * (0.5 + 0.5 * slow(i / SR, 0.09)));
+  const wind = bandNoise(AMB, () => 520, 0.8, (p) => 0.12 * (0.4 + 0.6 * slow(p * AMB, 0.17, 1)));
+  const hiss = bandNoise(AMB, () => 3200, 0.6, () => 0.02);
+  return mix(scale(traffic, 8), wind, hiss);
+})();
+sounds.amb_night = (() => {
+  const wind = bandNoise(AMB, () => 360, 1.1, (p) => 0.2 * (0.3 + 0.7 * slow(p * AMB, 0.11)));
+  const crickets = buf(AMB).map((_, i) => {
+    const t = i / SR;
+    const chirp = Math.max(0, Math.sin(TAU * 7.5 * t)) ** 3 * (slow(t, 0.35) > 0.45 ? 1 : 0.15);
+    return Math.sin(TAU * 4300 * t) * chirp * 0.035;
+  });
+  const city = lowpass(buf(AMB).map(() => rnd()), 140);
+  return mix(wind, crickets, scale(city, 5));
+})();
+sounds.amb_bakery = (() => {
+  const warm = lowpass(buf(AMB).map(() => rnd()), 180);
+  const fire = buf(AMB);
+  for (let i = 0; i < fire.length; i++) if (Math.abs(rnd()) > 0.9993) for (let k = 0; k < 90 && i + k < fire.length; k++) fire[i + k] += rnd() * Math.exp(-k / 18) * 0.6;
+  const hum = sine(AMB, () => 60, () => 0.04);
+  return mix(scale(warm, 7), lowpass(fire, 4500), hum);
+})();
+
 const toWav = (b) => {
   let peak = 0;
   for (const v of b) peak = Math.max(peak, Math.abs(v));

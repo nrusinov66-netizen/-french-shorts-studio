@@ -26,11 +26,11 @@ export type ResolvedStory = {
 
 export const estimateLineDuration = (text: string): number => {
   const words = text.trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1.2, words * 0.36 + 0.4);
+  return Math.max(0.9, words * 0.33 + 0.25);
 };
 
-const GAP = 0.18;
-const TAIL = 0.55;
+const GAP = 0.15;
+const TAIL = 0.4;
 
 export function resolveLines(def: SceneDef): ResolvedLine[] {
   const out: ResolvedLine[] = [];

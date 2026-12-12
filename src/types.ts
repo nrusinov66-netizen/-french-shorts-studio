@@ -148,7 +148,11 @@ export type BackgroundName =
   | "bedroom_night" | "hallway" | "street_night" | "bakery_outside" | "bakery_inside";
 
 export type SfxName =
-  | "whoosh" | "impact" | "riser" | "pop" | "sting" | "heartbeat" | "creak" | "ding" | "steps" | "siren";
+  | "whoosh" | "impact" | "riser" | "pop" | "sting" | "heartbeat" | "creak" | "ding" | "steps" | "siren"
+  | "door_open" | "door_close" | "thud" | "paper" | "tick" | "lowhit";
+
+/** Фоновые «атмосферы» (public/sfx/amb_*.wav): звучат всю сцену тихим слоем. */
+export type AmbienceName = "amb_room" | "amb_street" | "amb_night" | "amb_bakery";
 
 export type SfxEvent = {
   name: SfxName;
@@ -171,6 +175,14 @@ export type SceneDef = {
   popups?: PopupDef[];
   /** Звуковые эффекты сцены (файлы public/sfx, создаются npm run sfx). */
   sfx?: SfxEvent[];
+  /** Атмосфера сцены (комната, улица, ночь, пекарня). */
+  ambience?: { name: AmbienceName; volume?: number };
+  /** Напряжение музыки 0..1 в конце сцены (между сценами плавно меняется). */
+  tension?: number;
+  /** Музыкальный нарастающий «подъём» (сек. внутри сцены): с `from` до `to`, на `to` — удар. */
+  musicRiser?: { from: number; to: number };
+  /** Время (сек. внутри сцены), когда музыка резко обрывается мощным аккордом. Только для финала. */
+  musicCut?: number;
 };
 
 export type StoryMeta = {

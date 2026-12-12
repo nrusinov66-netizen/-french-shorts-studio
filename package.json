@@ -3,12 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "prerender": "npm run sfx && npm run music && npm run check:audio",
     "render": "remotion render src/index.tsx Main out/video.mp4",
     "studio": "remotion studio src/index.tsx",
     "typecheck": "tsc --noEmit",
     "voiceover": "node scripts/export-script.mjs",
     "voiceover:link": "node scripts/export-script.mjs --link",
     "sfx": "node scripts/make-sfx.mjs",
+    "music": "node scripts/make-music.mjs",
+    "check:audio": "node scripts/check-audio-assets.mjs",
+    "verify:audio": "node scripts/verify-audio.mjs",
     "voice:generate": "node scripts/generate-voice.mjs"
   },
   "dependencies": {

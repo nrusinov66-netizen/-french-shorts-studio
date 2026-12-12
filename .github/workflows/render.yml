@@ -46,19 +46,33 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - name: Generate AI voice-over (ElevenLabs)
         if: ${{ inputs.voice }}
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          npm run voice:generate
+        run: npm run voice:generate
 
       - name: Generate sound effects
         run: npm run sfx
 
+      # Музыка строится по story.json (после озвучки, когда тайминги уже финальные).
+      - name: Generate original music
+        run: npm run music
+
+      - name: Check audio files exist
+        run: npm run check:audio
+
       - name: Render MP4
         run: npm run render
+
+      # Мастеринг звука: лимитер без изменения картинки гарантирует отсутствие клиппинга.
+      - name: Master audio (limiter, no clipping)
+        run: |
+          ffmpeg -y -i out/video.mp4 -c:v copy -af "alimiter=limit=0.9:level=false:attack=5:release=50" -c:a aac -b:a 192k out/video_mastered.mp4
+          mv out/video_mastered.mp4 out/video.mp4
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
@@ -81,6 +95,4 @@ jobs:
 
       # Проверка звука в готовом MP4 идёт после выгрузки артефактов: даже если она упадёт, видео не потеряется.
       - name: Verify audio in final MP4
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          node scripts/verify-audio.mjs out/video.mp4
+        run: node scripts/verify-audio.mjs out/video.mp4

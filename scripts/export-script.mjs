@@ -15,9 +15,9 @@ const story = JSON.parse(readFileSync(storyPath, "utf8"));
 const fps = story.meta.fps ?? 60;
 const link = process.argv.includes("--link");
 
-const estimate = (text) => Math.max(1.2, text.trim().split(/\s+/).filter(Boolean).length * 0.36 + 0.4);
-const GAP = 0.18;
-const TAIL = 0.55;
+const estimate = (text) => Math.max(0.9, text.trim().split(/\s+/).filter(Boolean).length * 0.33 + 0.25);
+const GAP = 0.15;
+const TAIL = 0.4;
 
 const linesOf = (scene) => {
   let cursor = 0.15;
@@ -75,6 +75,8 @@ if (link) {
     for (const k of scene.camera ?? []) k.t = shift(k.t);
     for (const p of scene.popups ?? []) p.at = shift(p.at);
     for (const e of scene.sfx ?? []) e.at = shift(e.at);
+    if (scene.musicRiser) { scene.musicRiser.from = shift(scene.musicRiser.from); scene.musicRiser.to = shift(scene.musicRiser.to); }
+    if (scene.musicCut !== undefined) scene.musicCut = shift(scene.musicCut);
     if (scene.duration) scene.duration = r2(scene.duration + delta);
   }
   writeFileSync(storyPath, JSON.stringify(story, null, 2) + "\n");
@@ -83,7 +85,10 @@ if (link) {
 
 let t = 0;
 const items = [];
-const cues = { fps, voice: [], sfx: [], totalSec: 0 };
+const cues = { fps, voice: [], sfx: [], busy: [], music: null, ambience: [], totalSec: 0 };
+const CUT_TAIL = 0.35; // как в make-music.mjs
+let musicCutAbs = null;
+const musicScenes = [];
 for (const scene of story.scenes) {
   const lines = linesOf(scene);
   const end = lines.reduce((m, l) => Math.max(m, l.start + l.dur), 0);
@@ -106,9 +111,32 @@ for (const scene of story.scenes) {
     if (existsSync(join(root, file))) cues.voice.push({ file, start: t + l.start, end: t + l.start + l.dur });
   }
   for (const e of scene.sfx ?? []) cues.sfx.push({ name: e.name, scene: scene.id, t: t + e.at });
+  // «занятые» интервалы: эффекты, автозвуки переходов и титров (≈2,5 с хвост) — там музыку отдельно не измеряем
+  for (const e of scene.sfx ?? []) cues.busy.push([t + e.at - 0.3, t + e.at + 2.6]);
+  for (const p of scene.popups ?? []) cues.busy.push([t + p.at - 0.2, t + p.at + 1.6]);
+  if (scene.transition && scene.transition.type !== "cut") cues.busy.push([t - 0.2, t + 1.5]);
+  if (scene.musicRiser) cues.busy.push([t + scene.musicRiser.to - 0.2, t + scene.musicRiser.to + 1.6]);
+  if (scene.ambience) cues.ambience.push({ name: scene.ambience.name, scene: scene.id, start: t, end: t + Math.round(sceneDur * fps) / fps });
+  if (scene.musicCut !== undefined) musicCutAbs = t + scene.musicCut + CUT_TAIL;
+  musicScenes.push({ t0: t, t1: t + Math.round(sceneDur * fps) / fps, tension: scene.tension ?? 0 });
   t += Math.round(sceneDur * fps) / fps;
 }
 cues.totalSec = t;
+// окна «только музыка»: сцены с напряжением ≥ 0,4, вне голоса и эффектов, до обрыва, длиной ≥ 0,6 с
+{
+  const busy = [...cues.busy, ...cues.voice.map((v) => [v.start - 0.1, v.end + 0.15])];
+  const lim = musicCutAbs ?? t;
+  const wins = [];
+  for (const sc of musicScenes.filter((x) => x.tension >= 0.4)) {
+    let a = sc.t0;
+    const iv = busy.filter(([x, y]) => y > sc.t0 && x < sc.t1).sort((p, q) => p[0] - q[0]);
+    const gaps = [];
+    for (const [x, y] of iv) { if (x - a >= 0.6) gaps.push([a, x]); a = Math.max(a, y); }
+    if (sc.t1 - a >= 0.6) gaps.push([a, sc.t1]);
+    for (const [x, y] of gaps) if (y <= lim - 0.1) wins.push([Math.round((x + 0.05) * 100) / 100, Math.round((Math.min(y, x + 1.2) - 0.05) * 100) / 100]);
+  }
+  cues.music = { cutAt: musicCutAbs, windows: wins.slice(0, 12), afterCut: musicCutAbs === null ? null : [musicCutAbs + 0.05, musicCutAbs + 0.3] };
+}
 
 const ts = (sec) => {
   const ms = Math.round(sec * 1000);

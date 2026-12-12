@@ -104,14 +104,15 @@ function voiceWindows(scenes: ResolvedScene[], fps: number): Array<[number, numb
   return out;
 }
 
-const DUCK = 0.4; // во время голоса эффекты и музыка тише в 2,5 раза
-const makeDuck = (windows: Array<[number, number]>, fps: number) => {
+const DUCK_SFX = 0.5; // во время голоса эффекты и атмосферы тише вдвое
+const DUCK_MUSIC = 0.35; // музыка тише почти втрое: голос всегда главный
+const makeDuck = (windows: Array<[number, number]>, fps: number, depth: number) => {
   const ramp = Math.max(1, Math.round(fps * 0.12));
   return (abs: number): number => {
     let factor = 1;
     for (const [a, b] of windows) {
       const r = abs < a ? clamp((a - abs) / ramp) : abs > b ? clamp((abs - b) / ramp) : 0;
-      factor = Math.min(factor, DUCK + (1 - DUCK) * r);
+      factor = Math.min(factor, depth + (1 - depth) * r);
     }
     return factor;
   };
@@ -122,7 +123,8 @@ export const Story: React.FC = () => {
   const { fps, durationInFrames } = useVideoConfig();
   const resolved = useMemo(() => resolveStory(story), []);
   const sfxCues = useMemo(() => collectSfx(resolved.scenes, fps, story.meta.autoSfx !== false), [resolved, fps]);
-  const duck = useMemo(() => makeDuck(voiceWindows(resolved.scenes, fps), fps), [resolved, fps]);
+  const duck = useMemo(() => makeDuck(voiceWindows(resolved.scenes, fps), fps, DUCK_SFX), [resolved, fps]);
+  const duckMusic = useMemo(() => makeDuck(voiceWindows(resolved.scenes, fps), fps, DUCK_MUSIC), [resolved, fps]);
   const progress = clamp(frame / Math.max(1, durationInFrames - 1));
 
   return (
@@ -148,7 +150,23 @@ export const Story: React.FC = () => {
           <Audio src={staticFile(`sfx/${c.name}.wav`)} volume={(f) => c.volume * duck(c.frame + f)} />
         </Sequence>
       ))}
-      {story.music && <Audio src={staticFile(story.music.file)} volume={(f) => (story.music?.volume ?? 0.25) * duck(f)} loop />}
+      {/* атмосфера сцены: плавно входит и выходит, под голосом тише */}
+      {resolved.scenes.map((s) => {
+        const amb = s.def.ambience;
+        if (!amb) return null;
+        const len = s.frames + s.tailFrames;
+        const fi = Math.max(1, Math.round(0.3 * fps));
+        const fo = Math.max(1, Math.round(0.4 * fps));
+        return (
+          <Sequence key={`amb-${s.def.id}`} from={s.startFrame} durationInFrames={len}>
+            <Audio
+              src={staticFile(`sfx/${amb.name}.wav`)}
+              volume={(f) => (amb.volume ?? 0.08) * clamp(Math.min(f / fi, (len - f) / fo)) * duck(s.startFrame + f)}
+            />
+          </Sequence>
+        );
+      })}
+      {story.music && <Audio src={staticFile(story.music.file)} volume={(f) => (story.music?.volume ?? 0.5) * duckMusic(f)} />}
       {resolved.endCardFrames > 0 && story.meta.endCard && (
         <Sequence from={resolved.storyFrames} durationInFrames={resolved.endCardFrames}>
           <EndCard text={story.meta.endCard} />
