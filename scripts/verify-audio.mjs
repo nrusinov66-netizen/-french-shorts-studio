@@ -39,11 +39,17 @@ for (const v of cues.voice) {
   const { max } = stats(v.start + 0.1, Math.min(0.6, v.end - v.start - 0.1));
   max > -45 ? ok(`голос ${v.file.split("/").pop()} @${v.start.toFixed(2)}с ${max.toFixed(1)} дБ`) : fail(`голос ${v.file} @${v.start.toFixed(2)}с: тишина (${max} дБ)`);
 }
+let sfxChecked = 0, sfxSkipped = 0;
 for (const s of cues.sfx) {
-  if (overlapsVoice(s.t, s.t + 0.4)) { console.log(`skip ${s.name}@${s.t.toFixed(2)}с (под голосом)`); continue; }
-  const { max } = stats(s.t + 0.02, 0.8);
-  max > -45 ? ok(`эффект ${s.name} @${s.t.toFixed(2)}с ${max.toFixed(1)} дБ`) : fail(`эффект ${s.name} @${s.t.toFixed(2)}с: тишина (${max} дБ)`);
+  // Эффект проверяем в «свободном» окне без речи: целиком (0,8 с) или хотя бы по атаке (0,25 с), если дальше идёт голос.
+  const full = !overlapsVoice(s.t, s.t + 0.8);
+  const attack = !full && s.name !== "riser" && !overlapsVoice(s.t, s.t + 0.27);
+  if (!full && !attack) { sfxSkipped++; console.log(`skip ${s.name}@${s.t.toFixed(2)}с (целиком под голосом)`); continue; }
+  const { max } = stats(s.t + 0.02, full ? 0.8 : 0.25);
+  sfxChecked++;
+  max > -45 ? ok(`эффект ${s.name} @${s.t.toFixed(2)}с ${max.toFixed(1)} дБ${attack ? " (по атаке, дальше речь)" : ""}`) : fail(`эффект ${s.name} @${s.t.toFixed(2)}с: тишина (${max} дБ)`);
 }
+console.log(`Эффекты: проверено ${sfxChecked} из ${cues.sfx.length}, пропущено ${sfxSkipped} (целиком под речью)`);
 
 // 2) музыка и атмосфера
 const m = cues.music;

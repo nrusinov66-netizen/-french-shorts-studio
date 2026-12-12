@@ -192,23 +192,27 @@
       "sfx": [
         {
           "name": "lowhit",
-          "at": 0,
-          "volume": 0.55
+          "volume": 0.55,
+          "at": 0
         },
         {
           "name": "tick",
-          "at": 0.15,
-          "volume": 0.3
+          "volume": 0.3,
+          "at": 0.15
         },
         {
           "name": "steps",
-          "at": 4.49,
-          "volume": 0.3
+          "volume": 0.3,
+          "at": 4.59,
+          "afterLine": 1,
+          "offset": -0.9
         },
         {
           "name": "heartbeat",
-          "at": 4.99,
-          "volume": 0.45
+          "volume": 0.45,
+          "at": 5.49,
+          "afterLine": 1,
+          "offset": 0.0
         }
       ],
       "ambience": {
@@ -338,18 +342,22 @@
       "sfx": [
         {
           "name": "steps",
-          "at": 0,
-          "volume": 0.35
+          "volume": 0.35,
+          "at": 0
         },
         {
           "name": "paper",
-          "at": 0.62,
-          "volume": 0.5
+          "volume": 0.5,
+          "at": 2.68,
+          "afterLine": 0,
+          "offset": 0.0
         },
         {
           "name": "lowhit",
-          "at": 4.23,
-          "volume": 0.5
+          "volume": 0.5,
+          "at": 6.15,
+          "afterLine": 1,
+          "offset": 0.0
         }
       ],
       "ambience": {
@@ -495,23 +503,29 @@
       "sfx": [
         {
           "name": "door_open",
-          "at": 0,
-          "volume": 0.45
+          "volume": 0.45,
+          "at": 0
         },
         {
           "name": "lowhit",
-          "at": 3.8,
-          "volume": 0.5
+          "volume": 0.5,
+          "at": 4.83,
+          "afterLine": 1,
+          "offset": 0.0
         },
         {
           "name": "sting",
-          "at": 4.98,
-          "volume": 0.35
+          "volume": 0.4,
+          "at": 6.55,
+          "afterLine": 2,
+          "offset": 0.0
         },
         {
           "name": "heartbeat",
-          "at": 7.1,
-          "volume": 0.4
+          "volume": 0.4,
+          "at": 8.24,
+          "afterLine": 3,
+          "offset": 0.0
         }
       ],
       "ambience": {
@@ -622,13 +636,24 @@
       "sfx": [
         {
           "name": "paper",
-          "at": 0.2,
-          "volume": 0.45
+          "volume": 0.45,
+          "at": 3.34,
+          "afterLine": 0,
+          "offset": 0.0
         },
         {
           "name": "ding",
-          "at": 6.86,
-          "volume": 0.4
+          "volume": 0.4,
+          "at": 6.71,
+          "afterLine": 1,
+          "offset": 0.0
+        },
+        {
+          "name": "lowhit",
+          "volume": 0.4,
+          "at": 8.1,
+          "afterLine": 2,
+          "offset": 0.0
         }
       ],
       "ambience": {
@@ -800,28 +825,29 @@
       "sfx": [
         {
           "name": "steps",
-          "at": 0.12,
-          "volume": 0.4
+          "volume": 0.3,
+          "at": 0.12
         },
         {
           "name": "steps",
-          "at": 1.32,
-          "volume": 0.4
+          "volume": 0.3,
+          "at": 2.01,
+          "afterLine": 0,
+          "offset": -1.0
         },
         {
           "name": "steps",
-          "at": 2.52,
-          "volume": 0.4
-        },
-        {
-          "name": "steps",
-          "at": 3.06,
-          "volume": 0.25
+          "volume": 0.25,
+          "at": 3.01,
+          "afterLine": 0,
+          "offset": 0.0
         },
         {
           "name": "lowhit",
-          "at": 4.16,
-          "volume": 0.45
+          "volume": 0.45,
+          "at": 4.5,
+          "afterLine": 1,
+          "offset": 0.0
         }
       ],
       "ambience": {
@@ -919,18 +945,22 @@
       "sfx": [
         {
           "name": "steps",
-          "at": 0,
-          "volume": 0.35
+          "volume": 0.3,
+          "at": 0
         },
         {
           "name": "lowhit",
-          "at": 2.02,
-          "volume": 0.4
+          "volume": 0.45,
+          "at": 3.01,
+          "afterLine": 0,
+          "offset": 0.0
         },
         {
           "name": "door_open",
-          "at": 5.41,
-          "volume": 0.6
+          "volume": 0.6,
+          "at": 6.08,
+          "afterLine": 2,
+          "offset": 0.0
         }
       ],
       "ambience": {
@@ -1029,18 +1059,18 @@
       "sfx": [
         {
           "name": "door_close",
-          "at": 0,
-          "volume": 0.6
+          "volume": 0.6,
+          "at": 0
         },
         {
           "name": "tick",
-          "at": 0.3,
-          "volume": 0.25
+          "volume": 0.25,
+          "at": 0.3
         },
         {
           "name": "riser",
-          "at": 2.77,
-          "volume": 0.5
+          "volume": 0.5,
+          "at": 2.77
         }
       ],
       "ambience": {
@@ -1176,14 +1206,23 @@
       ],
       "sfx": [
         {
+          "name": "thud",
+          "volume": 0.45,
+          "at": 2.35,
+          "afterLine": 0,
+          "offset": 0.0
+        },
+        {
           "name": "heartbeat",
-          "at": 3.25,
-          "volume": 0.4
+          "volume": 0.45,
+          "at": 5.21,
+          "afterLine": 1,
+          "offset": 0.0
         },
         {
           "name": "riser",
-          "at": 5.99,
-          "volume": 0.45
+          "volume": 0.45,
+          "at": 5.99
         }
       ],
       "ambience": {
@@ -1314,18 +1353,27 @@
       "sfx": [
         {
           "name": "door_open",
-          "at": 0,
-          "volume": 0.5
-        },
-        {
-          "name": "sting",
-          "at": 0.32,
-          "volume": 0.5
+          "volume": 0.5,
+          "at": 0
         },
         {
           "name": "steps",
-          "at": 0.5,
-          "volume": 0.4
+          "volume": 0.3,
+          "at": 0.5
+        },
+        {
+          "name": "sting",
+          "volume": 0.5,
+          "at": 2.88,
+          "afterLine": 0,
+          "offset": 0.0
+        },
+        {
+          "name": "lowhit",
+          "volume": 0.45,
+          "at": 4.6,
+          "afterLine": 1,
+          "offset": 0.0
         }
       ],
       "ambience": {
@@ -1453,19 +1501,23 @@
       ],
       "sfx": [
         {
-          "name": "ding",
-          "at": 0.62,
-          "volume": 0.45
+          "name": "riser",
+          "volume": 0.45,
+          "at": 0.71
         },
         {
-          "name": "riser",
-          "at": 0.71,
-          "volume": 0.45
+          "name": "ding",
+          "volume": 0.45,
+          "at": 1.45,
+          "afterLine": 0,
+          "offset": -0.9
         },
         {
           "name": "sting",
-          "at": 2.55,
-          "volume": 0.5
+          "volume": 0.5,
+          "at": 2.35,
+          "afterLine": 0,
+          "offset": 0.0
         }
       ],
       "ambience": {
@@ -1567,13 +1619,15 @@
       "sfx": [
         {
           "name": "siren",
-          "at": 0,
-          "volume": 0.35
+          "volume": 0.3,
+          "at": 0
         },
         {
           "name": "lowhit",
-          "at": 3.26,
-          "volume": 0.3
+          "volume": 0.4,
+          "at": 3.11,
+          "afterLine": 0,
+          "offset": 0.0
         }
       ],
       "ambience": {
@@ -1664,7 +1718,7 @@
       "popups": [
         {
           "text": "MA MAIN ?!",
-          "at": 10.48,
+          "at": 10.88,
           "dur": 1.6,
           "y": 0.16,
           "style": "shake",
@@ -1764,42 +1818,57 @@
         {
           "speaker": "odette",
           "text": "Tu ne te souviens de rien ?",
-          "at": 11.83
+          "at": 12.13,
+          "gap": 1.45
         }
       ],
       "sfx": [
         {
           "name": "paper",
-          "at": 1.97,
-          "volume": 0.5
+          "volume": 0.5,
+          "at": 2.02,
+          "afterLine": 0,
+          "offset": 0.0
         },
         {
           "name": "tick",
-          "at": 4.55,
-          "volume": 0.3
+          "volume": 0.3,
+          "at": 3.9
         },
         {
           "name": "heartbeat",
-          "at": 8.28,
-          "volume": 0.5
+          "volume": 0.5,
+          "at": 8.43,
+          "afterLine": 2,
+          "offset": 0.0
         },
         {
           "name": "heartbeat",
-          "at": 11.53,
-          "volume": 0.5
+          "volume": 0.5,
+          "at": 11.68,
+          "afterLine": 3,
+          "offset": 1.0
         },
         {
           "name": "lowhit",
-          "at": 14.79,
-          "volume": 0.7
+          "volume": 0.7,
+          "at": 15.09
         }
       ],
       "ambience": {
         "name": "amb_bakery",
-        "volume": 0.06
+        "volume": 0.04
       },
       "tension": 0.95,
-      "musicCut": 10.58
+      "musicCut": 10.88,
+      "musicCutAfter": {
+        "line": 3,
+        "offset": 0.2
+      },
+      "musicRiser": {
+        "from": 9.88,
+        "to": 10.88
+      }
     }
   ],
   "music": {

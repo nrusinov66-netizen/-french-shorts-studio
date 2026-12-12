@@ -133,11 +133,12 @@ for (const s of scenes) {
       lp += (0.05 + 0.5 * p) * (rnd() - lp);
       return (Math.sin(TAU * ph) * 0.35 + lp * 0.9) * p * p;
     }, 0.55);
-    stab(b, [146.83, 220, 293.66, 349.23], 0.55);
+    if (s.sc.musicCut === undefined || Math.abs(s.t0 + s.sc.musicCut - b) > 1e-3) stab(b, [146.83, 220, 293.66, 349.23], 0.55);
   }
   if (s.sc.musicCut !== undefined) {
     const c = s.t0 + s.sc.musicCut;
-    stab(c, [73.42, 110, 146.83, 220, 277.18, 349.23, 415.3], 1.2); // Dm с тритоновой остротой
+    stab(c, [36.71, 73.42, 110, 146.83, 220, 277.18, 349.23, 415.3], 2.4); // Dm с тритоновой остротой, мощнее всех акцентов
+    add(dry, c, 0.35, (t) => rnd() * Math.exp(-9 * t), 0.9); // удар «тарелки»
     cutAbs = c + CUT_TAIL;
   }
 }

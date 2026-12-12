@@ -95,6 +95,8 @@ export type SceneCharacter = {
 };
 
 export type LineDef = {
+  /** Точная пауза (сек.) после конца речи предыдущей реплики; при подстановке озвучки сохраняется. */
+  gap?: number;
   /** Ключ персонажа или "narrator". */
   speaker: string;
   text: string;
@@ -159,6 +161,9 @@ export type SfxEvent = {
   /** Время внутри сцены, сек. */
   at: number;
   volume?: number;
+  /** Привязка к паузе после реплики №N: при подстановке озвучки `at` = конец речи + offset. */
+  afterLine?: number;
+  offset?: number;
 };
 
 export type SceneDef = {
@@ -183,6 +188,8 @@ export type SceneDef = {
   musicRiser?: { from: number; to: number };
   /** Время (сек. внутри сцены), когда музыка резко обрывается мощным аккордом. Только для финала. */
   musicCut?: number;
+  /** Привязка обрыва к концу реплики: musicCut = конец речи + offset (пересчитывается при подстановке озвучки). */
+  musicCutAfter?: { line: number; offset: number };
 };
 
 export type StoryMeta = {

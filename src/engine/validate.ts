@@ -149,6 +149,13 @@ export function parseStory(raw: unknown): StoryData {
     }
     if (scene.tension !== undefined) num(`${p}.tension`, scene.tension, 0, 1);
     if (scene.musicCut !== undefined) num(`${p}.musicCut`, scene.musicCut, 0, 600);
+    if (scene.musicCutAfter !== undefined) {
+      if (!isObj(scene.musicCutAfter)) fail(`${p}.musicCutAfter`, "ожидался объект");
+      else {
+        num(`${p}.musicCutAfter.line`, scene.musicCutAfter.line, 0, 99);
+        num(`${p}.musicCutAfter.offset`, scene.musicCutAfter.offset, -5, 5);
+      }
+    }
     if (scene.musicRiser !== undefined) {
       if (!isObj(scene.musicRiser)) fail(`${p}.musicRiser`, "ожидался объект");
       else {

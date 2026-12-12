@@ -104,7 +104,7 @@ function voiceWindows(scenes: ResolvedScene[], fps: number): Array<[number, numb
   return out;
 }
 
-const DUCK_SFX = 0.5; // во время голоса эффекты и атмосферы тише вдвое
+const DUCK_SFX = 0.55; // под голосом эффекты и атмосферы тише ~вдвое, но остаются слышными
 const DUCK_MUSIC = 0.35; // музыка тише почти втрое: голос всегда главный
 const makeDuck = (windows: Array<[number, number]>, fps: number, depth: number) => {
   const ramp = Math.max(1, Math.round(fps * 0.12));

@@ -57,11 +57,18 @@ if (link) {
   for (const scene of story.scenes) {
     let delta = 0;
     let prevEnd = 0;
+    let prevSpeechEnd = 0;
     const marks = [];
     for (const l of linesOf(scene).map((x) => ({ ...x }))) {
       const orig = scene.lines[l.index];
       const old = l.start;
       let start = old + delta;
+      if (orig.gap !== undefined && l.index > 0) {
+        // Точная пауза после конца речи предыдущей реплики (для драматических пауз и музыкального обрыва).
+        const target = prevSpeechEnd + orig.gap;
+        delta += target - start;
+        start = target;
+      }
       if (start < prevEnd + GAP) {
         delta += prevEnd + GAP - start;
         start = prevEnd + GAP;
@@ -69,6 +76,7 @@ if (link) {
       marks.push([old, delta]);
       orig.at = r2(start);
       prevEnd = start + l.dur;
+      prevSpeechEnd = start + l.dur - (orig.audio ? 0.15 : 0);
     }
     const shift = (t) => r2(t + marks.reduce((d, [o, dd]) => (t >= o - 1e-9 ? dd : d), 0));
     for (const c of scene.characters) for (const k of c.timeline) k.t = shift(k.t);
@@ -77,6 +85,17 @@ if (link) {
     for (const e of scene.sfx ?? []) e.at = shift(e.at);
     if (scene.musicRiser) { scene.musicRiser.from = shift(scene.musicRiser.from); scene.musicRiser.to = shift(scene.musicRiser.to); }
     if (scene.musicCut !== undefined) scene.musicCut = shift(scene.musicCut);
+    // Эффекты и обрыв музыки, привязанные к паузе после реплики, перепривязываем к реальному концу речи.
+    const speechEnd = (n) => {
+      const l = scene.lines[n];
+      const d = l.dur ?? Math.max(0.9, l.text.trim().split(/\s+/).filter(Boolean).length * 0.33 + 0.25);
+      return l.at + d - (l.audio ? 0.15 : 0);
+    };
+    for (const e of scene.sfx ?? []) if (e.afterLine !== undefined) e.at = r2(Math.max(0, speechEnd(e.afterLine) + (e.offset ?? 0)));
+    if (scene.musicCutAfter) {
+      scene.musicCut = r2(speechEnd(scene.musicCutAfter.line) + scene.musicCutAfter.offset);
+      if (scene.musicRiser) { scene.musicRiser.to = scene.musicCut; scene.musicRiser.from = r2(Math.max(0, scene.musicCut - 1.0)); }
+    }
     if (scene.duration) scene.duration = r2(scene.duration + delta);
   }
   writeFileSync(storyPath, JSON.stringify(story, null, 2) + "\n");
@@ -108,7 +127,7 @@ for (const scene of story.scenes) {
   }
   for (const l of lines) {
     const file = `public/audio/${scene.id}_${l.index}.mp3`;
-    if (existsSync(join(root, file))) cues.voice.push({ file, start: t + l.start, end: t + l.start + l.dur });
+    if (existsSync(join(root, file))) cues.voice.push({ file, start: t + l.start, end: t + l.start + l.dur - 0.15 }); // реальный конец речи (без запаса 0,15 с)
   }
   for (const e of scene.sfx ?? []) cues.sfx.push({ name: e.name, scene: scene.id, t: t + e.at });
   // «занятые» интервалы: эффекты, автозвуки переходов и титров (≈2,5 с хвост) — там музыку отдельно не измеряем
