@@ -34,7 +34,8 @@ function stats(t, d, filter = "") {
 }
 
 // 1) озвучка и эффекты
-const overlapsVoice = (a, b) => cues.voice.some((v) => a < v.end && b > v.start);
+// допуск 0,05 с на округления: эффект, поставленный ровно на конец речи, не считаем лежащим «под голосом»
+const overlapsVoice = (a, b) => cues.voice.some((v) => a < v.end - 0.05 && b > v.start);
 for (const v of cues.voice) {
   const { max } = stats(v.start + 0.1, Math.min(0.6, v.end - v.start - 0.1));
   max > -45 ? ok(`голос ${v.file.split("/").pop()} @${v.start.toFixed(2)}с ${max.toFixed(1)} дБ`) : fail(`голос ${v.file} @${v.start.toFixed(2)}с: тишина (${max} дБ)`);

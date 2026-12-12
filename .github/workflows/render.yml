@@ -49,6 +49,19 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
 
+      # Кэш озвучки по тексту реплик и голосам: повторный запуск с теми же репликами не тратит кредиты ElevenLabs.
+      - name: Compute voice cache key
+        if: ${{ inputs.voice }}
+        id: voicekey
+        run: node -e "const s=require('./story/story.json');const h=require('crypto').createHash('sha256');h.update(JSON.stringify([s.meta.narratorVoiceId,s.characters,s.scenes.map(c=>c.lines.map(l=>[c.id,l.speaker,l.text,l.tts]))]));h.update(require('fs').readFileSync('scripts/generate-voice.mjs'));console.log('key='+h.digest('hex').slice(0,24))" >> "$GITHUB_OUTPUT"
+
+      - name: Restore voice-over cache
+        if: ${{ inputs.voice }}
+        uses: actions/cache@v4
+        with:
+          path: public/audio
+          key: voice-${{ steps.voicekey.outputs.key }}
+
       - name: Generate AI voice-over (ElevenLabs)
         if: ${{ inputs.voice }}
         env:
