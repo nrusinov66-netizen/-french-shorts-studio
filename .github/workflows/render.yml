@@ -64,17 +64,28 @@ jobs:
         run: node -e "const s=require('./story/story.json');const h=require('crypto').createHash('sha256');h.update(JSON.stringify([s.meta.narratorVoiceId,s.characters,s.scenes.map(c=>c.lines.map(l=>[c.id,l.speaker,l.text,l.tts,l.tone]))]));h.update(require('fs').readFileSync('scripts/generate-voice.mjs'));console.log('key='+h.digest('hex').slice(0,24))" >> "$GITHUB_OUTPUT"
 
       - name: Restore voice-over cache
+        id: vcache
         if: ${{ inputs.voice }}
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: public/audio
           key: voice-${{ steps.voicekey.outputs.key }}
 
       - name: Generate AI voice-over (ElevenLabs)
+        id: vgen
         if: ${{ inputs.voice }}
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: npm run voice:generate
+
+      # Кэш сохраняем сразу после озвучки (а не в конце job), чтобы упавшая поздняя проверка не заставляла
+      # заново тратить кредиты ElevenLabs.
+      - name: Save voice-over cache
+        if: ${{ inputs.voice && steps.vgen.outcome == 'success' && steps.vcache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v4
+        with:
+          path: public/audio
+          key: voice-${{ steps.voicekey.outputs.key }}
 
       - name: Generate sound effects
         run: npm run sfx

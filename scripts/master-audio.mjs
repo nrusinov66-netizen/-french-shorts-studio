@@ -40,7 +40,7 @@ let best = null;
 const attempts = [];
 for (let k = 0; k < 5; k++) {
   const limit = Math.pow(10, ceilDb / 20);
-  const chain = `acompressor=threshold=-22dB:ratio=2.2:attack=10:release=180:knee=6dB,volume=${gain.toFixed(2)}dB,alimiter=limit=${limit.toFixed(4)}:attack=3:release=60:level=false`;
+  const chain = `acompressor=threshold=-20dB:ratio=1.8:attack=10:release=180:knee=6dB,volume=${gain.toFixed(2)}dB,alimiter=limit=${limit.toFixed(4)}:attack=3:release=60:level=false`;
   const wavOut = join(work, `out${k}.wav`);
   const outMp4 = join(work, `out${k}.mp4`);
   ff(["-i", wavIn, "-af", chain, "-c:a", "pcm_f32le", wavOut]);

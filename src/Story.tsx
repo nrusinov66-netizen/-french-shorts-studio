@@ -108,13 +108,13 @@ function voiceWindows(scenes: ResolvedScene[], fps: number): Array<[number, numb
 // см. scripts/generate-voice.mjs, поэтому глубина приглушения даёт предсказуемый запас голоса над фоном).
 // Глубина приглушения по эффектам (множитель громкости под речью). Измерено по реальным wav: при такой глубине каждый эффект
 // остаётся ≥ 10 дБ ниже выровненного голоса, вне речи звучит в полную силу.
-const DUCK_SFX = 0.12; // обычные эффекты: −18 дБ
+const DUCK_SFX = 0.07; // обычные эффекты: −23 дБ
 const DUCK_BY_NAME: Record<string, number> = {
-  impact: 0.2, sting: 0.2, siren: 0.2, // «важные»: слышны (−12 дБ), но не перекрывают речь
-  lowhit: 0.09, // низкий удар богат энергией, а речи не мешает по частоте — глушим сильнее
+  impact: 0.12, sting: 0.12, siren: 0.12, // «важные»: слышны (−12 дБ), но не перекрывают речь
+  lowhit: 0.06, // низкий удар богат энергией, а речи не мешает по частоте — глушим сильнее
 };
-const DUCK_AMBIENCE = 0.25; // атмосфера
-const DUCK_MUSIC = 0.11; // музыка: −19 дБ под речью
+const DUCK_AMBIENCE = 0.18; // атмосфера
+const DUCK_MUSIC = 0.08; // музыка: −22 дБ под речью
 const makeDuck = (windows: Array<[number, number]>, fps: number, depth: number) => {
   const ramp = Math.max(1, Math.round(fps * 0.12));
   return (abs: number): number => {
