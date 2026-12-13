@@ -7,24 +7,28 @@ type Props = {
   time: number;
   speakerName: (speaker: string) => string;
   speakerColor: (speaker: string) => string;
+  /** "punch": 1–3 слова на экране, акцентные слова цветом. */
+  style?: "classic" | "punch";
 };
 
 const MAX_WORDS = 5;
+const ACCENT = "#ff3b3b";
 
 /** Делит текст реплики на «страницы» по несколько слов, как в TikTok-субтитрах. */
-export function chunkWords(text: string): string[][] {
-  const words = text.trim().split(/\s+/);
+export function chunkWords(text: string, maxWords = MAX_WORDS): string[][] {
+  const words = text.replace(/[«»]/g, "").trim().split(/\s+/).filter(Boolean);
   const pages: string[][] = [];
-  const n = Math.max(1, Math.ceil(words.length / MAX_WORDS));
+  const n = Math.max(1, Math.ceil(words.length / maxWords));
   const per = Math.ceil(words.length / n);
   for (let i = 0; i < words.length; i += per) pages.push(words.slice(i, i + per));
   return pages;
 }
 
-export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerColor }) => {
+export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerColor, style = "classic" }) => {
+  const punch = style === "punch";
   const line = lines.find((l) => time >= l.start && time < l.end + 0.08);
   if (!line) return null;
-  const pages = chunkWords(line.text);
+  const pages = chunkWords(line.text, punch ? 3 : MAX_WORDS);
   const total = pages.reduce((s, p) => s + p.join(" ").length, 0);
   const span = line.end - line.start;
   const local = clamp((time - line.start) / span);
@@ -56,6 +60,8 @@ export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerCo
   const pop = easeOutBack(clamp(sinceStart / 0.18), 2.2);
   const isNarrator = line.speaker === "narrator";
   const color = isNarrator ? "#ffffff" : speakerColor(line.speaker);
+  const norm = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+  const accents = new Set((line.accent ?? []).map(norm));
 
   return (
     <div
@@ -63,7 +69,7 @@ export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerCo
         position: "absolute",
         left: 60,
         right: 60,
-        top: 1300,
+        top: punch ? 1260 : 1300,
         height: 300,
         display: "flex",
         flexDirection: "column",
@@ -74,7 +80,7 @@ export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerCo
         opacity: clamp(sinceStart / 0.06),
       }}
     >
-      {!isNarrator && (
+      {!isNarrator && !punch && (
         <div
           style={{
             background: color,
@@ -102,7 +108,7 @@ export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerCo
           textAlign: "center",
           fontFamily: "'Arial Black', Impact, 'DejaVu Sans', sans-serif",
           fontWeight: 900,
-          fontSize: 74,
+          fontSize: punch ? 92 : 74,
           lineHeight: 1.14,
           textTransform: "uppercase",
           color: "#fff",
@@ -118,8 +124,8 @@ export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerCo
             <span
               key={i}
               style={{
-                color: active ? "#ffe14a" : "#ffffff",
-                opacity: upcoming ? 0.55 : 1,
+                color: accents.has(norm(w)) ? ACCENT : active && !punch ? "#ffe14a" : "#ffffff",
+                opacity: upcoming && !punch ? 0.55 : 1,
                 display: "inline-block",
                 transform: active ? "scale(1.12) rotate(-1.5deg)" : "none",
               }}

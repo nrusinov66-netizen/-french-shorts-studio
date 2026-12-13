@@ -108,6 +108,12 @@ export type LineDef = {
   label?: string;
   /** false — не озвучивать через TTS (например, «Miaou !»). */
   tts?: boolean;
+  /** Слова (без учёта регистра), которые в субтитрах выделяются цветом-акцентом. */
+  accent?: string[];
+  /** Какой персонаж «говорит» ртом, пока диктор читает реплику (один голос на всё видео). */
+  mouth?: string;
+  /** Подача диктора: меняет настройки голоса ElevenLabs. */
+  tone?: "calm" | "tense" | "whisper" | "punch";
   /** Файл озвучки в public/ (например "audio/s1_l1.mp3"). Необязательно. */
   audio?: string;
 };
@@ -182,6 +188,8 @@ export type SceneDef = {
   sfx?: SfxEvent[];
   /** Атмосфера сцены (комната, улица, ночь, пекарня). */
   ambience?: { name: AmbienceName; volume?: number };
+  /** Подпись главы в углу экрана (HUD), например «ACTE 1 · TA CHAMBRE». */
+  chapter?: string;
   /** Напряжение музыки 0..1 в конце сцены (между сценами плавно меняется). */
   tension?: number;
   /** Музыкальный нарастающий «подъём» (сек. внутри сцены): с `from` до `to`, на `to` — удар. */
@@ -203,6 +211,12 @@ export type StoryMeta = {
   narratorVoiceId?: string;
   /** false — отключить автоматические звуки переходов и титров. */
   autoSfx?: boolean;
+  /** true — ВСЕ реплики читает один голос meta.narratorVoiceId (постоянный рассказчик). */
+  singleVoice?: boolean;
+  /** "punch" — субтитры по 1–3 слова с цветным акцентом; "classic" — прежний вид. */
+  subtitleStyle?: "classic" | "punch";
+  /** Красные цифровые часы в углу, идущие вместе с видео («02:14:00» → …). */
+  hud?: { clock: string };
 };
 
 export type StoryData = {

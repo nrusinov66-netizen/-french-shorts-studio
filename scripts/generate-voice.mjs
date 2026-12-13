@@ -20,14 +20,43 @@ const story = JSON.parse(readFileSync(join(root, "story", "story.json"), "utf8")
 const outDir = join(root, "public", "audio");
 mkdirSync(outDir, { recursive: true });
 
+// Режим одного диктора: story.meta.narratorVoiceId читает ВСЕ реплики (голоса персонажей не используются).
+// Если у реплики speaker не "narrator", а у персонажа нет voiceId — читает диктор.
+// meta.singleVoice: true — ВСЕ реплики (и «реплики» персонажей) читает один и тот же голос story.meta.narratorVoiceId.
 const voiceFor = (speaker) =>
-  speaker === "narrator" ? story.meta.narratorVoiceId : story.characters[speaker]?.voiceId;
+  story.meta.singleVoice || speaker === "narrator" ? story.meta.narratorVoiceId : story.characters[speaker]?.voiceId || story.meta.narratorVoiceId;
 
-// Рассказчик читает ровно и мрачно, персонажи — живее.
-const settings = (speaker) =>
-  speaker === "narrator"
-    ? { stability: 0.55, similarity_boost: 0.8, style: 0.35, use_speaker_boost: true }
-    : { stability: 0.38, similarity_boost: 0.8, style: 0.55, use_speaker_boost: true };
+// Каждая реплика выравнивается до одной целевой громкости (LUFS), чтобы голос всегда стоял над музыкой и эффектами
+// одинаково, независимо от интонации (tone). ffmpeg есть на раннере; без него файл остаётся как есть.
+const VOICE_LUFS = Number(process.env.VOICE_LUFS ?? -17);
+function normalizeVoice(file) {
+  const m = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-af", "ebur128=peak=true", "-f", "null", "-"], { encoding: "utf8" });
+  if (m.error) { console.warn("ffmpeg не найден — выравнивание громкости голоса пропущено"); return null; }
+  const sum = m.stderr.slice(m.stderr.lastIndexOf("Summary:"));
+  let lufs = parseFloat((/I:\s*(-?[\d.]+) LUFS/.exec(sum) ?? [])[1]);
+  if (!Number.isFinite(lufs) || lufs < -60) {
+    const v = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-af", "volumedetect", "-f", "null", "-"], { encoding: "utf8" });
+    const mv = parseFloat((/mean_volume:\s*(-?[\d.]+) dB/.exec(v.stderr) ?? [])[1]);
+    if (!Number.isFinite(mv)) return null;
+    lufs = mv - 3; // грубо: короткая реплика короче окна LUFS
+  }
+  const gain = Math.max(-12, Math.min(18, VOICE_LUFS - lufs));
+  const tmp = `${file}.norm.mp3`;
+  const r = spawnSync("ffmpeg", ["-y", "-v", "error", "-i", file, "-af", `volume=${gain.toFixed(2)}dB,alimiter=limit=0.89:level=false:attack=3:release=40`, "-ar", "44100", "-b:a", "192k", tmp]);
+  if (r.status !== 0) { console.warn(`нормализация ${file} не удалась — оставлен исходный mp3`); return null; }
+  writeFileSync(file, readFileSync(tmp));
+  spawnSync("rm", ["-f", tmp]);
+  return { from: lufs, gain };
+}
+
+// Один и тот же голос, но подача меняется по сюжету (line.tone): спокойно / напряжённо / шёпотом / жёстко.
+const TONES = {
+  calm: { stability: 0.55, similarity_boost: 0.8, style: 0.35 },
+  tense: { stability: 0.38, similarity_boost: 0.8, style: 0.55 },
+  whisper: { stability: 0.7, similarity_boost: 0.8, style: 0.2 },
+  punch: { stability: 0.3, similarity_boost: 0.8, style: 0.7 },
+};
+const settings = (line) => ({ ...(TONES[line.tone] ?? TONES.calm), use_speaker_boost: true });
 
 const clean = (t) => t.replace(/[«»]/g, "").replace(/\s+/g, " ").trim();
 
@@ -45,16 +74,17 @@ for (const scene of story.scenes) {
     const res = await fetch(`${process.env.ELEVEN_API_BASE || "https://api.elevenlabs.io"}/v1/text-to-speech/${voice}?output_format=mp3_44100_128`, {
       method: "POST",
       headers: { "xi-api-key": key, "Content-Type": "application/json", Accept: "audio/mpeg" },
-      body: JSON.stringify({ text: clean(line.text), model_id: model, voice_settings: settings(line.speaker) }),
+      body: JSON.stringify({ text: clean(line.text), model_id: model, voice_settings: settings(line) }),
     });
     if (!res.ok) {
       console.error(`ElevenLabs ${res.status} для ${scene.id}[${i}]: ${(await res.text()).slice(0, 300)}`);
       if (res.status === 402)
-        console.error("Голос из Voice Library недоступен на бесплатном тарифе. Укажите в story.json голос категории premade (Default voices) из вашего аккаунта.");
+        console.error("Голос из Voice Library недоступен через API на этом тарифе. Добавьте голос в «My Voices» аккаунта/перейдите на платный тариф либо подтвердите другой голос — подстановку делать самостоятельно нельзя.");
       process.exit(1);
     }
     writeFileSync(file, Buffer.from(await res.arrayBuffer()));
-    console.log(`✔ ${scene.id}_${i}.mp3  (${line.speaker})`);
+    const nrm = normalizeVoice(file);
+    console.log(`✔ ${scene.id}_${i}.mp3  (${line.speaker} → голос ${voice})${nrm ? `, ${nrm.from.toFixed(1)} → ${VOICE_LUFS} LUFS (${nrm.gain >= 0 ? "+" : ""}${nrm.gain.toFixed(1)} дБ)` : ""}`);
     made++;
   }
 }

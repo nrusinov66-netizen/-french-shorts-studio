@@ -21,6 +21,8 @@ import { fileURLToPath } from "node:url";
 
 const args = process.argv.slice(2);
 const opt = (name, def) => { const i = args.indexOf(name); if (i < 0) return def; const v = args[i + 1]; args.splice(i, 2); return v; };
+const strictIdx = args.indexOf("--strict");
+const STRICT = strictIdx >= 0 && (args.splice(strictIdx, 1), true);
 const root = resolve(opt("--root", resolve(dirname(fileURLToPath(import.meta.url)), "..")));
 const outDir = resolve(opt("--out", join(root, "out", "analysis")));
 const video = resolve(args[0] ?? join(root, "out", "video.mp4"));
@@ -303,3 +305,9 @@ writeFileSync(join(outDir, "report.md"), md);
 writeFileSync(join(outDir, "report.json"), JSON.stringify({ video, total, loud: loud && { I: loud.I, LRA: loud.LRA, TP: loud.TP }, findings, speech, music, sfx: sfxRes, cuts: cutsT, earshot }, null, 2));
 console.log(md);
 console.log(`\nОтчёт: ${join(outDir, "report.md")}`);
+// --strict: жёсткая проверка разборчивости (CI): ни одна реплика не должна иметь запас голоса над фоном < 8 дБ
+if (STRICT) {
+  const bad = findings.filter((f) => f.sev === "ВАЖНО");
+  if (bad.length) { console.error(`\nFAIL: ${bad.length} важных замечаний (речь забита фоном / нет звука):\n${bad.map((f) => `  [${t2(f.t)}] ${f.msg}`).join("\n")}`); process.exit(1); }
+  console.log("\nПроверка разборчивости речи пройдена (SBR ≥ 8 дБ у всех реплик)");
+}

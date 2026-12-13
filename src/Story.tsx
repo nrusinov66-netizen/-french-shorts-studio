@@ -85,7 +85,7 @@ function collectSfx(scenes: ResolvedScene[], fps: number, auto: boolean): SfxCue
         else if (t !== "fade") cues.push({ frame: s.startFrame, name: "whoosh", volume: 0.5 });
       }
       for (const p of s.def.popups ?? []) {
-        cues.push({ frame: at(p.at), name: p.style === "slam" ? "impact" : "pop", volume: p.style === "slam" ? 0.7 : 0.5 });
+        cues.push({ frame: at(p.at), name: p.style === "slam" ? "impact" : "pop", volume: p.style === "slam" ? 0.6 : 0.5 });
       }
     }
     for (const e of s.def.sfx ?? []) cues.push({ frame: at(e.at), name: e.name, volume: e.volume ?? 0.6 });
@@ -104,8 +104,17 @@ function voiceWindows(scenes: ResolvedScene[], fps: number): Array<[number, numb
   return out;
 }
 
-const DUCK_SFX = 0.55; // под голосом эффекты и атмосферы тише ~вдвое, но остаются слышными
-const DUCK_MUSIC = 0.35; // музыка тише почти втрое: голос всегда главный
+// Под голосом всё остальное приглушается автоматически (озвучка при генерации выравнивается до одной громкости,
+// см. scripts/generate-voice.mjs, поэтому глубина приглушения даёт предсказуемый запас голоса над фоном).
+// Глубина приглушения по эффектам (множитель громкости под речью). Измерено по реальным wav: при такой глубине каждый эффект
+// остаётся ≥ 10 дБ ниже выровненного голоса, вне речи звучит в полную силу.
+const DUCK_SFX = 0.17; // обычные эффекты: −15 дБ
+const DUCK_BY_NAME: Record<string, number> = {
+  impact: 0.25, sting: 0.25, siren: 0.25, // «важные»: слышны (−12 дБ), но не перекрывают речь
+  lowhit: 0.12, // низкий удар богат энергией, а речи не мешает по частоте — глушим сильнее
+};
+const DUCK_AMBIENCE = 0.4; // атмосфера
+const DUCK_MUSIC = 0.28; // музыка: −11 дБ
 const makeDuck = (windows: Array<[number, number]>, fps: number, depth: number) => {
   const ramp = Math.max(1, Math.round(fps * 0.12));
   return (abs: number): number => {
@@ -118,12 +127,36 @@ const makeDuck = (windows: Array<[number, number]>, fps: number, depth: number) 
   };
 };
 
+/** Красные цифровые часы + подпись главы (как у референсов-«таймеров» в углу экрана). */
+const Hud: React.FC<{ clock: string; chapter?: string; time: number }> = ({ clock, chapter, time }) => {
+  const [h, m, sec] = clock.split(":").map((x) => parseInt(x, 10) || 0);
+  const total = h * 3600 + m * 60 + sec + Math.floor(time);
+  const p2 = (n: number) => String(n % 100).padStart(2, "0");
+  const text = `${p2(Math.floor(total / 3600))}:${p2(Math.floor(total / 60) % 60)}:${p2(total % 60)}`;
+  const blink = Math.floor(time * 2) % 2 === 0;
+  return (
+    <div style={{ position: "absolute", left: 36, top: 44, padding: "8px 20px 10px", borderRadius: 14, background: "rgba(0,0,0,.62)", fontFamily: "'DejaVu Sans Mono', 'Courier New', monospace" }}>
+      <div style={{ fontSize: 22, letterSpacing: 3, color: "#ff5a5a", fontWeight: 700, opacity: 0.9 }}>
+        <span style={{ opacity: blink ? 1 : 0.15 }}>●</span> {chapter ?? ""}
+      </div>
+      <div style={{ fontSize: 62, fontWeight: 900, color: "#ff2b2b", textShadow: "0 0 14px rgba(255,40,40,.65)", letterSpacing: 2, lineHeight: 1.05 }}>{text}</div>
+    </div>
+  );
+};
+
 export const Story: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const resolved = useMemo(() => resolveStory(story), []);
   const sfxCues = useMemo(() => collectSfx(resolved.scenes, fps, story.meta.autoSfx !== false), [resolved, fps]);
   const duck = useMemo(() => makeDuck(voiceWindows(resolved.scenes, fps), fps, DUCK_SFX), [resolved, fps]);
+  const duckByName = useMemo(() => {
+    const w = voiceWindows(resolved.scenes, fps);
+    const m = new Map<string, (abs: number) => number>();
+    for (const [n, d] of Object.entries(DUCK_BY_NAME)) m.set(n, makeDuck(w, fps, d));
+    return m;
+  }, [resolved, fps]);
+  const duckAmb = useMemo(() => makeDuck(voiceWindows(resolved.scenes, fps), fps, DUCK_AMBIENCE), [resolved, fps]);
   const duckMusic = useMemo(() => makeDuck(voiceWindows(resolved.scenes, fps), fps, DUCK_MUSIC), [resolved, fps]);
   const progress = clamp(frame / Math.max(1, durationInFrames - 1));
 
@@ -147,7 +180,7 @@ export const Story: React.FC = () => {
       )}
       {sfxCues.map((c, i) => (
         <Sequence key={`sfx-${i}`} from={Math.max(0, c.frame)}>
-          <Audio src={staticFile(`sfx/${c.name}.wav`)} volume={(f) => c.volume * duck(c.frame + f)} />
+          <Audio src={staticFile(`sfx/${c.name}.wav`)} volume={(f) => c.volume * (duckByName.get(c.name) ?? duck)(c.frame + f)} />
         </Sequence>
       ))}
       {/* атмосфера сцены: плавно входит и выходит, под голосом тише */}
@@ -161,7 +194,7 @@ export const Story: React.FC = () => {
           <Sequence key={`amb-${s.def.id}`} from={s.startFrame} durationInFrames={len}>
             <Audio
               src={staticFile(`sfx/${amb.name}.wav`)}
-              volume={(f) => (amb.volume ?? 0.08) * clamp(Math.min(f / fi, (len - f) / fo)) * duck(s.startFrame + f)}
+              volume={(f) => (amb.volume ?? 0.08) * clamp(Math.min(f / fi, (len - f) / fo)) * duckAmb(s.startFrame + f)}
             />
           </Sequence>
         );
@@ -176,7 +209,12 @@ export const Story: React.FC = () => {
       <div style={{ position: "absolute", left: 0, top: 0, width: "100%", height: 12, background: "rgba(0,0,0,.45)" }}>
         <div style={{ width: `${progress * 100}%`, height: "100%", background: "#ffe14a" }} />
       </div>
-      {story.meta.series && (
+      {story.meta.hud && resolved.endCardFrames >= 0 && frame < resolved.storyFrames && (() => {
+        const t = frame / fps;
+        const cur = [...resolved.scenes].reverse().find((s) => frame >= s.startFrame) ?? resolved.scenes[0];
+        return <Hud clock={story.meta.hud.clock} chapter={cur.def.chapter} time={t} />;
+      })()}
+      {story.meta.series && !story.meta.hud && (
         <div
           style={{
             position: "absolute",

@@ -61,7 +61,7 @@ jobs:
       - name: Compute voice cache key
         if: ${{ inputs.voice }}
         id: voicekey
-        run: node -e "const s=require('./story/story.json');const h=require('crypto').createHash('sha256');h.update(JSON.stringify([s.meta.narratorVoiceId,s.characters,s.scenes.map(c=>c.lines.map(l=>[c.id,l.speaker,l.text,l.tts]))]));h.update(require('fs').readFileSync('scripts/generate-voice.mjs'));console.log('key='+h.digest('hex').slice(0,24))" >> "$GITHUB_OUTPUT"
+        run: node -e "const s=require('./story/story.json');const h=require('crypto').createHash('sha256');h.update(JSON.stringify([s.meta.narratorVoiceId,s.characters,s.scenes.map(c=>c.lines.map(l=>[c.id,l.speaker,l.text,l.tts,l.tone]))]));h.update(require('fs').readFileSync('scripts/generate-voice.mjs'));console.log('key='+h.digest('hex').slice(0,24))" >> "$GITHUB_OUTPUT"
 
       - name: Restore voice-over cache
         if: ${{ inputs.voice }}
@@ -89,11 +89,9 @@ jobs:
       - name: Render MP4
         run: npm run render
 
-      # Мастеринг звука: лимитер без изменения картинки гарантирует отсутствие клиппинга.
-      - name: Master audio (limiter, no clipping)
-        run: |
-          ffmpeg -y -i out/video.mp4 -c:v copy -af "alimiter=limit=0.9:level=false:attack=5:release=50" -c:a aac -b:a 192k out/video_mastered.mp4
-          mv out/video_mastered.mp4 out/video.mp4
+      # Мастеринг звука: итог ≈ −16 LUFS, true peak ≤ −1 dBTP (подбор по измерению готового AAC), картинка не перекодируется.
+      - name: Master audio (-16 LUFS, true peak <= -1 dBTP)
+        run: node scripts/master-audio.mjs out/video.mp4
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
@@ -120,6 +118,10 @@ jobs:
 
       - name: Verify motion in final MP4
         run: node scripts/verify-motion.mjs out/video.mp4
+
+      # Жёсткая проверка: у каждой реплики запас голоса над музыкой/эффектами не меньше 8 дБ (оценка по форме волны).
+      - name: Verify speech clarity (voice over background >= 8 dB)
+        run: node scripts/analyze-av.mjs out/video.mp4 --strict
 
       # ── Анализ готового MP4: отчёт с таймкодами. Не меняет видео и не влияет на проверки выше. ──
       # Earshot ставится на раннере (локально ничего ставить не нужно). MCP-сервер Earshot для CI не нужен:

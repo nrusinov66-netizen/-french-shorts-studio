@@ -80,9 +80,18 @@ if (!m || m.cutAt === null) {
   if (!m.windows.length) console.log("note: окон «только музыка» нет (озвучка плотная) — музыка подтверждена по низкому диапазону");
 }
 
-// 3) клиппинг
+// 3) клиппинг и итоговая громкость
 const all = stats(0, dur + 1);
 all.max <= -0.3 ? ok(`клиппинга нет: пик ${all.max.toFixed(1)} дБ`) : fail(`возможен клиппинг: пик ${all.max.toFixed(1)} дБ`);
+{
+  const r = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", video, "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], { encoding: "utf8", maxBuffer: 1 << 28 });
+  const sum = r.stderr.slice(r.stderr.lastIndexOf("Summary:"));
+  const g = (re) => { const x = re.exec(sum); return x ? parseFloat(x[1]) : NaN; };
+  const I = g(/I:\s*(-?[\d.]+) LUFS/), TP = g(/Peak:\s*(-?[\d.]+) dBFS/);
+  console.log(`Громкость: ${I} LUFS, true peak ${TP} dBTP`);
+  I >= -17.5 && I <= -14.5 ? ok(`итоговая громкость ${I} LUFS (цель −16 ±1,5)`) : fail(`громкость ${I} LUFS вне диапазона −17,5…−14,5`);
+  TP <= -1 ? ok(`true peak ${TP} dBTP ≤ −1`) : fail(`true peak ${TP} dBTP выше −1`);
+}
 
 // 4) резкие скачки громкости (окна по 0,25 с); у эффектов и реплик скачок задуман — считаем только «беспричинные»
 {

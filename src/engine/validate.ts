@@ -122,6 +122,9 @@ export function parseStory(raw: unknown): StoryData {
       str(`${lp}.text`, l.text);
       if (l.at !== undefined) num(`${lp}.at`, l.at, 0, 600);
       if (l.dur !== undefined) num(`${lp}.dur`, l.dur, 0.3, 30);
+      if (l.tone !== undefined) oneOf(`${lp}.tone`, l.tone, ["calm", "tense", "whisper", "punch"]);
+      if (l.mouth !== undefined && (typeof l.mouth !== "string" || !(l.mouth in chars))) fail(`${lp}.mouth`, `«${String(l.mouth)}» — нужен ключ из characters`);
+      if (l.accent !== undefined && (!Array.isArray(l.accent) || l.accent.some((a) => typeof a !== "string"))) fail(`${lp}.accent`, "ожидался массив строк");
     });
     if (scene.camera !== undefined) {
       if (!Array.isArray(scene.camera)) fail(`${p}.camera`, "ожидался массив");

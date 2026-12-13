@@ -90,8 +90,8 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
   const actors = def.characters.map((sc, i) => {
     const cdef = story.characters[sc.character];
     const keys = buildKeys(sc.timeline, cdef.kind === "cat");
-    const line = scene.lines.find((l) => l.speaker === sc.character && time >= l.start - 0.03 && time <= l.end);
-    const others = scene.lines.some((l) => l.speaker !== sc.character && l.speaker !== "narrator" && time >= l.start && time <= l.end);
+    const line = scene.lines.find((l) => (l.mouth ?? l.speaker) === sc.character && time >= l.start - 0.03 && time <= l.end);
+    const others = scene.lines.some((l) => (l.mouth ?? l.speaker) !== sc.character && (l.mouth ?? l.speaker) !== "narrator" && time >= l.start && time <= l.end);
     const speaking = line ? clamp(Math.min((time - line.start + 0.03) / 0.1, (line.end - time) / 0.1 + 0.2)) : 0;
     const seg = findSegment(keys, time, 0.4);
     const yNow = lerp(seg.a.y, seg.b.y, easeInOut(seg.raw));
@@ -141,6 +141,7 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
         time={time}
         speakerName={(s) => story.characters[s]?.name ?? s}
         speakerColor={(s) => story.characters[s]?.color ?? "#fff"}
+        style={story.meta.subtitleStyle}
       />
     </AbsoluteFill>
   );

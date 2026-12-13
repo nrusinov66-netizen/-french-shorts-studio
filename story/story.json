@@ -5,7 +5,8 @@
     "endCard": "À SUIVRE…\nPARTIE 2",
     "endCardDuration": 2.5,
     "fps": 60,
-    "narratorVoiceId": "nPczCjzI2devNBz1zQrb"
+    "narratorVoiceId": "wyZnrAs18zdIj8UgFSV8",
+    "singleVoice": true
   },
   "characters": {
     "camille": {
@@ -215,7 +216,8 @@
         {
           "speaker": "camille",
           "text": "Et ce soir… des pas.",
-          "at": 3.59
+          "at": 3.59,
+          "tone": "tense"
         }
       ],
       "sfx": [
@@ -402,7 +404,8 @@
         {
           "speaker": "camille",
           "text": "Qui ça, ils ?!",
-          "at": 6.4
+          "at": 6.4,
+          "tone": "punch"
         }
       ],
       "sfx": [
@@ -449,7 +452,8 @@
           "x": 0.53,
           "y": 0.52,
           "shake": 0,
-          "dur": 0.01
+          "dur": 0.01,
+          "rot": 0
         },
         {
           "t": 0.12,
@@ -457,15 +461,35 @@
           "x": 0.28,
           "y": 0.35000000000000003,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 1.2,
-          "zoom": 2.7,
+          "zoom": 3.8,
           "x": 0.28,
-          "y": 0.35000000000000003,
+          "y": 0.335,
+          "rot": -3,
           "shake": 0,
-          "dur": 1.4
+          "dur": 0.02
+        },
+        {
+          "t": 2.0,
+          "zoom": 1.25,
+          "x": 0.53,
+          "y": 0.52,
+          "rot": 0,
+          "shake": 0,
+          "dur": 0.02
+        },
+        {
+          "t": 2.6,
+          "zoom": 2.6,
+          "x": 0.28,
+          "y": 0.37,
+          "rot": 3,
+          "shake": 0,
+          "dur": 0.02
         },
         {
           "t": 3.0,
@@ -473,7 +497,8 @@
           "x": 0.32,
           "y": 0.5,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 4.0,
@@ -481,7 +506,8 @@
           "x": 0.78,
           "y": 0.37000000000000005,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 4.98,
@@ -489,7 +515,8 @@
           "x": 0.78,
           "y": 0.37000000000000005,
           "shake": 0.25,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 6.1,
@@ -497,7 +524,8 @@
           "x": 0.53,
           "y": 0.52,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 7.0,
@@ -505,7 +533,8 @@
           "x": 0.28,
           "y": 0.36000000000000004,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 7.5,
@@ -513,7 +542,8 @@
           "x": 0.28,
           "y": 0.36000000000000004,
           "shake": 0,
-          "dur": 1.6
+          "dur": 1.6,
+          "rot": 0
         }
       ],
       "characters": [
@@ -600,7 +630,8 @@
         {
           "speaker": "camille",
           "text": "De chez moi ?!",
-          "at": 4.98
+          "at": 4.98,
+          "tone": "punch"
         },
         {
           "speaker": "narrator",
@@ -769,7 +800,8 @@
         {
           "speaker": "camille",
           "text": "12 rue des Lilas… la boulangerie de Mamie !",
-          "at": 3.49
+          "at": 3.49,
+          "tone": "punch"
         },
         {
           "speaker": "narrator",
@@ -824,7 +856,8 @@
           "x": 0.5,
           "y": 0.6,
           "shake": 0,
-          "dur": 0.01
+          "dur": 0.01,
+          "rot": 0
         },
         {
           "t": 1.6,
@@ -832,7 +865,8 @@
           "x": 0.25,
           "y": 0.76,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 2.4,
@@ -840,7 +874,8 @@
           "x": 0.3,
           "y": 0.6,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 3.06,
@@ -848,6 +883,16 @@
           "x": 0.62,
           "y": 0.35000000000000003,
           "shake": 0,
+          "dur": 0.02,
+          "rot": 0
+        },
+        {
+          "t": 3.55,
+          "zoom": 2.2,
+          "x": 0.06,
+          "y": 0.55,
+          "rot": 0,
+          "shake": 0.15,
           "dur": 0.02
         },
         {
@@ -855,6 +900,7 @@
           "zoom": 2.0,
           "x": 0.7,
           "y": 0.6,
+          "rot": 0,
           "shake": 0,
           "dur": 0.44
         },
@@ -864,7 +910,8 @@
           "x": 0.88,
           "y": 0.55,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 4.85,
@@ -872,7 +919,8 @@
           "x": 0.7,
           "y": 0.58,
           "shake": 0.2,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         }
       ],
       "popups": [
@@ -992,14 +1040,16 @@
         {
           "speaker": "camille",
           "text": "Quelqu'un me suit…",
-          "at": 3.26
+          "at": 3.26,
+          "tone": "tense"
         },
         {
           "speaker": "biscotte",
           "text": "Miaou !",
           "tts": false,
           "dur": 1.2,
-          "at": 4.85
+          "at": 4.85,
+          "tone": "punch"
         }
       ],
       "sfx": [
@@ -1141,7 +1191,8 @@
         {
           "speaker": "camille",
           "text": "Impossible…",
-          "at": 3.16
+          "at": 3.16,
+          "tone": "tense"
         },
         {
           "speaker": "narrator",
@@ -1282,12 +1333,14 @@
           "speaker": "odette",
           "text": "Tu en as mis du temps, Camille.",
           "label": "???",
-          "at": 0.42
+          "at": 0.42,
+          "tone": "tense"
         },
         {
           "speaker": "camille",
           "text": "Qui êtes-vous ?!",
-          "at": 3.13
+          "at": 3.13,
+          "tone": "punch"
         }
       ],
       "sfx": [
@@ -1336,7 +1389,8 @@
           "x": 0.35,
           "y": 0.35000000000000003,
           "shake": 0.3,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 1.5,
@@ -1344,7 +1398,8 @@
           "x": 0.58,
           "y": 0.5,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 2.6,
@@ -1352,13 +1407,33 @@
           "x": 0.8,
           "y": 0.37000000000000005,
           "shake": 0.3,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 3.6,
           "zoom": 1.25,
           "x": 0.58,
           "y": 0.5,
+          "shake": 0,
+          "dur": 0.02,
+          "rot": 0
+        },
+        {
+          "t": 4.3,
+          "zoom": 2.8,
+          "x": 0.8,
+          "y": 0.37,
+          "rot": -3,
+          "shake": 0,
+          "dur": 0.02
+        },
+        {
+          "t": 4.9,
+          "zoom": 1.25,
+          "x": 0.58,
+          "y": 0.5,
+          "rot": 0,
           "shake": 0,
           "dur": 0.02
         },
@@ -1368,7 +1443,8 @@
           "x": 0.35,
           "y": 0.35000000000000003,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 6.16,
@@ -1376,13 +1452,24 @@
           "x": 0.35,
           "y": 0.35000000000000003,
           "shake": 0,
-          "dur": 0.73
+          "dur": 0.73,
+          "rot": 0
         },
         {
           "t": 6.9,
           "zoom": 2.2,
           "x": 0.8,
           "y": 0.37000000000000005,
+          "shake": 0,
+          "dur": 0.02,
+          "rot": 0
+        },
+        {
+          "t": 7.8,
+          "zoom": 3.2,
+          "x": 0.35,
+          "y": 0.6,
+          "rot": 0,
           "shake": 0,
           "dur": 0.02
         }
@@ -1466,7 +1553,8 @@
         {
           "speaker": "camille",
           "text": "Mamie ?! Mais tu es morte !",
-          "at": 2.65
+          "at": 2.65,
+          "tone": "punch"
         },
         {
           "speaker": "odette",
@@ -1650,7 +1738,8 @@
         {
           "speaker": "odette",
           "text": "Gaston… après vingt ans.",
-          "at": 3.03
+          "at": 3.03,
+          "tone": "tense"
         }
       ],
       "sfx": [
@@ -1814,12 +1903,14 @@
         {
           "speaker": "camille",
           "text": "Merci à toi. J'ai tout enregistré.",
-          "at": 0.12
+          "at": 0.12,
+          "tone": "tense"
         },
         {
           "speaker": "gaston",
           "text": "Quoi ?!",
-          "at": 2.65
+          "at": 2.65,
+          "tone": "punch"
         }
       ],
       "sfx": [
@@ -1966,12 +2057,14 @@
         {
           "speaker": "marchand",
           "text": "Gaston Brun, vous êtes en état d'arrestation !",
-          "at": 0.22
+          "at": 0.22,
+          "tone": "punch"
         },
         {
           "speaker": "gaston",
           "text": "Vingt ans… pour une recette !",
-          "at": 3.26
+          "at": 3.26,
+          "tone": "punch"
         }
       ],
       "sfx": [
@@ -2028,7 +2121,8 @@
           "x": 0.5,
           "y": 0.5,
           "shake": 0,
-          "dur": 0.01
+          "dur": 0.01,
+          "rot": 0
         },
         {
           "t": 0.12,
@@ -2036,7 +2130,8 @@
           "x": 0.7,
           "y": 0.35000000000000003,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 1.2,
@@ -2044,7 +2139,8 @@
           "x": 0.7,
           "y": 0.52,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 2.14,
@@ -2052,13 +2148,24 @@
           "x": 0.3,
           "y": 0.39000000000000007,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 3.0,
           "zoom": 3.0,
           "x": 0.4,
           "y": 0.55,
+          "shake": 0,
+          "dur": 0.02,
+          "rot": 0
+        },
+        {
+          "t": 3.6,
+          "zoom": 1.35,
+          "x": 0.5,
+          "y": 0.55,
+          "rot": 3,
           "shake": 0,
           "dur": 0.02
         },
@@ -2068,7 +2175,8 @@
           "x": 0.35,
           "y": 0.5,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 5.6,
@@ -2076,7 +2184,26 @@
           "x": 0.3,
           "y": 0.37000000000000005,
           "shake": 0,
-          "dur": 1.89
+          "dur": 1.89,
+          "rot": 0
+        },
+        {
+          "t": 6.1,
+          "zoom": 3.6,
+          "x": 0.52,
+          "y": 0.5,
+          "rot": -3,
+          "shake": 0,
+          "dur": 0.02
+        },
+        {
+          "t": 6.9,
+          "zoom": 2.3,
+          "x": 0.3,
+          "y": 0.37,
+          "rot": 0,
+          "shake": 0,
+          "dur": 0.02
         },
         {
           "t": 7.5,
@@ -2084,7 +2211,8 @@
           "x": 0.35,
           "y": 0.5,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 8.78,
@@ -2092,7 +2220,8 @@
           "x": 0.3,
           "y": 0.37000000000000005,
           "shake": 0.1,
-          "dur": 1.8
+          "dur": 1.8,
+          "rot": 0
         },
         {
           "t": 10.88,
@@ -2100,7 +2229,8 @@
           "x": 0.36,
           "y": 0.5,
           "shake": 0.5,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 11.68,
@@ -2108,7 +2238,8 @@
           "x": 0.5,
           "y": 0.5,
           "shake": 0,
-          "dur": 0.34
+          "dur": 0.34,
+          "rot": 0
         },
         {
           "t": 12.03,
@@ -2116,7 +2247,8 @@
           "x": 0.7,
           "y": 0.35000000000000003,
           "shake": 0,
-          "dur": 0.02
+          "dur": 0.02,
+          "rot": 0
         },
         {
           "t": 12.43,
@@ -2124,7 +2256,8 @@
           "x": 0.7,
           "y": 0.35000000000000003,
           "shake": 0,
-          "dur": 2.560000000000001
+          "dur": 2.560000000000001,
+          "rot": 0
         }
       ],
       "popups": [
@@ -2210,28 +2343,33 @@
         {
           "speaker": "odette",
           "text": "Mange-la. Ta vraie histoire commence.",
-          "at": 0.12
+          "at": 0.12,
+          "tone": "tense"
         },
         {
           "speaker": "narrator",
           "text": "Dans la mie, un deuxième mot.",
-          "at": 2.17
+          "at": 2.17,
+          "tone": "tense"
         },
         {
           "speaker": "narrator",
           "text": "« NE FAIS CONFIANCE À PERSONNE. MÊME PAS À MAMIE. »",
-          "at": 4.55
+          "at": 4.55,
+          "tone": "tense"
         },
         {
           "speaker": "narrator",
           "text": "Et l'écriture… c'était la mienne.",
-          "at": 8.78
+          "at": 8.78,
+          "tone": "tense"
         },
         {
           "speaker": "odette",
           "text": "Tu ne te souviens de rien ?",
           "at": 12.13,
-          "gap": 1.45
+          "gap": 1.45,
+          "tone": "whisper"
         }
       ],
       "sfx": [
