@@ -237,7 +237,11 @@ let cutsT = [];
   for (let i = 2; i < df.length - 2; i++) {
     const nb = Math.max(df[i - 1], df[i + 1]);
     const loc = df.slice(Math.max(0, i - 15), i + 16).sort((a, b) => a - b)[15];
-    if (df[i] > 4 && df[i] > 2.5 * nb && df[i] > 3 * loc) cutsT.push((i + 1) / FPS);
+    if (!(df[i] > 4 && df[i] > 2.5 * nb && df[i] > 3 * loc)) continue;
+    // настоящая склейка «держится»: кадр после неё заметно отличается от кадра до неё (вспышки, тряска и мерцание возвращаются)
+    let pd = 0; const a = (i + 3) * fsz, b = (i - 1) * fsz;
+    if (a + fsz <= buf.length) { for (let k = 0; k < fsz; k++) pd += Math.abs(buf[a + k] - buf[b + k]); pd /= fsz; }
+    if (pd > 0.6 * df[i]) cutsT.push((i + 1) / FPS);
   }
   // длинные участки без смены плана и без заметного движения
   let calm = null;
