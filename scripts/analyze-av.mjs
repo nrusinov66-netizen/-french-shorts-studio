@@ -152,7 +152,7 @@ if (cues && as) {
   }
   for (const s of speech) {
     if (s.corr < 0.5) continue;
-    if (s.sbr < 8) add("ВАЖНО", "разборчивость", s.start, `${s.file}: речь, вероятно, забита фоном (SBR ≈ ${fmt(s.sbr)} дБ, фон ${fmt(s.bgLevel)} dBFS против речи ${fmt(s.level)})${s.text ? ` — «${s.text}»` : ""}`);
+    if (s.sbr < 8) add("ВНИМАНИЕ", "разборчивость", s.start, `${s.file}: грубая оценка по форме волны: запас мал (SBR ≈ ${fmt(s.sbr)} дБ — может занижать, решает точное измерение scripts/measure-sbr.mjs; фон ${fmt(s.bgLevel)} dBFS против речи ${fmt(s.level)})${s.text ? ` — «${s.text}»` : ""}`);
     else if (s.sbr < 14) add("ВНИМАНИЕ", "разборчивость", s.start, `${s.file}: запас речи над фоном мал (SBR ≈ ${fmt(s.sbr)} дБ, цель ≥ 14 дБ)`);
     if (s.corr < 0.5) add("ВНИМАНИЕ", "синхронизация", s.start, `${s.file}: голос плохо совпадает с исходным mp3 по форме волны (корреляция ${fmt(s.corr, 2)}) — оценки SBR и сдвига ненадёжны`);
     if (s.wps > 4.3 && s.words >= 4) add("ВНИМАНИЕ", "темп", s.start, `${s.file}: слишком быстро — ${fmt(s.wps)} слов/с (${s.words} слов за ${fmt(s.end - s.start, 2)} с); субтитры и речь трудно прочитать/услышать`);

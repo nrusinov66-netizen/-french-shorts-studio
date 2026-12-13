@@ -159,6 +159,6 @@ Earshot ([Leonxlnx/earshot](https://github.com/Leonxlnx/earshot), MIT) став�
 
 - `meta.singleVoice: true` + `meta.narratorVoiceId` — все реплики читает один и тот же голос (сейчас Martin Dupont — Thriller Narrator, `wyZnrAs18zdIj8UgFSV8`). Подача меняется полем `line.tone` (`calm`/`tense`/`whisper`/`punch`), голос не меняется. Подмены голоса нет: при 402 генерация останавливается с понятной ошибкой.
 - `generate-voice.mjs` выравнивает каждую реплику до −17 LUFS (ffmpeg) до записи в кэш, поэтому запас голоса над фоном предсказуем.
-- `Story.tsx`: под речью музыка приглушается на −11 дБ, обычные эффекты на −15 дБ, «важные» (`impact`, `sting`, `siren`) на −12 дБ, `lowhit` на −18 дБ; вне речи звучат в полную силу.
+- `Story.tsx`: под речью музыка приглушается на −22 дБ, обычные эффекты на −23 дБ, «важные» (`impact`, `sting`, `siren`) на −18 дБ, `lowhit` на −24 дБ, атмосфера на −15 дБ; вне речи звучат в полную силу.
 - `scripts/master-audio.mjs` (шаг CI после рендера): компрессор → усиление → лимитер, итог −16 LUFS и true peak ≤ −1,2 dBTP, измеряется уже после кодирования в AAC.
-- Проверки CI: `verify-audio` (громкость −17,5…−14,5 LUFS, true peak ≤ −1 dBTP, клиппинг, музыка, эффекты), `analyze-av.mjs --strict` (у каждой реплики запас голоса над фоном ≥ 8 дБ), `verify-motion`.
+- Проверки CI: `verify-audio` (громкость −17,5…−14,5 LUFS, true peak ≤ −1 dBTP, клиппинг, музыка, эффекты), `measure-sbr.mjs --strict` (точное измерение: голос и фон рендерятся отдельно, у каждой реплики запас ≥ 8 дБ; оценка по форме волны в `analyze-av` идёт только в отчёт — она занижала запас), `verify-motion`.
