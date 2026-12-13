@@ -108,6 +108,8 @@ jobs:
 
       # Диагностика (не заменяет проверку ниже): разборчивость микса ДО мастеринга — показывает, вносит ли компрессор/лимитер
       # остаток, который оценка принимает за фон.
+      # Диагностика (не заменяет проверку ниже): разборчивость микса ДО мастеринга — показывает, вносит ли компрессор/лимитер
+      # остаток, который оценка принимает за фон.
       - name: Diagnostic - speech clarity before mastering
         continue-on-error: true
         run: node scripts/analyze-av.mjs out/video-premaster.mp4 --out out/analysis-premaster | sed -n '1,60p'
@@ -132,6 +134,14 @@ jobs:
           retention-days: 7
 
       # Проверка звука в готовом MP4 идёт после выгрузки артефактов: даже если она упадёт, видео не потеряется.
+      # Точное измерение: голос и фон рендерятся отдельно (только аудио), запас считается в одном окне без угадывания.
+      - name: Measure voice over background (exact, separate renders)
+        continue-on-error: true
+        run: |
+          npx remotion render src/index.tsx Main out/mix-voice.wav --codec=wav --props='{"mix":"voice"}'
+          npx remotion render src/index.tsx Main out/mix-bg.wav --codec=wav --props='{"mix":"bg"}'
+          node scripts/measure-sbr.mjs out/mix-voice.wav out/mix-bg.wav --min 8 | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Verify audio in final MP4
         run: node scripts/verify-audio.mjs out/video.mp4
 

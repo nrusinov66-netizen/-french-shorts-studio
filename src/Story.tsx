@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, Sequence, getInputProps, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { story } from "./storyData";
 import { resolveStory, type ResolvedScene } from "./engine/timing";
 import { SceneView } from "./engine/SceneView";
@@ -144,6 +144,10 @@ const Hud: React.FC<{ clock: string; chapter?: string; time: number }> = ({ cloc
   );
 };
 
+// Служебные аудио-рендеры для точного измерения разборчивости (scripts/measure-sbr.mjs):
+//   --props='{"mix":"voice"}' — только голос, '{"mix":"bg"}' — всё остальное (музыка, эффекты, атмосфера). Обычный рендер не затронут.
+const MIX_ONLY = (getInputProps() as { mix?: "voice" | "bg" }).mix;
+
 export const Story: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -169,7 +173,7 @@ export const Story: React.FC = () => {
           </Transitioned>
         </Sequence>
       ))}
-      {resolved.scenes.flatMap((s) =>
+      {MIX_ONLY !== "bg" && resolved.scenes.flatMap((s) =>
         s.lines
           .filter((l) => l.audio)
           .map((l) => (
@@ -178,13 +182,13 @@ export const Story: React.FC = () => {
             </Sequence>
           )),
       )}
-      {sfxCues.map((c, i) => (
+      {MIX_ONLY !== "voice" && sfxCues.map((c, i) => (
         <Sequence key={`sfx-${i}`} from={Math.max(0, c.frame)}>
           <Audio src={staticFile(`sfx/${c.name}.wav`)} volume={(f) => c.volume * (duckByName.get(c.name) ?? duck)(c.frame + f)} />
         </Sequence>
       ))}
       {/* атмосфера сцены: плавно входит и выходит, под голосом тише */}
-      {resolved.scenes.map((s) => {
+      {MIX_ONLY !== "voice" && resolved.scenes.map((s) => {
         const amb = s.def.ambience;
         if (!amb) return null;
         const len = s.frames + s.tailFrames;
@@ -199,7 +203,7 @@ export const Story: React.FC = () => {
           </Sequence>
         );
       })}
-      {story.music && <Audio src={staticFile(story.music.file)} volume={(f) => (story.music?.volume ?? 0.5) * duckMusic(f)} />}
+      {MIX_ONLY !== "voice" && story.music && <Audio src={staticFile(story.music.file)} volume={(f) => (story.music?.volume ?? 0.5) * duckMusic(f)} />}
       {resolved.endCardFrames > 0 && story.meta.endCard && (
         <Sequence from={resolved.storyFrames} durationInFrames={resolved.endCardFrames}>
           <EndCard text={story.meta.endCard} />
