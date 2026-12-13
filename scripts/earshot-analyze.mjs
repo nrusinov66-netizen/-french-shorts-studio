@@ -41,6 +41,7 @@ function step(name, argv, outName, { timeout = 600 } = {}) {
   if (outName) writeFileSync(join(dir, outName), text);
   commands.push({ cmd: `earshot ${argv.map((a) => (a.startsWith("/") ? a.split("/").pop() : a)).join(" ")}`, code, sec: (Date.now() - t0) / 1000, file: outName ?? null });
   console.log(`earshot ${argv[0]} → код ${code}, ${((Date.now() - t0) / 1000).toFixed(0)} с`);
+  if (outName) console.log(text.split("\n").slice(0, 45).join("\n")); // начало вывода — в лог шага, чтобы его можно было прочитать без скачивания артефакта
   return code;
 }
 // синтаксис опций в README не расписан полностью, поэтому пробуем документированный вариант, затем запасные

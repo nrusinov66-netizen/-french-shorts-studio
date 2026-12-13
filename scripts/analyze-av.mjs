@@ -103,10 +103,7 @@ if (cues && as) {
     if (!existsSync(file)) continue;
     const dur = v.end - v.start;
     const voc = decode(file);
-    const Em = meanSq(mix, v.start, v.end);
     const Ev = meanSq(voc, 0, dur);
-    const bg = Math.max(Em - Ev, 1e-12);
-    const sbr = Math.min(40, db(Ev / bg));
     // сдвиг: кросс-корреляция огибающих (блоки по 5 мс)
     const B = Math.round(SR * 0.005);
     const env = (x, a, n) => { const o = new Float32Array(n); for (let i = 0; i < n; i++) { let s = 0; for (let k = 0; k < B; k++) { const p = a + i * B + k; s += p >= 0 && p < x.length ? x[p] * x[p] : 0; } o[i] = Math.sqrt(s / B); } return o; };
@@ -125,18 +122,42 @@ if (cues && as) {
       if (c > best) { best = c; bestLag = lag; }
     }
     const offMs = (bestLag - R) * 5;
+    // Точная оценка по форме волны: подбираем сдвиг (±300 отсчётов) и усиление g, затем остаток = микс − g·голос.
+    // Так результат не зависит от того, насколько голос в миксе громче/тише исходного mp3.
+    const base = Math.round(v.start * SR) + offMs * SR / 1000 | 0;
+    const N = Math.min(voc.length, Math.round(dur * SR));
+    const seg = Math.min(N, Math.round(1.5 * SR));
+    let bl = 0, bc = -2;
+    for (let lag = -300; lag <= 300; lag += 1) {
+      let sxy = 0, sxx = 0, syy = 0;
+      for (let i = 0; i < seg; i += 2) { const y = mix[base + lag + i] ?? 0, x = voc[i]; sxy += x * y; sxx += x * x; syy += y * y; }
+      const c = sxy / Math.sqrt(Math.max(sxx * syy, 1e-18));
+      if (c > bc) { bc = c; bl = lag; }
+    }
+    let sxy = 0, sxx = 0;
+    for (let i = 0; i < N; i++) { const y = mix[base + bl + i] ?? 0, x = voc[i]; sxy += x * y; sxx += x * x; }
+    const g = sxy / Math.max(sxx, 1e-18);
+    let er = 0, ey = 0;
+    for (let i = 0; i < N; i++) { const y = mix[base + bl + i] ?? 0, r = y - g * voc[i]; er += r * r; ey += y * y; }
+    er /= Math.max(1, N); ey /= Math.max(1, N);
+    const Evm = g * g * (sxx / Math.max(1, N)); // энергия голоса в миксе
+    const bg = Math.max(er, 1e-12);
+    const sbr = Math.min(40, db(Evm / bg));
+    const fineMs = (offMs * SR / 1000 + bl) / SR * 1000;
+    const waveCorr = bc;
     const words = (lines.find((l) => `public/audio/${l.scene}_${l.index}.mp3` === v.file)?.text ?? "").replace(/[«»]/g, "").trim().split(/\s+/).filter(Boolean).length;
-    speech.push({ file: v.file.split("/").pop(), start: v.start, end: v.end, level: db(Ev), bgLevel: db(bg), sbr, offMs, corr: best, words, wps: words / Math.max(0.3, dur), text: lines.find((l) => `public/audio/${l.scene}_${l.index}.mp3` === v.file)?.text });
+    speech.push({ file: v.file.split("/").pop(), start: v.start, end: v.end, level: db(Evm), gainDb: 20 * Math.log10(Math.max(Math.abs(g), 1e-6)), bgLevel: db(bg), sbr, offMs: Math.round(fineMs), corr: Math.max(waveCorr, 0), envCorr: best, words, wps: words / Math.max(0.3, dur), text: lines.find((l) => `public/audio/${l.scene}_${l.index}.mp3` === v.file)?.text });
   }
   for (const s of speech) {
+    if (s.corr < 0.5) continue;
     if (s.sbr < 8) add("ВАЖНО", "разборчивость", s.start, `${s.file}: речь, вероятно, забита фоном (SBR ≈ ${fmt(s.sbr)} дБ, фон ${fmt(s.bgLevel)} dBFS против речи ${fmt(s.level)})${s.text ? ` — «${s.text}»` : ""}`);
     else if (s.sbr < 14) add("ВНИМАНИЕ", "разборчивость", s.start, `${s.file}: запас речи над фоном мал (SBR ≈ ${fmt(s.sbr)} дБ, цель ≥ 14 дБ)`);
-    if (s.corr < 0.35) add("ВНИМАНИЕ", "синхронизация", s.start, `${s.file}: речь плохо прослеживается в миксе (корреляция огибающих ${fmt(s.corr, 2)}) — оценка сдвига ненадёжна`);
+    if (s.corr < 0.5) add("ВНИМАНИЕ", "синхронизация", s.start, `${s.file}: голос плохо совпадает с исходным mp3 по форме волны (корреляция ${fmt(s.corr, 2)}) — оценки SBR и сдвига ненадёжны`);
     if (s.wps > 4.3 && s.words >= 4) add("ВНИМАНИЕ", "темп", s.start, `${s.file}: слишком быстро — ${fmt(s.wps)} слов/с (${s.words} слов за ${fmt(s.end - s.start, 2)} с); субтитры и речь трудно прочитать/услышать`);
   }
-  const offs = speech.filter((s) => s.corr >= 0.35).map((s) => s.offMs).sort((a, b) => a - b);
+  const offs = speech.filter((s) => s.corr >= 0.5).map((s) => s.offMs).sort((a, b) => a - b);
   const med = offs.length ? offs[Math.floor(offs.length / 2)] : 0;
-  for (const s of speech) if (s.corr >= 0.35 && Math.abs(s.offMs - med) > 60) add("ВНИМАНИЕ", "синхронизация", s.start, `${s.file}: голос сдвинут на ${s.offMs} мс (медиана по ролику ${med} мс, отклонение ${s.offMs - med} мс)`);
+  for (const s of speech) if (s.corr >= 0.5 && Math.abs(s.offMs - med) > 60) add("ВНИМАНИЕ", "синхронизация", s.start, `${s.file}: голос сдвинут на ${s.offMs} мс (медиана по ролику ${med} мс, отклонение ${s.offMs - med} мс)`);
   if (offs.length) add(Math.abs(med) > 120 ? "ВНИМАНИЕ" : "ИНФО", "синхронизация", 0, `общий сдвиг голоса относительно плана — медиана ${med} мс (±60 мс считается незаметным; кодек AAC даёт ~20–50 мс)`);
   // начало: речь не должна стартовать поздно
   if (cues.voice.length) {
@@ -244,7 +265,7 @@ let md = `# Отчёт по звуку и картинке\n\n`;
 md += `Файл: \`${video.split("/").slice(-2).join("/")}\` · ${fmt(total, 2)} с · ${vs ? `${vs.width}×${vs.height}, ${vs.r_frame_rate}` : "нет видео"} · звук: ${as?.codec_name ?? "нет"}\n\n`;
 md += `**Итого:** важных замечаний — ${count("ВАЖНО")}, требующих внимания — ${count("ВНИМАНИЕ")}, справочно — ${count("ИНФО")}.\n\n`;
 if (loud) md += `**Громкость:** ${fmt(loud.I)} LUFS · LRA ${fmt(loud.LRA)} LU · true peak ${fmt(loud.TP)} dBTP\n\n`;
-md += `> Разборчивость речи — оценка: уровень исходной озвучки сопоставляется с готовым миксом (фон = микс − голос). Earshot речь не анализирует (так указано в его документации). Окончательное суждение — на слух.\n\n`;
+md += `> Разборчивость речи — оценка: исходный mp3 реплики совмещается с миксом по форме волны, остаток (микс − g·голос) считается фоном. Earshot речь не анализирует (так указано в его документации). Окончательное суждение — на слух.\n\n`;
 for (const area of ["разборчивость", "громкость", "музыка", "эффекты", "паузы", "хук", "темп", "синхронизация", "картинка", "звук"]) {
   const fs = findings.filter((f) => f.area === area);
   if (!fs.length) continue;
@@ -253,8 +274,8 @@ for (const area of ["разборчивость", "громкость", "муз�
   md += "\n";
 }
 if (speech.length) {
-  md += `## Таблица реплик\n\n| Время | Файл | Речь, dBFS | Фон, dBFS | SBR, дБ | Сдвиг, мс | Слов/с |\n|---|---|---|---|---|---|---|\n`;
-  for (const s of speech.sort((a, b) => a.start - b.start)) md += `| ${t2(s.start)} | ${s.file} | ${fmt(s.level)} | ${fmt(s.bgLevel)} | ${fmt(s.sbr)} | ${s.offMs} | ${fmt(s.wps)} |\n`;
+  md += `## Таблица реплик\n\n| Время | Файл | Речь в миксе, dBFS | Фон, dBFS | SBR, дБ | Усиление vs mp3, дБ | Сдвиг, мс | Корр. | Слов/с |\n|---|---|---|---|---|---|---|---|---|\n`;
+  for (const s of speech.sort((a, b) => a.start - b.start)) md += `| ${t2(s.start)} | ${s.file} | ${fmt(s.level)} | ${fmt(s.bgLevel)} | ${fmt(s.sbr)} | ${fmt(s.gainDb)} | ${s.offMs} | ${fmt(s.corr, 2)} | ${fmt(s.wps)} |\n`;
   md += "\n";
 }
 if (cutsT.length) md += `## Смены плана (${cutsT.length})\n\n${cutsT.map(t2).join(" · ")}\n\n`;
@@ -271,5 +292,5 @@ else {
 }
 writeFileSync(join(outDir, "report.md"), md);
 writeFileSync(join(outDir, "report.json"), JSON.stringify({ video, total, loud: loud && { I: loud.I, LRA: loud.LRA, TP: loud.TP }, findings, speech, music, sfx: sfxRes, cuts: cutsT, earshot }, null, 2));
-console.log(md.split("\n").slice(0, 60).join("\n"));
+console.log(md);
 console.log(`\nОтчёт: ${join(outDir, "report.md")}`);
