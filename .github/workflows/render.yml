@@ -102,7 +102,15 @@ jobs:
 
       # Мастеринг звука: итог ≈ −16 LUFS, true peak ≤ −1 dBTP (подбор по измерению готового AAC), картинка не перекодируется.
       - name: Master audio (-16 LUFS, true peak <= -1 dBTP)
-        run: node scripts/master-audio.mjs out/video.mp4
+        run: |
+          cp out/video.mp4 out/video-premaster.mp4
+          node scripts/master-audio.mjs out/video.mp4
+
+      # Диагностика (не заменяет проверку ниже): разборчивость микса ДО мастеринга — показывает, вносит ли компрессор/лимитер
+      # остаток, который оценка принимает за фон.
+      - name: Diagnostic - speech clarity before mastering
+        continue-on-error: true
+        run: node scripts/analyze-av.mjs out/video-premaster.mp4 --out out/analysis-premaster | sed -n '1,60p'
 
       - name: Upload rendered video
         uses: actions/upload-artifact@v4
