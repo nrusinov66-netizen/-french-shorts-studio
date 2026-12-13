@@ -233,12 +233,17 @@ let cutsT = [];
   const buf = r.stdout, fsz = W * H, n = Math.floor(buf.length / fsz);
   const df = [];
   for (let i = 1; i < n; i++) { let s = 0; const a = i * fsz, b = (i - 1) * fsz; for (let k = 0; k < fsz; k++) s += Math.abs(buf[a + k] - buf[b + k]); df.push(s / fsz); }
-  for (let i = 1; i < df.length - 1; i++) if (df[i] > 14 && df[i - 1] < 9 && df[i + 1] < 9) cutsT.push((i + 1) / FPS);
+  // склейка = одиночный всплеск разницы кадров, заметно выше соседей и локального фона (движение камеры даёт плавный рост, не всплеск)
+  for (let i = 2; i < df.length - 2; i++) {
+    const nb = Math.max(df[i - 1], df[i + 1]);
+    const loc = df.slice(Math.max(0, i - 15), i + 16).sort((a, b) => a - b)[15];
+    if (df[i] > 4 && df[i] > 2.5 * nb && df[i] > 3 * loc) cutsT.push((i + 1) / FPS);
+  }
   // длинные участки без смены плана и без заметного движения
   let calm = null;
   for (let i = 0; i < df.length; i++) {
     const q = df[i] < 2.5;
-    if (q && calm === null) calm = i; if (!q && calm !== null) { if ((i - calm) / FPS >= 1.2) add("ВНИМАНИЕ", "картинка", calm / FPS, `статичный кадр ${fmt((i - calm) / FPS, 1)} с (${t2(calm / FPS)}–${t2(i / FPS)})`); calm = null; }
+    if (q && calm === null) calm = i; if (!q && calm !== null) { if ((i - calm) / FPS >= 2.0) add("ВНИМАНИЕ", "картинка", calm / FPS, `статичный кадр ${fmt((i - calm) / FPS, 1)} с (${t2(calm / FPS)}–${t2(i / FPS)})`); calm = null; }
   }
   let prev = 0;
   for (const c of [...cutsT, total]) { if (c - prev > 5) add("ВНИМАНИЕ", "картинка", prev, `${fmt(c - prev, 1)} с без смены плана (${t2(prev)}–${t2(c)}) — добавить крупный план/вставку`); prev = c; }
