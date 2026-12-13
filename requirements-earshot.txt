@@ -1,0 +1,2 @@
+# Версии для кэша pip в workflow (Earshot ставится из GitHub, см. render.yml)
+torch

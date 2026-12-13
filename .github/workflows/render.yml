@@ -7,6 +7,14 @@ on:
         description: "Озвучить реплики через ElevenLabs (нужен секрет ELEVENLABS_API_KEY)"
         type: boolean
         default: false
+      earshot:
+        description: "Анализ готового MP4 инструментом Earshot (full ≈ +8 мин и ~1,1 ГБ моделей; measure — лёгкий; off — выключить). Отчёт ffmpeg делается всегда."
+        type: choice
+        options:
+          - full
+          - measure
+          - "off"
+        default: full
 
 permissions:
   contents: read
@@ -112,3 +120,55 @@ jobs:
 
       - name: Verify motion in final MP4
         run: node scripts/verify-motion.mjs out/video.mp4
+
+      # ── Анализ готового MP4: отчёт с таймкодами. Не меняет видео и не влияет на проверки выше. ──
+      # Earshot ставится на раннере (локально ничего ставить не нужно). MCP-сервер Earshot для CI не нужен:
+      # он создан для интерактивных агентов; здесь достаточно CLI с extras listen/measure/images.
+      - name: Set up Python (Earshot)
+        if: ${{ always() && inputs.earshot != 'off' && hashFiles('out/video.mp4') != '' }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-earshot.txt
+
+      - name: Cache Earshot models (~2.2 GB on disk)
+        if: ${{ always() && inputs.earshot == 'full' && hashFiles('out/video.mp4') != '' }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: earshot-models-v1
+
+      - name: Install Earshot
+        if: ${{ always() && inputs.earshot != 'off' && hashFiles('out/video.mp4') != '' }}
+        continue-on-error: true
+        run: |
+          python -m pip install --upgrade pip
+          if [ "${{ inputs.earshot }}" = "full" ]; then
+            # CPU-сборка torch заметно меньше стандартной
+            python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+            python -m pip install "earshot[listen,measure,images] @ git+https://github.com/Leonxlnx/earshot"
+            earshot doctor --fetch
+          else
+            python -m pip install "earshot[measure] @ git+https://github.com/Leonxlnx/earshot"
+          fi
+
+      - name: Run Earshot analysis
+        if: ${{ always() && inputs.earshot != 'off' && hashFiles('out/video.mp4') != '' }}
+        continue-on-error: true
+        timeout-minutes: 25
+        run: node scripts/earshot-analyze.mjs out/video.mp4 --mode "${{ inputs.earshot }}"
+
+      - name: Audio/video analysis report (ffmpeg)
+        if: ${{ always() && hashFiles('out/video.mp4') != '' }}
+        continue-on-error: true
+        run: node scripts/analyze-av.mjs out/video.mp4 | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload analysis report
+        if: ${{ always() && hashFiles('out/analysis/report.md') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: av-analysis-report
+          path: out/analysis/
+          if-no-files-found: warn
+          retention-days: 14
