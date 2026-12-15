@@ -128,18 +128,29 @@ const makeDuck = (windows: Array<[number, number]>, fps: number, depth: number) 
 };
 
 /** Красные цифровые часы + подпись главы (как у референсов-«таймеров» в углу экрана). */
-const Hud: React.FC<{ clock: string; chapter?: string; time: number }> = ({ clock, chapter, time }) => {
+type CountdownCfg = { from: number; startScene: string; stopScene?: string; rate?: number; label?: string; stopLabel?: string };
+
+const Hud: React.FC<{ clock: string; chapter?: string; time: number; countdown?: { cfg: CountdownCfg; sinceStart: number | null; stopped: boolean } }> = ({ clock, chapter, time, countdown }) => {
   const [h, m, sec] = clock.split(":").map((x) => parseInt(x, 10) || 0);
   const total = h * 3600 + m * 60 + sec + Math.floor(time);
   const p2 = (n: number) => String(n % 100).padStart(2, "0");
   const text = `${p2(Math.floor(total / 3600))}:${p2(Math.floor(total / 60) % 60)}:${p2(total % 60)}`;
   const blink = Math.floor(time * 2) % 2 === 0;
+  const cd = countdown && countdown.sinceStart !== null ? countdown : null;
+  const left = cd ? Math.max(0, cd.cfg.from - cd.sinceStart! * (cd.cfg.rate ?? 8)) : 0;
+  const cdText = `${p2(Math.floor(left / 60))}:${p2(Math.floor(left) % 60)}`;
   return (
     <div style={{ position: "absolute", left: 36, top: 44, padding: "8px 20px 10px", borderRadius: 14, background: "rgba(0,0,0,.62)", fontFamily: "'DejaVu Sans Mono', 'Courier New', monospace" }}>
       <div style={{ fontSize: 22, letterSpacing: 3, color: "#ff5a5a", fontWeight: 700, opacity: 0.9 }}>
-        <span style={{ opacity: blink ? 1 : 0.15 }}>●</span> {chapter ?? ""}
+        <span style={{ opacity: blink ? 1 : 0.15 }}>●</span> {cd ? (cd.stopped ? cd.cfg.stopLabel ?? "" : cd.cfg.label ?? "") : chapter ?? ""}
       </div>
-      <div style={{ fontSize: 62, fontWeight: 900, color: "#ff2b2b", textShadow: "0 0 14px rgba(255,40,40,.65)", letterSpacing: 2, lineHeight: 1.05 }}>{text}</div>
+      {cd ? (
+        <div style={{ fontSize: 62, fontWeight: 900, color: cd.stopped ? "#8a8a99" : "#ff2b2b", textShadow: cd.stopped ? "none" : "0 0 14px rgba(255,40,40,.65)", letterSpacing: 2, lineHeight: 1.05, opacity: cd.stopped && !blink ? 0.4 : 1 }}>
+          {cd.stopped ? "--:--" : cdText}
+        </div>
+      ) : (
+        <div style={{ fontSize: 62, fontWeight: 900, color: "#ff2b2b", textShadow: "0 0 14px rgba(255,40,40,.65)", letterSpacing: 2, lineHeight: 1.05 }}>{text}</div>
+      )}
     </div>
   );
 };
@@ -216,7 +227,17 @@ export const Story: React.FC = () => {
       {story.meta.hud && resolved.endCardFrames >= 0 && frame < resolved.storyFrames && (() => {
         const t = frame / fps;
         const cur = [...resolved.scenes].reverse().find((s) => frame >= s.startFrame) ?? resolved.scenes[0];
-        return <Hud clock={story.meta.hud.clock} chapter={cur.def.chapter} time={t} />;
+        const cfg = story.meta.hud.countdown;
+        let countdown: { cfg: CountdownCfg; sinceStart: number | null; stopped: boolean } | undefined;
+        if (cfg) {
+          const st = resolved.scenes.find((x) => x.def.id === cfg.startScene);
+          const sp = cfg.stopScene ? resolved.scenes.find((x) => x.def.id === cfg.stopScene) : undefined;
+          const started = st && frame >= st.startFrame;
+          const stopped = !!(sp && frame >= sp.startFrame);
+          countdown = { cfg, sinceStart: started ? (frame - st!.startFrame) / fps : null, stopped };
+          if (stopped) countdown.sinceStart = ((sp!.startFrame - st!.startFrame) / fps);
+        }
+        return <Hud clock={story.meta.hud.clock} chapter={cur.def.chapter} time={t} countdown={countdown} />;
       })()}
       {story.meta.series && !story.meta.hud && (
         <div

@@ -47,7 +47,7 @@ export type CharacterDef = {
 
 export type FaceName =
   | "neutral" | "happy" | "scared" | "surprised" | "shocked" | "angry"
-  | "sad" | "worried" | "sly" | "sleep" | "determined" | "laugh" | "tired";
+  | "sad" | "worried" | "sly" | "sleep" | "determined" | "laugh" | "tired" | "grin";
 
 export type PoseName =
   | "idle" | "scared" | "surprised" | "point" | "shrug" | "think" | "hold"
@@ -56,7 +56,7 @@ export type PoseName =
   // позы кота
   | "sit" | "stand" | "arch" | "pounce";
 
-export type HeldItem = "baguette" | "note" | "key" | "phone" | "flashlight" | "rolling_pin" | "handcuffs";
+export type HeldItem = "baguette" | "note" | "key" | "phone" | "flashlight" | "rolling_pin" | "handcuffs" | "hammer";
 
 export type LoopName = "none" | "bounce" | "tremble" | "sway" | "wave" | "knead" | "gesture" | "pace";
 
@@ -133,7 +133,9 @@ export type CameraKey = {
 
 export type FxName =
   | "vignette" | "rain" | "flour" | "fog" | "sirens" | "flicker" | "fireflies"
-  | "speedlines" | "dust" | "glow_warm";
+  | "speedlines" | "dust" | "glow_warm" | "peephole" | "slats"
+  // флаги фонов (сами ничего не рисуют): building_night — lights_off; door_close — cracked, handle_off; phone_screen — call_ended
+  | "lights_off" | "cracked" | "handle_off" | "call_ended";
 
 export type PopupDef = {
   text: string;
@@ -153,7 +155,8 @@ export type TransitionDef = {
 };
 
 export type BackgroundName =
-  | "bedroom_night" | "hallway" | "street_night" | "bakery_outside" | "bakery_inside";
+  | "bedroom_night" | "hallway" | "street_night" | "bakery_outside" | "bakery_inside"
+  | "building_night" | "stairwell" | "door_close" | "phone_screen";
 
 export type SfxName =
   | "whoosh" | "impact" | "riser" | "pop" | "sting" | "heartbeat" | "creak" | "ding" | "steps" | "siren"
@@ -216,7 +219,11 @@ export type StoryMeta = {
   /** "punch" — субтитры по 1–3 слова с цветным акцентом; "classic" — прежний вид. */
   subtitleStyle?: "classic" | "punch";
   /** Красные цифровые часы в углу, идущие вместе с видео («02:14:00» → …). */
-  hud?: { clock: string };
+  hud?: {
+    clock: string;
+    /** Обратный отсчёт (ускоренный): запускается с начала сцены startScene, обрывается на начале сцены stopScene. */
+    countdown?: { from: number; startScene: string; stopScene?: string; rate?: number; label?: string; stopLabel?: string };
+  };
 };
 
 export type StoryData = {

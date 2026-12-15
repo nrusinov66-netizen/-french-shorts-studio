@@ -86,6 +86,7 @@ export const FACE_TABLE: Record<FaceName, FaceParams> = {
   sleep: F({ eye: 0.1, arc: 1, browA: -4, mouthW: 22, mouthO: 0.12, mouthC: 0.1 }),
   determined: F({ eye: 0.92, browA: 14, browY: 2, mouthW: 36, mouthC: -0.1 }),
   laugh: F({ eye: 0.3, arc: 1, browA: -8, browY: -8, mouthW: 56, mouthO: 0.95, mouthC: 1, blush: 0.8 }),
+  grin: F({ eye: 0.7, pupil: 0.7, browA: 20, browY: 0, mouthW: 78, mouthO: 0.35, mouthC: 1 }),
   tired: F({ eye: 0.5, browA: -6, browY: 4, mouthW: 28, mouthO: 0.18, mouthC: -0.2 }),
 };
 

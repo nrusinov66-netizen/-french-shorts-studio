@@ -59,6 +59,26 @@ export const Fx: React.FC<{ fx: FxName[]; time: number }> = ({ fx, time }) => {
         </g>
       )}
       {has("flicker") && <rect width={W} height={H} fill="#000" opacity={hash(Math.floor(time * 14)) > 0.8 ? 0.32 : 0.04} />}
+      {has("peephole") && (
+        <g>
+          <path d={`M 0 0 H ${W} V ${H} H 0 Z M 540 900 m -430 0 a 430 430 0 1 0 860 0 a 430 430 0 1 0 -860 0 Z`} fillRule="evenodd" fill="#04030a" />
+          <circle cx={540} cy={900} r={430} fill="none" stroke="#d8c27a" strokeWidth={14} />
+          <circle cx={540} cy={900} r={436} fill="none" stroke="#1b1b24" strokeWidth={6} />
+          <ellipse cx={540} cy={900} rx={430} ry={430} fill="url(#fx-vig)" opacity={0.9} />
+          <ellipse cx={400} cy={700} rx={120} ry={60} fill="#fff" opacity={0.07} transform="rotate(-35 400 700)" />
+        </g>
+      )}
+      {has("slats") && (
+        <g>
+          {Array.from({ length: 17 }, (_, i) => {
+            const y = 120 + i * 108;
+            return <path key={i} d={`M 0 ${y} L ${W} ${y - 22} L ${W} ${y + 36} L 0 ${y + 58} Z`} fill="#6b4630" stroke="#1b1b24" strokeWidth={5} />;
+          })}
+          <rect x={0} y={0} width={64} height={H} fill="#3a2518" />
+          <rect x={W - 64} y={0} width={64} height={H} fill="#3a2518" />
+          <rect width={W} height={H} fill="#000" opacity={0.18} />
+        </g>
+      )}
       {has("vignette") && <rect width={W} height={H} fill="url(#fx-vig)" />}
     </svg>
   );

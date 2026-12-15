@@ -61,6 +61,16 @@ export const Prop: React.FC<{ item: HeldItem; time: number }> = ({ item, time })
           <rect x={66} y={-8} width={34} height={16} rx={7} fill="#a56a35" {...S} />
         </g>
       );
+    case "hammer":
+      return (
+        <g transform="rotate(-18) translate(0 -20)">
+          <rect x={-8} y={-130} width={16} height={190} rx={6} fill="#8a5b3a" {...S} />
+          <rect x={-46} y={-170} width={92} height={46} rx={8} fill="#6b7280" {...S} />
+          <rect x={-46} y={-170} width={26} height={46} rx={8} fill="#4b5563" {...S} />
+          <circle cx={30} cy={-150} r={5} fill="#8b1a1a" />
+          <circle cx={-2} cy={-110} r={4} fill="#8b1a1a" />
+        </g>
+      );
     case "handcuffs":
       return (
         <g transform="translate(0 -26)">

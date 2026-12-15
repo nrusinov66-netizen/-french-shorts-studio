@@ -1,6 +1,6 @@
 import type { StoryData } from "../types";
 
-export const BACKGROUNDS = ["bedroom_night", "hallway", "street_night", "bakery_outside", "bakery_inside"];
+export const BACKGROUNDS = ["bedroom_night", "hallway", "street_night", "bakery_outside", "bakery_inside", "building_night", "stairwell", "door_close", "phone_screen"];
 export const POSES = [
   "idle", "scared", "surprised", "point", "shrug", "think", "hold", "cheer", "crouch", "sneak",
   "knead", "hips", "run", "freeze", "phone", "wave", "sad", "reach", "sit_up",
@@ -8,12 +8,12 @@ export const POSES = [
 ];
 export const FACES = [
   "neutral", "happy", "scared", "surprised", "shocked", "angry", "sad", "worried", "sly",
-  "sleep", "determined", "laugh", "tired",
+  "sleep", "determined", "laugh", "tired", "grin",
 ];
-export const HELD = ["baguette", "note", "key", "phone", "flashlight", "rolling_pin", "handcuffs"];
+export const HELD = ["baguette", "note", "key", "phone", "flashlight", "rolling_pin", "handcuffs", "hammer"];
 export const LOOPS = ["none", "bounce", "tremble", "sway", "wave", "knead", "gesture", "pace"];
 export const FX = [
-  "vignette", "rain", "flour", "fog", "sirens", "flicker", "fireflies", "speedlines", "dust", "glow_warm",
+  "vignette", "rain", "flour", "fog", "sirens", "flicker", "fireflies", "speedlines", "dust", "glow_warm", "peephole", "slats", "lights_off", "cracked", "handle_off", "call_ended",
 ];
 export const ACCESSORIES = [
   "glasses", "mustache", "beard", "scarf", "freckles", "earrings", "kepi", "beanie", "chef_hat", "hood",
