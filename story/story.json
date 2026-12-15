@@ -1,1382 +1,244 @@
 {
   "meta": {
-    "title": "La baguette de 3h07",
+    "title": "Le voisin d'en face",
     "series": "PARTIE 1",
     "endCard": "À SUIVRE…\nPARTIE 2",
     "endCardDuration": 2.5,
     "fps": 60,
     "narratorVoiceId": "pQlUAmEvJj1bhD09Jh3i",
-    "singleVoice": true
+    "singleVoice": true,
+    "subtitleStyle": "punch",
+    "autoSfx": true,
+    "hud": {
+      "clock": "23:47:00",
+      "countdown": {
+        "from": 720,
+        "startScene": "appel",
+        "stopScene": "raccroche",
+        "rate": 9,
+        "label": "PATROUILLE · ARRIVÉE",
+        "stopLabel": "APPEL COUPÉ"
+      }
+    }
   },
   "characters": {
-    "camille": {
-      "name": "Camille",
-      "color": "#ff9ec0",
-      "voice": "jeune femme, 25 ans, voix inquiète puis déterminée",
-      "skin": "#f1c59a",
-      "hair": "#5a3420",
+    "jade": {
+      "name": "Jade",
+      "color": "#ffb15a",
+      "voice": "jeune femme, 22 ans, voix tendue, rassemblée",
+      "skin": "#e6b48c",
+      "hair": "#3b2216",
       "hairStyle": "curly",
       "eyeColor": "#3b2a1c",
-      "top": "#7fb6e6",
-      "topStyle": "stripes",
-      "topAccent": "#ffffff",
-      "bottom": "#7fb6e6",
-      "shoes": "#e8e8f4",
+      "top": "#f28a1e",
+      "topStyle": "plain",
+      "longSleeves": true,
+      "bottom": "#6d78c9",
+      "shoes": "#d9cfc4",
       "build": "slim",
       "height": 0.96,
       "accessories": [
         "freckles"
-      ],
-      "voiceId": "cgSgspJ2msm6clMCkdW9"
+      ]
     },
-    "gaston": {
-      "name": "Gaston",
-      "color": "#ffb347",
-      "voice": "homme âgé, 70 ans, voix grave et mielleuse",
-      "skin": "#eebb92",
-      "hair": "#8c8c9a",
+    "homme": {
+      "name": "L'homme d'en face",
+      "color": "#ff4d4d",
+      "voice": "homme grand, voix calme et très polie",
+      "skin": "#d9b79c",
+      "hair": "#d9b79c",
       "hairStyle": "bald",
-      "top": "#5b3f86",
-      "topStyle": "robe",
-      "topAccent": "#e8d5a8",
-      "bottom": "#3a3a4a",
-      "shoes": "#5a3a24",
-      "build": "round",
-      "height": 0.95,
-      "accessories": [
-        "mustache",
-        "glasses",
-        "hood"
-      ],
-      "voiceId": "IKne3meq5aSn9XLyUdCD"
-    },
-    "odette": {
-      "name": "Mamie Odette",
-      "color": "#9be0a0",
-      "voice": "femme âgée, 78 ans, voix chaleureuse et malicieuse",
-      "skin": "#f0c6a0",
-      "hair": "#d8d8e4",
-      "hairStyle": "bun",
-      "top": "#4f78c4",
-      "topStyle": "apron",
-      "topAccent": "#fff3d8",
+      "eyeColor": "#d91515",
+      "top": "#15151d",
+      "topStyle": "coat",
+      "topAccent": "#2b2b38",
       "longSleeves": true,
-      "bottom": "#5a4a6a",
-      "shoes": "#7a4a3a",
+      "bottom": "#0d0d13",
+      "shoes": "#07070b",
       "build": "normal",
-      "height": 0.88,
-      "accessories": [
-        "glasses",
-        "earrings",
-        "hood"
-      ],
-      "voiceId": "pFZP5JQG7iQjIQuC4Bku"
-    },
-    "marchand": {
-      "name": "Inspecteur Marchand",
-      "color": "#7fd0ff",
-      "voice": "homme 45 ans, voix ferme d'officier",
-      "skin": "#e3b48a",
-      "hair": "#3a2a20",
-      "hairStyle": "short",
-      "top": "#2f4a8a",
-      "topStyle": "uniform",
-      "topAccent": "#c9503f",
-      "bottom": "#22305f",
-      "shoes": "#15151c",
-      "build": "round",
-      "height": 1.08,
-      "accessories": [
-        "mustache",
-        "kepi"
-      ],
-      "voiceId": "cjVigY5qzO86Huf0OWal"
-    },
-    "biscotte": {
-      "name": "Biscotte",
-      "kind": "cat",
-      "color": "#c7b6ff",
-      "voice": "chat (bruitage)",
-      "fur": "#2a2a33",
-      "furAccent": "#f3eadb"
+      "height": 1.12
     }
   },
   "scenes": [
     {
-      "id": "reveil",
-      "background": "bedroom_night",
-      "fx": [
-        "vignette",
-        "dust"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 2.7,
-          "x": 0.13,
-          "y": 0.45,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 0.5,
-          "zoom": 3.0,
-          "x": 0.5,
-          "y": 0.37999999999999995,
-          "shake": 0.18,
-          "dur": 0.02
-        },
-        {
-          "t": 1.7,
-          "zoom": 1.12,
-          "x": 0.5,
-          "y": 0.5,
-          "shake": 0,
-          "dur": 0.9
-        },
-        {
-          "t": 2.9,
-          "zoom": 2.4,
-          "x": 0.5,
-          "y": 0.42,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 4.19,
-          "zoom": 2.9,
-          "x": 0.5,
-          "y": 0.39999999999999997,
-          "shake": 0.2,
-          "dur": 1.4
-        }
-      ],
-      "popups": [
-        {
-          "text": "3:07",
-          "at": 0.06,
-          "dur": 0.55,
-          "y": 0.2,
-          "style": "slam",
-          "color": "#ff4a5a",
-          "size": 230
-        },
-        {
-          "text": "ÇA RECOMMENCE…",
-          "at": 0.55,
-          "dur": 1.15,
-          "y": 0.12,
-          "style": "shake",
-          "color": "#ffffff",
-          "size": 100
-        }
-      ],
-      "characters": [
-        {
-          "character": "camille",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.5,
-              "y": 0.71,
-              "pose": "sit_up",
-              "face": "sleep"
-            },
-            {
-              "t": 0.62,
-              "pose": "surprised",
-              "face": "surprised",
-              "hop": 30,
-              "dur": 0.3
-            },
-            {
-              "t": 1.45,
-              "pose": "scared",
-              "face": "scared",
-              "loop": "tremble",
-              "facing": -0.6,
-              "dur": 0.4
-            },
-            {
-              "t": 3.23,
-              "pose": "scared",
-              "face": "worried",
-              "facing": 0.5,
-              "dur": 0.6
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "3 h 07. Encore une baguette devant ma porte.",
-          "at": 0.12
-        },
-        {
-          "speaker": "camille",
-          "text": "Et ce soir… des pas.",
-          "at": 3.59,
-          "tone": "tense"
-        }
-      ],
-      "sfx": [
-        {
-          "name": "lowhit",
-          "volume": 0.55,
-          "at": 0
-        },
-        {
-          "name": "tick",
-          "volume": 0.3,
-          "at": 0.15
-        },
-        {
-          "name": "steps",
-          "volume": 0.3,
-          "at": 4.59,
-          "afterLine": 1,
-          "offset": -0.9
-        },
-        {
-          "name": "heartbeat",
-          "volume": 0.45,
-          "at": 5.49,
-          "afterLine": 1,
-          "offset": 0.0
-        }
-      ],
-      "ambience": {
-        "name": "amb_room",
-        "volume": 0.06
-      },
-      "tension": 0.2
-    },
-    {
-      "id": "baguette",
-      "background": "hallway",
-      "fx": [
-        "vignette",
-        "flicker"
-      ],
-      "transition": {
-        "type": "wipe",
-        "dur": 0.35
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.1,
-          "x": 0.5,
-          "y": 0.55,
-          "shake": 0,
-          "dur": 0.01
-        },
-        {
-          "t": 0.12,
-          "zoom": 1.4,
-          "x": 0.42,
-          "y": 0.52,
-          "shake": 0,
-          "dur": 1.3
-        },
-        {
-          "t": 1.55,
-          "zoom": 2.3,
-          "x": 0.55,
-          "y": 0.52,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 2.3,
-          "zoom": 2.7,
-          "x": 0.52,
-          "y": 0.47,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 3.03,
-          "zoom": 3.0,
-          "x": 0.5,
-          "y": 0.45,
-          "shake": 0,
-          "dur": 1.96
-        },
-        {
-          "t": 5.0,
-          "zoom": 2.4,
-          "x": 0.5,
-          "y": 0.37000000000000005,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 5.9,
-          "zoom": 1.2,
-          "x": 0.5,
-          "y": 0.52,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 6.32,
-          "zoom": 3.0,
-          "x": 0.5,
-          "y": 0.37000000000000005,
-          "shake": 0.3,
-          "dur": 0.02
-        },
-        {
-          "t": 7.3,
-          "zoom": 2.3,
-          "x": 0.5,
-          "y": 0.37000000000000005,
-          "shake": 0,
-          "dur": 1.0
-        }
-      ],
-      "popups": [
-        {
-          "text": "?!",
-          "at": 6.34,
-          "dur": 1.2,
-          "y": 0.18,
-          "style": "slam",
-          "color": "#ffffff",
-          "size": 300
-        }
-      ],
-      "characters": [
-        {
-          "character": "camille",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": -0.2,
-              "y": 0.68,
-              "pose": "sneak",
-              "face": "worried"
-            },
-            {
-              "t": 0.12,
-              "x": 0.5,
-              "dur": 2.0
-            },
-            {
-              "t": 1.59,
-              "pose": "hold",
-              "hold": "baguette",
-              "face": "scared",
-              "facing": 0,
-              "dur": 0.3
-            },
-            {
-              "t": 2.29,
-              "pose": "hold",
-              "hold": "note",
-              "face": "shocked",
-              "dur": 0.3
-            },
-            {
-              "t": 6.27,
-              "pose": "surprised",
-              "face": "shocked",
-              "loop": "tremble",
-              "hop": 26,
-              "dur": 0.25
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Cette fois, un mot dans le pain.",
-          "at": 0.12
-        },
-        {
-          "speaker": "camille",
-          "text": "« NE LA MANGE PAS. ILS TE REGARDENT. »",
-          "at": 2.93
-        },
-        {
-          "speaker": "camille",
-          "text": "Qui ça, ils ?!",
-          "at": 6.4,
-          "tone": "punch"
-        }
-      ],
-      "sfx": [
-        {
-          "name": "steps",
-          "volume": 0.35,
-          "at": 0
-        },
-        {
-          "name": "paper",
-          "volume": 0.5,
-          "at": 2.68,
-          "afterLine": 0,
-          "offset": 0.0
-        },
-        {
-          "name": "lowhit",
-          "volume": 0.5,
-          "at": 6.15,
-          "afterLine": 1,
-          "offset": 0.0
-        }
-      ],
-      "ambience": {
-        "name": "amb_room",
-        "volume": 0.06
-      },
-      "tension": 0.3
-    },
-    {
-      "id": "voisin",
-      "background": "hallway",
+      "id": "facade",
+      "background": "building_night",
       "fx": [
         "vignette"
       ],
-      "transition": {
-        "type": "slide",
-        "dur": 0.35
-      },
+      "chapter": "23:47 · EN FACE",
       "camera": [
         {
           "t": 0,
-          "zoom": 1.25,
-          "x": 0.53,
-          "y": 0.52,
-          "shake": 0,
-          "dur": 0.01,
-          "rot": 0
-        },
-        {
-          "t": 0.12,
-          "zoom": 2.3,
-          "x": 0.28,
-          "y": 0.35000000000000003,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 1.2,
-          "zoom": 3.8,
-          "x": 0.28,
-          "y": 0.335,
-          "rot": -3,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 2.0,
-          "zoom": 1.25,
-          "x": 0.53,
-          "y": 0.52,
-          "rot": 0,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 2.6,
-          "zoom": 2.6,
-          "x": 0.28,
-          "y": 0.37,
-          "rot": 3,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 3.0,
-          "zoom": 1.6,
-          "x": 0.32,
-          "y": 0.5,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 4.0,
-          "zoom": 2.6,
-          "x": 0.78,
-          "y": 0.37000000000000005,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 4.98,
-          "zoom": 3.1,
-          "x": 0.78,
-          "y": 0.37000000000000005,
-          "shake": 0.25,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 6.1,
-          "zoom": 1.3,
-          "x": 0.53,
-          "y": 0.52,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 7.0,
-          "zoom": 3.3,
-          "x": 0.28,
-          "y": 0.36000000000000004,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 7.5,
-          "zoom": 3.7,
-          "x": 0.28,
-          "y": 0.36000000000000004,
-          "shake": 0,
-          "dur": 1.6,
-          "rot": 0
-        }
-      ],
-      "characters": [
-        {
-          "character": "camille",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.78,
-              "y": 0.68,
-              "pose": "idle",
-              "face": "worried",
-              "facing": -0.7
-            },
-            {
-              "t": 4.02,
-              "pose": "surprised",
-              "face": "surprised",
-              "hop": 22,
-              "dur": 0.25
-            },
-            {
-              "t": 6.43,
-              "pose": "scared",
-              "face": "scared",
-              "dur": 0.4
-            }
-          ]
-        },
-        {
-          "character": "gaston",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": -0.2,
-              "y": 0.66,
-              "pose": "idle",
-              "face": "worried"
-            },
-            {
-              "t": 0.01,
-              "x": 0.28,
-              "dur": 1.3
-            },
-            {
-              "t": 0.12,
-              "facing": 0.7,
-              "loop": "gesture",
-              "dur": 0.3
-            },
-            {
-              "t": 3.07,
-              "pose": "point",
-              "face": "determined",
-              "facing": 0.8,
-              "loop": "none",
-              "dur": 0.3
-            },
-            {
-              "t": 5.24,
-              "pose": "idle",
-              "face": "worried",
-              "dur": 0.4
-            },
-            {
-              "t": 7.0,
-              "face": "sly",
-              "dur": 0.5
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "gaston",
-          "text": "J'entends des pas depuis trois nuits.",
-          "at": 0.12
-        },
-        {
-          "speaker": "gaston",
-          "text": "Mais ils viennent de chez toi.",
-          "at": 2.6
-        },
-        {
-          "speaker": "camille",
-          "text": "De chez moi ?!",
-          "at": 4.98,
-          "tone": "punch"
-        },
-        {
-          "speaker": "narrator",
-          "text": "Pourquoi souriait-il ?",
-          "at": 7.0
-        }
-      ],
-      "sfx": [
-        {
-          "name": "door_open",
-          "volume": 0.45,
-          "at": 0
-        },
-        {
-          "name": "lowhit",
-          "volume": 0.5,
-          "at": 4.83,
-          "afterLine": 1,
-          "offset": 0.0
-        },
-        {
-          "name": "sting",
-          "volume": 0.4,
-          "at": 6.55,
-          "afterLine": 2,
-          "offset": 0.0
-        },
-        {
-          "name": "heartbeat",
-          "volume": 0.4,
-          "at": 8.24,
-          "afterLine": 3,
-          "offset": 0.0
-        }
-      ],
-      "ambience": {
-        "name": "amb_room",
-        "volume": 0.06
-      },
-      "tension": 0.4,
-      "popups": [
-        {
-          "text": "CHEZ TOI ?!",
-          "at": 4.98,
-          "dur": 1.0,
-          "y": 0.22,
-          "style": "shake",
-          "color": "#ff4a5a",
-          "size": 150
-        }
-      ]
-    },
-    {
-      "id": "cle",
-      "background": "hallway",
-      "fx": [
-        "vignette",
-        "flicker"
-      ],
-      "transition": {
-        "type": "iris",
-        "dur": 0.5
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.5,
+          "zoom": 1.0,
           "x": 0.5,
           "y": 0.45,
-          "shake": 0,
-          "dur": 0.01
-        },
-        {
-          "t": 0.12,
-          "zoom": 2.4,
-          "x": 0.5,
-          "y": 0.53,
-          "shake": 0,
           "dur": 0.02
         },
         {
-          "t": 2.5,
-          "zoom": 3.0,
-          "x": 0.62,
-          "y": 0.55,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 3.45,
-          "zoom": 2.4,
-          "x": 0.5,
-          "y": 0.37000000000000005,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 5.0,
-          "zoom": 2.9,
-          "x": 0.5,
-          "y": 0.5,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 6.1,
-          "zoom": 2.8,
-          "x": 0.5,
-          "y": 0.5,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 7.7,
-          "zoom": 2.5,
-          "x": 0.5,
-          "y": 0.37000000000000005,
-          "shake": 0.15,
-          "dur": 0.02
-        }
-      ],
-      "characters": [
-        {
-          "character": "camille",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.5,
-              "y": 0.68,
-              "pose": "hold",
-              "hold": "baguette",
-              "face": "worried",
-              "facing": 0
-            },
-            {
-              "t": 2.51,
-              "hold": "key",
-              "pose": "hold",
-              "face": "surprised",
-              "hop": 14,
-              "dur": 0.25
-            },
-            {
-              "t": 6.14,
-              "hold": "phone",
-              "pose": "phone",
-              "face": "determined",
-              "dur": 0.4
-            },
-            {
-              "t": 7.84,
-              "hold": null,
-              "pose": "idle",
-              "face": "sly",
-              "dur": 0.4
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Dans la baguette : une clé et une adresse.",
-          "at": 0.12
-        },
-        {
-          "speaker": "camille",
-          "text": "12 rue des Lilas… la boulangerie de Mamie !",
-          "at": 3.49,
-          "tone": "punch"
-        },
-        {
-          "speaker": "narrator",
-          "text": "J'ai lancé l'enregistrement.",
-          "at": 6.86
-        }
-      ],
-      "sfx": [
-        {
-          "name": "paper",
-          "volume": 0.45,
-          "at": 3.34,
-          "afterLine": 0,
-          "offset": 0.0
-        },
-        {
-          "name": "ding",
-          "volume": 0.4,
-          "at": 6.71,
-          "afterLine": 1,
-          "offset": 0.0
-        },
-        {
-          "name": "lowhit",
-          "volume": 0.4,
-          "at": 8.1,
-          "afterLine": 2,
-          "offset": 0.0
-        }
-      ],
-      "ambience": {
-        "name": "amb_room",
-        "volume": 0.06
-      },
-      "tension": 0.5
-    },
-    {
-      "id": "rue",
-      "background": "street_night",
-      "fx": [
-        "vignette",
-        "fog"
-      ],
-      "transition": {
-        "type": "fade",
-        "dur": 0.4
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.6,
-          "shake": 0,
-          "dur": 0.01,
-          "rot": 0
-        },
-        {
-          "t": 1.6,
-          "zoom": 2.2,
-          "x": 0.25,
-          "y": 0.76,
-          "shake": 0,
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.45,
           "dur": 0.02,
-          "rot": 0
+          "shake": 0.0
         },
         {
-          "t": 2.4,
+          "t": 2.2,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 1.4,
+          "shake": 0.15
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
           "zoom": 1.2,
-          "x": 0.3,
-          "y": 0.6,
-          "shake": 0,
+          "x": 0.45,
+          "y": 0.42,
           "dur": 0.02,
-          "rot": 0
+          "shake": 0.0
         },
         {
-          "t": 3.06,
-          "zoom": 2.6,
-          "x": 0.62,
-          "y": 0.35000000000000003,
-          "shake": 0,
+          "t": 5.25,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.42,
           "dur": 0.02,
-          "rot": 0
+          "shake": 0.0
         },
         {
-          "t": 3.55,
-          "zoom": 2.2,
-          "x": 0.06,
-          "y": 0.55,
-          "rot": 0,
-          "shake": 0.15,
-          "dur": 0.02
-        },
-        {
-          "t": 4.0,
-          "zoom": 2.0,
-          "x": 0.7,
-          "y": 0.6,
-          "rot": 0,
-          "shake": 0,
-          "dur": 0.44
-        },
-        {
-          "t": 4.45,
-          "zoom": 2.3,
-          "x": 0.88,
-          "y": 0.55,
-          "shake": 0,
+          "t": 6.3,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.42,
           "dur": 0.02,
-          "rot": 0
+          "shake": 0.0
         },
         {
-          "t": 4.85,
-          "zoom": 1.4,
-          "x": 0.7,
-          "y": 0.58,
-          "shake": 0.2,
+          "t": 7.35,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.42,
           "dur": 0.02,
-          "rot": 0
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
         }
       ],
       "popups": [
         {
-          "text": "MIAOU !",
-          "at": 4.85,
-          "dur": 1.0,
-          "y": 0.3,
-          "style": "shake",
-          "color": "#c7b6ff",
-          "size": 160
+          "text": "!",
+          "at": 2.85,
+          "dur": 0.7,
+          "y": 0.14,
+          "color": "#ff3b3b",
+          "size": 300,
+          "style": "slam",
+          "rot": -4
         }
       ],
-      "characters": [
-        {
-          "character": "camille",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": -0.15,
-              "y": 0.66,
-              "pose": "run",
-              "face": "scared",
-              "hold": "phone"
-            },
-            {
-              "t": 0.08,
-              "x": 0.45,
-              "dur": 3.2
-            },
-            {
-              "t": 3.31,
-              "x": 0.62,
-              "pose": "sneak",
-              "face": "worried",
-              "dur": 1.4
-            },
-            {
-              "t": 4.47,
-              "pose": "scared",
-              "face": "scared",
-              "facing": -0.7,
-              "hold": null,
-              "loop": "tremble",
-              "dur": 0.3
-            }
-          ]
-        },
-        {
-          "character": "gaston",
-          "timeline": [
-            {
-              "t": 0.0,
-              "visible": false,
-              "x": -0.4,
-              "y": 0.62,
-              "scale": 0.8,
-              "hood": true,
-              "pose": "sneak",
-              "face": "determined"
-            },
-            {
-              "t": 1.66,
-              "visible": true,
-              "x": -0.05,
-              "dur": 0.8
-            },
-            {
-              "t": 2.11,
-              "x": 0.18,
-              "dur": 1.8
-            },
-            {
-              "t": 4.08,
-              "visible": false,
-              "dur": 0.4
-            }
-          ]
-        },
-        {
-          "character": "biscotte",
-          "timeline": [
-            {
-              "t": 0.0,
-              "visible": false,
-              "x": 1.2,
-              "y": 0.72,
-              "pose": "stand",
-              "face": "neutral",
-              "facing": -1
-            },
-            {
-              "t": 4.18,
-              "visible": true,
-              "dur": 0.1
-            },
-            {
-              "t": 4.28,
-              "x": 0.88,
-              "dur": 0.8
-            },
-            {
-              "t": 4.85,
-              "pose": "arch",
-              "face": "scared",
-              "dur": 0.2
-            }
-          ]
-        }
-      ],
+      "characters": [],
       "lines": [
         {
-          "speaker": "narrator",
-          "text": "3 h 40. Je cours rue des Lilas.",
-          "at": 0.12
-        },
-        {
-          "speaker": "camille",
-          "text": "Quelqu'un me suit…",
-          "at": 3.26,
-          "tone": "tense"
-        },
-        {
-          "speaker": "biscotte",
-          "text": "Miaou !",
-          "tts": false,
-          "dur": 1.2,
-          "at": 4.85,
-          "tone": "punch"
+          "speaker": "jade",
+          "text": "J'ai vu mon voisin tuer quelqu'un. Et il m'a vue.",
+          "tone": "punch",
+          "accent": [
+            "tuer",
+            "vue"
+          ]
         }
       ],
       "sfx": [
         {
-          "name": "steps",
-          "volume": 0.3,
-          "at": 0.12
-        },
-        {
-          "name": "steps",
-          "volume": 0.3,
-          "at": 2.01,
-          "afterLine": 0,
-          "offset": -1.0
-        },
-        {
-          "name": "steps",
-          "volume": 0.25,
-          "at": 3.01,
-          "afterLine": 0,
-          "offset": 0.0
-        },
-        {
           "name": "lowhit",
-          "volume": 0.45,
-          "at": 4.5,
-          "afterLine": 1,
-          "offset": 0.0
-        }
-      ],
-      "ambience": {
-        "name": "amb_street",
-        "volume": 0.07
-      },
-      "tension": 0.6
-    },
-    {
-      "id": "porte",
-      "background": "bakery_outside",
-      "fx": [
-        "vignette",
-        "fog",
-        "glow_warm"
-      ],
-      "transition": {
-        "type": "wipe",
-        "dur": 0.4
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "shake": 0,
-          "dur": 0.01
-        },
-        {
-          "t": 0.12,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.55,
-          "shake": 0,
-          "dur": 1.7
-        },
-        {
-          "t": 2.08,
-          "zoom": 2.6,
-          "x": 0.58,
-          "y": 0.41,
-          "shake": 0.12,
-          "dur": 0.02
-        },
-        {
-          "t": 3.1,
-          "zoom": 2.6,
-          "x": 0.66,
-          "y": 0.58,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 4.4,
-          "zoom": 3.2,
-          "x": 0.66,
-          "y": 0.58,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 5.7,
-          "zoom": 1.25,
-          "x": 0.65,
-          "y": 0.58,
-          "shake": 0,
-          "dur": 0.5
-        }
-      ],
-      "characters": [
-        {
-          "character": "camille",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.2,
-              "y": 0.72,
-              "pose": "sneak",
-              "face": "worried",
-              "facing": 0.6
-            },
-            {
-              "t": 0.12,
-              "x": 0.62,
-              "dur": 2.6
-            },
-            {
-              "t": 2.08,
-              "pose": "freeze",
-              "face": "shocked",
-              "dur": 0.3
-            },
-            {
-              "t": 4.45,
-              "pose": "reach",
-              "hold": "key",
-              "face": "determined",
-              "facing": 0.8,
-              "dur": 0.4
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "narrator",
-          "text": "Fermée depuis vingt ans. Pourtant, le four brûle.",
-          "at": 0.12
-        },
-        {
-          "speaker": "camille",
-          "text": "Impossible…",
-          "at": 3.16,
-          "tone": "tense"
-        },
-        {
-          "speaker": "narrator",
-          "text": "La clé a tourné.",
-          "at": 4.51
-        }
-      ],
-      "sfx": [
-        {
-          "name": "steps",
-          "volume": 0.3,
-          "at": 0
-        },
-        {
-          "name": "lowhit",
-          "volume": 0.45,
-          "at": 3.01,
-          "afterLine": 0,
-          "offset": 0.0
-        },
-        {
-          "name": "door_open",
-          "volume": 0.6,
-          "at": 6.08,
-          "afterLine": 2,
-          "offset": 0.0
+          "at": 1.35,
+          "volume": 0.6
         }
       ],
       "ambience": {
         "name": "amb_night",
         "volume": 0.07
       },
-      "tension": 0.65
+      "tension": 0.5
     },
     {
-      "id": "four",
-      "background": "bakery_inside",
+      "id": "lumiere",
+      "background": "building_night",
       "fx": [
         "vignette",
-        "flour",
-        "glow_warm"
-      ],
-      "transition": {
-        "type": "zoom",
-        "dur": 0.4
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.1,
-          "x": 0.65,
-          "y": 0.5,
-          "shake": 0,
-          "dur": 0.01
-        },
-        {
-          "t": 0.4,
-          "zoom": 2.4,
-          "x": 0.45,
-          "y": 0.35000000000000003,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 2.0,
-          "zoom": 2.7,
-          "x": 0.82,
-          "y": 0.37000000000000005,
-          "shake": 0.15,
-          "dur": 0.02
-        },
-        {
-          "t": 3.08,
-          "zoom": 3.0,
-          "x": 0.82,
-          "y": 0.37000000000000005,
-          "shake": 0.25,
-          "dur": 0.02
-        },
-        {
-          "t": 3.93,
-          "zoom": 2.2,
-          "x": 0.5,
-          "y": 0.5,
-          "shake": 0.1,
-          "dur": 0.7400000000000005
-        }
-      ],
-      "characters": [
-        {
-          "character": "odette",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.45,
-              "y": 0.66,
-              "facing": -0.8,
-              "pose": "knead",
-              "face": "sly",
-              "hood": true,
-              "loop": "knead"
-            },
-            {
-              "t": 2.0,
-              "facing": -0.3,
-              "dur": 0.8
-            }
-          ]
-        },
-        {
-          "character": "camille",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 1.2,
-              "y": 0.68,
-              "pose": "sneak",
-              "face": "scared",
-              "facing": -0.8
-            },
-            {
-              "t": 0.04,
-              "x": 0.82,
-              "dur": 2.0
-            },
-            {
-              "t": 2.0,
-              "pose": "scared",
-              "face": "shocked",
-              "loop": "tremble",
-              "dur": 0.3
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "odette",
-          "text": "Tu en as mis du temps, Camille.",
-          "label": "???",
-          "at": 0.42,
-          "tone": "tense"
-        },
-        {
-          "speaker": "camille",
-          "text": "Qui êtes-vous ?!",
-          "at": 3.13,
-          "tone": "punch"
-        }
-      ],
-      "sfx": [
-        {
-          "name": "door_close",
-          "volume": 0.6,
-          "at": 0
-        },
-        {
-          "name": "tick",
-          "volume": 0.25,
-          "at": 0.3
-        },
-        {
-          "name": "riser",
-          "volume": 0.5,
-          "at": 2.77
-        }
-      ],
-      "ambience": {
-        "name": "amb_bakery",
-        "volume": 0.06
-      },
-      "tension": 0.8,
-      "musicRiser": {
-        "from": 2.57,
-        "to": 4.77
-      }
-    },
-    {
-      "id": "mamie",
-      "background": "bakery_inside",
-      "fx": [
-        "vignette",
-        "flour",
-        "glow_warm"
+        "lights_off"
       ],
       "transition": {
         "type": "flash",
@@ -1385,1040 +247,3094 @@
       "camera": [
         {
           "t": 0,
-          "zoom": 2.5,
-          "x": 0.35,
-          "y": 0.35000000000000003,
-          "shake": 0.3,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 1.5,
-          "zoom": 1.3,
-          "x": 0.58,
-          "y": 0.5,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 2.6,
-          "zoom": 3.0,
-          "x": 0.8,
-          "y": 0.37000000000000005,
-          "shake": 0.3,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 3.6,
-          "zoom": 1.25,
-          "x": 0.58,
-          "y": 0.5,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 4.3,
-          "zoom": 2.8,
-          "x": 0.8,
-          "y": 0.37,
-          "rot": -3,
-          "shake": 0,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.42,
           "dur": 0.02
         },
         {
-          "t": 4.9,
-          "zoom": 1.25,
-          "x": 0.58,
-          "y": 0.5,
-          "rot": 0,
-          "shake": 0,
-          "dur": 0.02
+          "t": 0.4,
+          "zoom": 1.1,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 1.3
         },
         {
-          "t": 5.36,
-          "zoom": 2.4,
-          "x": 0.35,
-          "y": 0.35000000000000003,
-          "shake": 0,
+          "t": 2.1,
+          "zoom": 1.41,
+          "x": 0.45,
+          "y": 0.45,
           "dur": 0.02,
-          "rot": 0
+          "shake": 0.0
         },
         {
-          "t": 6.16,
-          "zoom": 2.8,
-          "x": 0.35,
-          "y": 0.35000000000000003,
-          "shake": 0,
-          "dur": 0.73,
-          "rot": 0
-        },
-        {
-          "t": 6.9,
-          "zoom": 2.2,
-          "x": 0.8,
-          "y": 0.37000000000000005,
-          "shake": 0,
+          "t": 3.15,
+          "zoom": 1.1,
+          "x": 0.5,
+          "y": 0.45,
           "dur": 0.02,
-          "rot": 0
+          "shake": 0.0
         },
         {
-          "t": 7.8,
-          "zoom": 3.2,
-          "x": 0.35,
-          "y": 0.6,
-          "rot": 0,
-          "shake": 0,
-          "dur": 0.02
-        }
-      ],
-      "popups": [
-        {
-          "text": "MAMIE ?!",
-          "at": 0.47,
-          "dur": 1.6,
-          "y": 0.16,
-          "style": "slam",
-          "color": "#ffe14a",
-          "size": 190
-        }
-      ],
-      "characters": [
-        {
-          "character": "odette",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.35,
-              "y": 0.66,
-              "facing": 0.6,
-              "pose": "idle",
-              "face": "sly",
-              "hood": true
-            },
-            {
-              "t": 0.09,
-              "hood": false,
-              "face": "happy",
-              "pose": "wave",
-              "loop": "wave",
-              "dur": 0.4
-            },
-            {
-              "t": 2.87,
-              "pose": "shrug",
-              "face": "worried",
-              "loop": "none",
-              "dur": 0.4
-            },
-            {
-              "t": 6.49,
-              "pose": "point",
-              "face": "determined",
-              "dur": 0.4
-            }
-          ]
+          "t": 4.2,
+          "zoom": 1.41,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
         },
         {
-          "character": "camille",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.8,
-              "y": 0.68,
-              "facing": -0.6,
-              "pose": "surprised",
-              "face": "shocked",
-              "loop": "tremble"
-            },
-            {
-              "t": 2.7,
-              "pose": "surprised",
-              "face": "surprised",
-              "loop": "none",
-              "hop": 20,
-              "dur": 0.3
-            }
-          ]
+          "t": 5.25,
+          "zoom": 1.1,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.41,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.1,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.41,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.1,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.41,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.1,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.41,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.1,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.41,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.1,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
         }
       ],
+      "characters": [],
       "lines": [
         {
-          "speaker": "odette",
-          "text": "C'est moi, ma puce. Ta mamie.",
-          "at": 0.12
-        },
-        {
-          "speaker": "camille",
-          "text": "Mamie ?! Mais tu es morte !",
-          "at": 2.65,
-          "tone": "punch"
-        },
-        {
-          "speaker": "odette",
-          "text": "J'ai disparu pour protéger ma recette.",
-          "at": 5.36
+          "speaker": "jade",
+          "text": "Il a éteint la lumière.",
+          "tone": "whisper",
+          "accent": [
+            "éteint"
+          ]
         }
       ],
       "sfx": [
         {
           "name": "thud",
-          "volume": 0.45,
-          "at": 2.35,
-          "afterLine": 0,
-          "offset": 0.0
-        },
-        {
-          "name": "heartbeat",
-          "volume": 0.45,
-          "at": 5.21,
-          "afterLine": 1,
-          "offset": 0.0
-        },
-        {
-          "name": "riser",
-          "volume": 0.45,
-          "at": 5.99
-        }
-      ],
-      "ambience": {
-        "name": "amb_bakery",
-        "volume": 0.06
-      },
-      "tension": 0.7,
-      "musicRiser": {
-        "from": 6.19,
-        "to": 7.99
-      }
-    },
-    {
-      "id": "gaston",
-      "background": "bakery_inside",
-      "fx": [
-        "vignette",
-        "flour",
-        "flicker"
-      ],
-      "transition": {
-        "type": "cut"
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.2,
-          "x": 0.5,
-          "y": 0.5,
-          "shake": 0,
-          "dur": 0.01
-        },
-        {
-          "t": 0.6,
-          "zoom": 1.9,
-          "x": 0.12,
-          "y": 0.55,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 0.95,
-          "zoom": 2.6,
-          "x": 0.12,
-          "y": 0.52,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 1.4,
-          "zoom": 2.4,
-          "x": 0.14,
-          "y": 0.33,
-          "shake": 0,
-          "dur": 1.6
-        },
-        {
-          "t": 3.03,
-          "zoom": 2.6,
-          "x": 0.6,
-          "y": 0.35000000000000003,
-          "shake": 0.15,
-          "dur": 0.02
-        },
-        {
-          "t": 3.55,
-          "zoom": 2.4,
-          "x": 0.82,
-          "y": 0.37000000000000005,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.5,
-          "shake": 0,
-          "dur": 0.8
-        }
-      ],
-      "characters": [
-        {
-          "character": "odette",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.6,
-              "y": 0.66,
-              "facing": -0.6,
-              "pose": "idle",
-              "face": "worried"
-            },
-            {
-              "t": 2.66,
-              "pose": "hips",
-              "face": "angry",
-              "dur": 0.4
-            }
-          ]
-        },
-        {
-          "character": "camille",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.82,
-              "y": 0.68,
-              "facing": -0.7,
-              "pose": "scared",
-              "face": "scared"
-            },
-            {
-              "t": 3.54,
-              "pose": "idle",
-              "face": "sly",
-              "dur": 0.5
-            }
-          ]
-        },
-        {
-          "character": "gaston",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": -0.25,
-              "y": 0.64,
-              "hood": true,
-              "pose": "idle",
-              "face": "sly",
-              "hold": "rolling_pin"
-            },
-            {
-              "t": 0.06,
-              "x": 0.12,
-              "dur": 1.6
-            },
-            {
-              "t": 0.63,
-              "pose": "hold",
-              "face": "sly",
-              "loop": "sway",
-              "facing": 0.6,
-              "dur": 0.4
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "gaston",
-          "text": "Merci, Camille. Tu m'as mené jusqu'à elle.",
-          "at": 0.32
-        },
-        {
-          "speaker": "odette",
-          "text": "Gaston… après vingt ans.",
-          "at": 3.03,
-          "tone": "tense"
-        }
-      ],
-      "sfx": [
-        {
-          "name": "door_open",
-          "volume": 0.5,
-          "at": 0
-        },
-        {
-          "name": "steps",
-          "volume": 0.3,
-          "at": 0.5
-        },
-        {
-          "name": "sting",
-          "volume": 0.5,
-          "at": 2.88,
-          "afterLine": 0,
-          "offset": 0.0
-        },
-        {
-          "name": "lowhit",
-          "volume": 0.45,
-          "at": 4.6,
-          "afterLine": 1,
-          "offset": 0.0
-        }
-      ],
-      "ambience": {
-        "name": "amb_bakery",
-        "volume": 0.06
-      },
-      "tension": 0.75,
-      "popups": [
-        {
-          "text": "GASTON ?!",
-          "at": 0.52,
-          "dur": 1.0,
-          "y": 0.22,
-          "style": "slam",
-          "color": "#ffe14a",
-          "size": 150
-        }
-      ]
-    },
-    {
-      "id": "piege",
-      "background": "bakery_inside",
-      "fx": [
-        "vignette",
-        "flour",
-        "speedlines"
-      ],
-      "transition": {
-        "type": "flash",
-        "dur": 0.2
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 2.4,
-          "x": 0.82,
-          "y": 0.37000000000000005,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 1.1,
-          "zoom": 3.0,
-          "x": 0.82,
-          "y": 0.52,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 1.8,
-          "zoom": 1.3,
-          "x": 0.55,
-          "y": 0.52,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 2.46,
-          "zoom": 3.0,
-          "x": 0.2,
-          "y": 0.33,
-          "shake": 0.4,
-          "dur": 0.02
-        },
-        {
-          "t": 3.2,
-          "zoom": 2.2,
-          "x": 0.2,
-          "y": 0.33,
-          "shake": 0.1,
-          "dur": 1.0
-        }
-      ],
-      "popups": [
-        {
-          "text": "PIÉGÉ !",
-          "at": 2.71,
-          "dur": 1.6,
-          "y": 0.18,
-          "style": "slam",
-          "color": "#ff5a6a",
-          "size": 220
-        }
-      ],
-      "characters": [
-        {
-          "character": "camille",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.82,
-              "y": 0.68,
-              "facing": -0.7,
-              "pose": "phone",
-              "hold": "phone",
-              "face": "sly"
-            },
-            {
-              "t": 1.8,
-              "pose": "cheer",
-              "face": "laugh",
-              "loop": "bounce",
-              "hold": "phone",
-              "dur": 0.3
-            }
-          ]
-        },
-        {
-          "character": "gaston",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.2,
-              "y": 0.64,
-              "facing": 0.7,
-              "hood": true,
-              "pose": "hold",
-              "hold": "rolling_pin",
-              "face": "sly"
-            },
-            {
-              "t": 2.48,
-              "pose": "surprised",
-              "face": "shocked",
-              "hold": null,
-              "hood": false,
-              "loop": "tremble",
-              "hop": 22,
-              "dur": 0.25
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "camille",
-          "text": "Merci à toi. J'ai tout enregistré.",
-          "at": 0.12,
-          "tone": "tense"
-        },
-        {
-          "speaker": "gaston",
-          "text": "Quoi ?!",
-          "at": 2.65,
-          "tone": "punch"
-        }
-      ],
-      "sfx": [
-        {
-          "name": "riser",
-          "volume": 0.45,
-          "at": 0.71
-        },
-        {
-          "name": "ding",
-          "volume": 0.45,
-          "at": 1.45,
-          "afterLine": 0,
-          "offset": -0.9
-        },
-        {
-          "name": "sting",
-          "volume": 0.5,
-          "at": 2.35,
-          "afterLine": 0,
-          "offset": 0.0
-        }
-      ],
-      "ambience": {
-        "name": "amb_bakery",
-        "volume": 0.06
-      },
-      "tension": 0.9,
-      "musicRiser": {
-        "from": 0.91,
-        "to": 2.71
-      }
-    },
-    {
-      "id": "arrestation",
-      "background": "bakery_outside",
-      "fx": [
-        "vignette",
-        "sirens",
-        "fog"
-      ],
-      "transition": {
-        "type": "cut"
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.15,
-          "x": 0.5,
-          "y": 0.55,
-          "shake": 0,
-          "dur": 0.01
-        },
-        {
-          "t": 0.22,
-          "zoom": 2.3,
-          "x": 0.66,
-          "y": 0.41,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 1.0,
-          "zoom": 3.0,
-          "x": 0.66,
-          "y": 0.58,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 1.65,
-          "zoom": 1.3,
-          "x": 0.5,
-          "y": 0.55,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 2.86,
-          "zoom": 2.6,
-          "x": 0.3,
-          "y": 0.41,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 3.26,
-          "zoom": 3.0,
-          "x": 0.3,
-          "y": 0.41,
-          "shake": 0,
-          "dur": 1.8
-        }
-      ],
-      "characters": [
-        {
-          "character": "marchand",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 1.25,
-              "y": 0.72,
-              "facing": -0.8,
-              "pose": "hold",
-              "hold": "handcuffs",
-              "face": "determined"
-            },
-            {
-              "t": 0.06,
-              "x": 0.66,
-              "dur": 1.6
-            },
-            {
-              "t": 1.63,
-              "pose": "point",
-              "facing": -0.7,
-              "dur": 0.3
-            }
-          ]
-        },
-        {
-          "character": "gaston",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.3,
-              "y": 0.72,
-              "facing": 0.5,
-              "pose": "surprised",
-              "face": "shocked",
-              "loop": "tremble"
-            },
-            {
-              "t": 2.86,
-              "pose": "sad",
-              "face": "sad",
-              "loop": "none",
-              "dur": 0.6
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "marchand",
-          "text": "Gaston Brun, vous êtes en état d'arrestation !",
-          "at": 0.22,
-          "tone": "punch"
-        },
-        {
-          "speaker": "gaston",
-          "text": "Vingt ans… pour une recette !",
-          "at": 3.26,
-          "tone": "punch"
-        }
-      ],
-      "sfx": [
-        {
-          "name": "siren",
-          "volume": 0.3,
-          "at": 0
-        },
-        {
-          "name": "lowhit",
-          "volume": 0.4,
-          "at": 3.11,
-          "afterLine": 0,
-          "offset": 0.0
+          "at": 0.05,
+          "volume": 0.6
         }
       ],
       "ambience": {
         "name": "amb_night",
         "volume": 0.07
       },
-      "tension": 0.55,
-      "popups": [
-        {
-          "text": "ARRÊTÉ !",
-          "at": 2.12,
-          "dur": 1.0,
-          "y": 0.22,
-          "style": "slam",
-          "color": "#4ab0ff",
-          "size": 150
-        }
-      ]
+      "tension": 0.6
     },
     {
-      "id": "final",
-      "background": "bakery_inside",
+      "id": "appel",
+      "background": "phone_screen",
+      "fx": [
+        "vignette"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.0,
+          "zoom": 1.25,
+          "x": 0.5,
+          "y": 0.46,
+          "dur": 2.5
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.25,
+          "x": 0.5,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.25,
+          "x": 0.5,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.25,
+          "x": 0.5,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.25,
+          "x": 0.5,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.25,
+          "x": 0.5,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.25,
+          "x": 0.5,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "popups": [
+        {
+          "text": "12 MIN",
+          "at": 2.7,
+          "dur": 0.9,
+          "y": 0.12,
+          "color": "#ff3b3b",
+          "size": 190,
+          "style": "slam",
+          "rot": -4
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "J'ai appelé le 17.",
+          "tone": "tense"
+        },
+        {
+          "speaker": "narrator",
+          "text": "Une patrouille arrive dans douze minutes.",
+          "tone": "calm",
+          "label": "17",
+          "accent": [
+            "douze"
+          ]
+        },
+        {
+          "speaker": "jade",
+          "text": "Douze minutes, c'est long. Très long.",
+          "tone": "whisper",
+          "gap": 0.15,
+          "accent": [
+            "long"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 1.8,
+          "volume": 0.5,
+          "afterLine": 0,
+          "offset": 0.0
+        }
+      ],
+      "ambience": {
+        "name": "amb_night",
+        "volume": 0.05
+      },
+      "tension": 0.6
+    },
+    {
+      "id": "etage",
+      "background": "stairwell",
+      "fx": [
+        "vignette"
+      ],
+      "chapter": "ESCALIER",
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.2,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.54,
+          "x": 0.35,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.2,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.2,
+          "zoom": 1.2,
+          "x": 0.55,
+          "y": 0.6,
+          "dur": 2.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.54,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.2,
+          "x": 0.55,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.6,
+          "zoom": 1.3,
+          "x": 0.62,
+          "y": 0.45,
+          "dur": 2.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.65,
+          "x": 0.57,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.3,
+          "x": 0.62,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.65,
+          "x": 0.57,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.3,
+          "x": 0.62,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.65,
+          "x": 0.57,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.3,
+          "x": 0.62,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.65,
+          "x": 0.57,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.3,
+          "x": 0.62,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.65,
+          "x": 0.57,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.3,
+          "x": 0.62,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "En bas, une porte claque.",
+          "tone": "whisper"
+        },
+        {
+          "speaker": "jade",
+          "text": "La minuterie s'allume. Premier étage. Deuxième.",
+          "tone": "tense"
+        },
+        {
+          "speaker": "jade",
+          "text": "Il monte. Et il ne court pas.",
+          "tone": "punch",
+          "gap": 0.3,
+          "accent": [
+            "monte",
+            "court"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "door_close",
+          "at": 0.1,
+          "volume": 0.7
+        },
+        {
+          "name": "steps",
+          "at": 1.1,
+          "volume": 0.2
+        },
+        {
+          "name": "steps",
+          "at": 2.3,
+          "volume": 0.28
+        },
+        {
+          "name": "pop",
+          "at": 3.3,
+          "volume": 0.3
+        },
+        {
+          "name": "steps",
+          "at": 3.3,
+          "volume": 0.34
+        },
+        {
+          "name": "pop",
+          "at": 4.2,
+          "volume": 0.3
+        },
+        {
+          "name": "steps",
+          "at": 4.5,
+          "volume": 0.4
+        },
+        {
+          "name": "pop",
+          "at": 5.6,
+          "volume": 0.3
+        },
+        {
+          "name": "riser",
+          "at": 3.0,
+          "volume": 0.35
+        },
+        {
+          "name": "steps",
+          "at": 5.7,
+          "volume": 0.45
+        }
+      ],
+      "ambience": {
+        "name": "amb_night",
+        "volume": 0.06
+      },
+      "tension": 0.75
+    },
+    {
+      "id": "serrure",
+      "background": "door_close",
+      "fx": [
+        "vignette"
+      ],
+      "chapter": "PORTE",
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "Deux tours de clé. Je recule.",
+          "tone": "calm",
+          "accent": [
+            "clé"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "pop",
+          "at": 0.5,
+          "volume": 0.4
+        },
+        {
+          "name": "pop",
+          "at": 1.1,
+          "volume": 0.4
+        }
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      },
+      "tension": 0.7
+    },
+    {
+      "id": "poignee",
+      "background": "door_close",
       "fx": [
         "vignette",
-        "flour",
-        "glow_warm"
+        "handle_turn"
       ],
-      "transition": {
-        "type": "fade",
-        "dur": 0.5
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.1
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.6,
+          "x": 0.62,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.28,
+          "x": 0.57,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "La poignée tourne. Une fois. Deux fois.",
+          "tone": "whisper",
+          "accent": [
+            "tourne"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "creak",
+          "at": 1.2,
+          "volume": 0.55
+        },
+        {
+          "name": "creak",
+          "at": 2.2,
+          "volume": 0.6
+        }
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
       },
-      "tint": {
-        "color": "#ffd9a8",
-        "opacity": 0.35
-      },
+      "tension": 0.8
+    },
+    {
+      "id": "voix",
+      "background": "door_close",
+      "fx": [
+        "vignette"
+      ],
       "camera": [
         {
           "t": 0,
           "zoom": 1.15,
           "x": 0.5,
           "y": 0.5,
-          "shake": 0,
-          "dur": 0.01,
-          "rot": 0
-        },
-        {
-          "t": 0.12,
-          "zoom": 2.3,
-          "x": 0.7,
-          "y": 0.35000000000000003,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 1.2,
-          "zoom": 2.6,
-          "x": 0.7,
-          "y": 0.52,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 2.14,
-          "zoom": 2.0,
-          "x": 0.3,
-          "y": 0.39000000000000007,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 3.0,
-          "zoom": 3.0,
-          "x": 0.4,
-          "y": 0.55,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 3.6,
-          "zoom": 1.35,
-          "x": 0.5,
-          "y": 0.55,
-          "rot": 3,
-          "shake": 0,
           "dur": 0.02
         },
         {
-          "t": 4.4,
-          "zoom": 3.2,
-          "x": 0.35,
+          "t": 1.05,
+          "zoom": 1.47,
+          "x": 0.45,
           "y": 0.5,
-          "shake": 0,
           "dur": 0.02,
-          "rot": 0
+          "shake": 0.0
         },
         {
-          "t": 5.6,
-          "zoom": 2.4,
-          "x": 0.3,
-          "y": 0.37000000000000005,
-          "shake": 0,
-          "dur": 1.89,
-          "rot": 0
-        },
-        {
-          "t": 6.1,
-          "zoom": 3.6,
-          "x": 0.52,
-          "y": 0.5,
-          "rot": -3,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 6.9,
-          "zoom": 2.3,
-          "x": 0.3,
-          "y": 0.37,
-          "rot": 0,
-          "shake": 0,
-          "dur": 0.02
-        },
-        {
-          "t": 7.5,
-          "zoom": 3.2,
-          "x": 0.35,
-          "y": 0.5,
-          "shake": 0,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 8.78,
-          "zoom": 3.4,
-          "x": 0.3,
-          "y": 0.37000000000000005,
-          "shake": 0.1,
-          "dur": 1.8,
-          "rot": 0
-        },
-        {
-          "t": 10.88,
-          "zoom": 3.8,
-          "x": 0.36,
-          "y": 0.5,
-          "shake": 0.5,
-          "dur": 0.02,
-          "rot": 0
-        },
-        {
-          "t": 11.68,
-          "zoom": 1.2,
+          "t": 2.1,
+          "zoom": 1.15,
           "x": 0.5,
           "y": 0.5,
-          "shake": 0,
-          "dur": 0.34,
-          "rot": 0
-        },
-        {
-          "t": 12.03,
-          "zoom": 2.6,
-          "x": 0.7,
-          "y": 0.35000000000000003,
-          "shake": 0,
           "dur": 0.02,
-          "rot": 0
+          "shake": 0.0
         },
         {
-          "t": 12.43,
-          "zoom": 3.4,
-          "x": 0.7,
-          "y": 0.35000000000000003,
-          "shake": 0,
-          "dur": 2.560000000000001,
-          "rot": 0
-        }
-      ],
-      "popups": [
+          "t": 2.4,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 2.0
+        },
         {
-          "text": "MA MAIN ?!",
-          "at": 10.88,
-          "dur": 1.6,
-          "y": 0.16,
-          "style": "shake",
-          "color": "#ff5a6a",
-          "size": 170
+          "t": 3.15,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
         }
       ],
       "characters": [
         {
-          "character": "odette",
+          "character": "jade",
           "timeline": [
             {
-              "t": 0.0,
-              "x": 0.7,
-              "y": 0.66,
-              "facing": -0.7,
-              "pose": "hold",
-              "hold": "baguette",
-              "face": "happy"
-            },
-            {
-              "t": 9.51,
-              "face": "sly",
-              "facing": -0.4,
-              "dur": 0.6
-            }
-          ]
-        },
-        {
-          "character": "camille",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.3,
-              "y": 0.68,
+              "t": 0,
+              "x": 0.17,
+              "y": 0.9,
+              "scale": 0.72,
               "facing": 0.7,
-              "pose": "idle",
-              "face": "happy"
-            },
-            {
-              "t": 2.14,
-              "pose": "reach",
-              "face": "surprised",
-              "dur": 0.4
-            },
-            {
-              "t": 4.4,
-              "hold": "note",
-              "pose": "hold",
-              "face": "shocked",
-              "dur": 0.4
-            },
-            {
-              "t": 8.43,
               "pose": "scared",
-              "face": "shocked",
-              "loop": "tremble",
-              "dur": 0.3
-            }
-          ]
-        },
-        {
-          "character": "biscotte",
-          "timeline": [
-            {
-              "t": 0.0,
-              "x": 0.52,
-              "y": 0.74,
-              "pose": "sit",
-              "face": "happy",
-              "facing": -1
+              "face": "scared",
+              "loop": "tremble"
             }
           ]
         }
       ],
       "lines": [
         {
-          "speaker": "odette",
-          "text": "Mange-la. Ta vraie histoire commence.",
-          "at": 0.12,
-          "tone": "tense"
+          "speaker": "homme",
+          "text": "Jade ? Je veux juste te parler.",
+          "tone": "calm",
+          "accent": [
+            "Jade"
+          ]
         },
         {
-          "speaker": "narrator",
-          "text": "Dans la mie, un deuxième mot.",
-          "at": 2.17,
-          "tone": "tense"
+          "speaker": "jade",
+          "text": "Il connaît mon prénom.",
+          "tone": "tense",
+          "gap": 0.3,
+          "accent": [
+            "prénom"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 2.7,
+          "volume": 0.5,
+          "afterLine": 0,
+          "offset": 0.0
+        }
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      },
+      "tension": 0.8
+    },
+    {
+      "id": "judas",
+      "background": "stairwell",
+      "fx": [
+        "vignette",
+        "peephole"
+      ],
+      "tint": {
+        "color": "#d04848",
+        "opacity": 0.35
+      },
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02
         },
         {
-          "speaker": "narrator",
-          "text": "« NE FAIS CONFIANCE À PERSONNE. MÊME PAS À MAMIE. »",
-          "at": 4.55,
-          "tone": "tense"
+          "t": 1.05,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
         },
         {
-          "speaker": "narrator",
-          "text": "Et l'écriture… c'était la mienne.",
-          "at": 8.78,
-          "tone": "tense"
+          "t": 2.1,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
         },
         {
-          "speaker": "odette",
-          "text": "Tu ne te souviens de rien ?",
-          "at": 12.13,
-          "gap": 1.45,
+          "t": 3.15,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "homme",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.5,
+              "y": 0.983,
+              "scale": 1.25,
+              "facing": 0,
+              "pose": "idle",
+              "face": "angry"
+            },
+            {
+              "t": 1.4,
+              "y": 1.081,
+              "scale": 1.55,
+              "face": "grin",
+              "dur": 1.6
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "Par le judas, je le vois. Il sourit.",
+          "tone": "whisper",
+          "accent": [
+            "sourit"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0.1,
+          "volume": 0.55
+        },
+        {
+          "name": "sting",
+          "at": 2.0,
+          "volume": 0.4
+        }
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      },
+      "tension": 0.85
+    },
+    {
+      "id": "silence_porte",
+      "background": "door_close",
+      "fx": [
+        "vignette"
+      ],
+      "tint": {
+        "color": "#2a2a50",
+        "opacity": 0.4
+      },
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 1.8,
+          "zoom": 1.35,
+          "x": 0.64,
+          "y": 0.47,
+          "dur": 1.2
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.35,
+          "x": 0.64,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.65,
+          "x": 0.59,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.35,
+          "x": 0.64,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.65,
+          "x": 0.59,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.35,
+          "x": 0.64,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.65,
+          "x": 0.59,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.35,
+          "x": 0.64,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.65,
+          "x": 0.59,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.35,
+          "x": 0.64,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.65,
+          "x": 0.59,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.35,
+          "x": 0.64,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.65,
+          "x": 0.59,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.35,
+          "x": 0.64,
+          "y": 0.47,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "Plus un bruit.",
+          "tone": "whisper",
+          "at": 1.2
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0.1,
+          "volume": 0.4
+        }
+      ],
+      "tension": 0.5
+    },
+    {
+      "id": "coup1",
+      "background": "door_close",
+      "fx": [
+        "vignette"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.25,
+          "x": 0.6,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 1.0
+        },
+        {
+          "t": 0.4,
+          "zoom": 1.25,
+          "x": 0.6,
+          "y": 0.5,
+          "dur": 0.5,
+          "shake": 0.0
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.6,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.25,
+          "x": 0.6,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.6,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.25,
+          "x": 0.6,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.6,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.25,
+          "x": 0.6,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.6,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.25,
+          "x": 0.6,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.6,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.25,
+          "x": 0.6,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.6,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.25,
+          "x": 0.6,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.6,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.25,
+          "x": 0.6,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.6,
+          "x": 0.55,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "popups": [
+        {
+          "text": "BANG !",
+          "at": 0.1,
+          "dur": 0.55,
+          "y": 0.12,
+          "color": "#ffffff",
+          "size": 200,
+          "style": "slam",
+          "rot": -6
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "BANG. La porte tient.",
+          "tone": "punch",
+          "at": 0.1,
+          "accent": [
+            "BANG"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "thud",
+          "at": 0.1,
+          "volume": 0.8
+        }
+      ],
+      "tension": 0.9
+    },
+    {
+      "id": "coup2",
+      "background": "door_close",
+      "fx": [
+        "vignette",
+        "cracked",
+        "handle_off"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.3,
+          "x": 0.6,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 1.0
+        },
+        {
+          "t": 0.4,
+          "zoom": 1.3,
+          "x": 0.6,
+          "y": 0.55,
+          "dur": 0.4,
+          "shake": 0.2
+        },
+        {
+          "t": 0.85,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.62,
+          "dur": 0.5,
+          "shake": 0.9
+        },
+        {
+          "t": 1.3,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.7,
+          "dur": 0.8,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.3,
+          "x": 0.55,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "popups": [
+        {
+          "text": "BANG !",
+          "at": 0.1,
+          "dur": 0.55,
+          "y": 0.12,
+          "color": "#ff3b3b",
+          "size": 200,
+          "style": "slam",
+          "rot": 5
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "BANG. La poignée tombe à mes pieds.",
+          "tone": "punch",
+          "at": 0.1,
+          "accent": [
+            "BANG",
+            "tombe"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "thud",
+          "at": 0.1,
+          "volume": 0.8
+        },
+        {
+          "name": "lowhit",
+          "at": 0.9,
+          "volume": 0.7
+        },
+        {
+          "name": "sting",
+          "at": 1.1,
+          "volume": 0.5
+        }
+      ],
+      "tension": 0.95
+    },
+    {
+      "id": "tel_tombe",
+      "background": "phone_screen",
+      "fx": [
+        "vignette"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.8,
+          "rot": 24
+        },
+        {
+          "t": 0.35,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.5,
+          "shake": 0.0,
+          "rot": 12
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 12
+        },
+        {
+          "t": 2.0,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 1.5,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0,
+          "rot": 10
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "Mon téléphone m'a échappé des mains.",
+          "tone": "tense",
+          "at": 0.2,
+          "accent": [
+            "téléphone"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "thud",
+          "at": 0.05,
+          "volume": 0.6
+        }
+      ],
+      "tension": 0.9
+    },
+    {
+      "id": "pas",
+      "background": "bedroom_wide",
+      "fx": [
+        "vignette"
+      ],
+      "chapter": "CHAMBRE",
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "jade",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.4,
+              "y": 0.8,
+              "scale": 1.0,
+              "facing": -0.4,
+              "pose": "scared",
+              "face": "scared",
+              "loop": "tremble"
+            },
+            {
+              "t": 2.2,
+              "face": "worried",
+              "dur": 0.5
+            },
+            {
+              "t": 3.0,
+              "x": 0.8,
+              "y": 0.8,
+              "facing": 0.9,
+              "pose": "sneak",
+              "face": "worried",
+              "loop": "none",
+              "dur": 1.4
+            },
+            {
+              "t": 4.55,
+              "visible": false,
+              "dur": 0.01
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "Les pas s'éloignent. Il est parti ?",
+          "tone": "whisper"
+        },
+        {
+          "speaker": "jade",
+          "text": "Je me cache dans le placard.",
           "tone": "whisper"
         }
       ],
       "sfx": [
         {
-          "name": "paper",
-          "volume": 0.5,
-          "at": 2.02,
-          "afterLine": 0,
-          "offset": 0.0
+          "name": "steps",
+          "at": 0.2,
+          "volume": 0.25
         },
         {
-          "name": "tick",
-          "volume": 0.3,
-          "at": 3.9
+          "name": "steps",
+          "at": 1.0,
+          "volume": 0.15
         },
         {
-          "name": "heartbeat",
-          "volume": 0.5,
-          "at": 8.43,
-          "afterLine": 2,
-          "offset": 0.0
-        },
-        {
-          "name": "heartbeat",
-          "volume": 0.5,
-          "at": 11.68,
-          "afterLine": 3,
-          "offset": 1.0
-        },
-        {
-          "name": "lowhit",
-          "volume": 0.7,
-          "at": 15.09
+          "name": "steps",
+          "at": 3.2,
+          "volume": 0.2
         }
       ],
-      "ambience": {
-        "name": "amb_bakery",
-        "volume": 0.04
-      },
-      "tension": 0.95,
-      "musicCut": 10.88,
+      "tension": 0.4
+    },
+    {
+      "id": "placard1",
+      "background": "bedroom_wide",
+      "fx": [
+        "vignette",
+        "slats"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.1
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "homme",
+          "timeline": [
+            {
+              "t": 0,
+              "x": -0.15,
+              "y": 0.8,
+              "scale": 1.05,
+              "facing": 0.8,
+              "pose": "idle",
+              "face": "neutral",
+              "hold": "hammer"
+            },
+            {
+              "t": 1.4,
+              "x": 0.32,
+              "dur": 1.3,
+              "face": "determined"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "La porte s'ouvre. Il n'était jamais parti.",
+          "tone": "tense",
+          "accent": [
+            "jamais"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "door_open",
+          "at": 0.1,
+          "volume": 0.6
+        },
+        {
+          "name": "heartbeat",
+          "at": 0.4,
+          "volume": 0.55
+        },
+        {
+          "name": "steps",
+          "at": 1.4,
+          "volume": 0.35
+        }
+      ],
+      "tension": 0.8
+    },
+    {
+      "id": "placard2",
+      "background": "bedroom_wide",
+      "fx": [
+        "vignette",
+        "slats"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.1,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.1
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.41,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.0,
+          "zoom": 1.35,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 1.5
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.35,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.65,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.35,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.65,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.35,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.65,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.35,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.65,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.35,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.65,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.35,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.65,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.35,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "homme",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.4,
+              "y": 0.8,
+              "scale": 1.05,
+              "facing": 0.3,
+              "pose": "reach",
+              "face": "neutral",
+              "hold": "hammer"
+            },
+            {
+              "t": 1.5,
+              "pose": "phone",
+              "hold": "phone",
+              "face": "neutral",
+              "dur": 0.5
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "Il ramasse mon téléphone. L'appel est toujours en cours.",
+          "tone": "tense",
+          "accent": [
+            "téléphone"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0.1,
+          "volume": 0.6
+        },
+        {
+          "name": "paper",
+          "at": 1.4,
+          "volume": 0.35
+        }
+      ],
+      "tension": 0.85
+    },
+    {
+      "id": "allo",
+      "background": "phone_screen",
+      "fx": [
+        "vignette"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 0.3,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 2.4
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "homme",
+          "text": "Bonsoir. Fausse alerte. Tout va bien ici.",
+          "tone": "calm",
+          "accent": [
+            "Fausse",
+            "alerte"
+          ]
+        }
+      ],
+      "sfx": [],
+      "tension": 0.25
+    },
+    {
+      "id": "raccroche",
+      "background": "phone_screen",
+      "fx": [
+        "vignette",
+        "call_ended"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.2
+        },
+        {
+          "t": 0.3,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.4,
+          "shake": 0.0
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.52,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "Il raccroche. Plus personne ne viendra.",
+          "tone": "punch",
+          "accent": [
+            "raccroche",
+            "personne"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "sting",
+          "at": 0.1,
+          "volume": 0.6
+        }
+      ],
+      "tension": 0.5
+    },
+    {
+      "id": "placard3",
+      "background": "bedroom_wide",
+      "fx": [
+        "vignette",
+        "slats"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.15,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.1
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.47,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.15,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.0,
+          "zoom": 2.0,
+          "x": 0.4,
+          "y": 0.4,
+          "dur": 1.0,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.6,
+          "x": 0.35,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 2.0,
+          "x": 0.4,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.6,
+          "x": 0.35,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 2.0,
+          "x": 0.4,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.6,
+          "x": 0.35,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 2.0,
+          "x": 0.4,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.6,
+          "x": 0.35,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 2.0,
+          "x": 0.4,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.6,
+          "x": 0.35,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 2.0,
+          "x": 0.4,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.6,
+          "x": 0.35,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 2.0,
+          "x": 0.4,
+          "y": 0.4,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "homme",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.4,
+              "y": 0.8,
+              "scale": 1.05,
+              "facing": 0.3,
+              "pose": "hold",
+              "face": "neutral",
+              "hold": "phone"
+            },
+            {
+              "t": 0.5,
+              "facing": 0.0,
+              "hold": "hammer",
+              "pose": "idle",
+              "face": "neutral",
+              "dur": 0.5
+            },
+            {
+              "t": 3.0,
+              "face": "grin",
+              "dur": 0.5
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "jade",
+          "text": "Il se retourne. Il regarde le placard.",
+          "tone": "tense"
+        },
+        {
+          "speaker": "jade",
+          "text": "Et il sourit.",
+          "tone": "whisper",
+          "gap": 0.5,
+          "accent": [
+            "sourit"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0.1,
+          "volume": 0.6
+        }
+      ],
       "musicCutAfter": {
-        "line": 3,
-        "offset": 0.2
+        "line": 1,
+        "offset": -0.5
       },
+      "musicCut": 4.1,
       "musicRiser": {
-        "from": 9.88,
-        "to": 10.88
-      }
+        "from": 3.1,
+        "to": 4.1
+      },
+      "duration": 5.9,
+      "tension": 1.0
     }
   ],
   "music": {

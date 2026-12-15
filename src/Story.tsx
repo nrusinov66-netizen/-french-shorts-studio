@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Audio, Sequence, getInputProps, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { story } from "./storyData";
-import { resolveStory, type ResolvedScene } from "./engine/timing";
+import { countdownAt, resolveStory, type ResolvedScene } from "./engine/timing";
 import { SceneView } from "./engine/SceneView";
 import { clamp, easeInOut, easeOutBack } from "./engine/anim";
 import type { SfxName } from "./types";
@@ -228,15 +228,8 @@ export const Story: React.FC = () => {
         const t = frame / fps;
         const cur = [...resolved.scenes].reverse().find((s) => frame >= s.startFrame) ?? resolved.scenes[0];
         const cfg = story.meta.hud.countdown;
-        let countdown: { cfg: CountdownCfg; sinceStart: number | null; stopped: boolean } | undefined;
-        if (cfg) {
-          const st = resolved.scenes.find((x) => x.def.id === cfg.startScene);
-          const sp = cfg.stopScene ? resolved.scenes.find((x) => x.def.id === cfg.stopScene) : undefined;
-          const started = st && frame >= st.startFrame;
-          const stopped = !!(sp && frame >= sp.startFrame);
-          countdown = { cfg, sinceStart: started ? (frame - st!.startFrame) / fps : null, stopped };
-          if (stopped) countdown.sinceStart = ((sp!.startFrame - st!.startFrame) / fps);
-        }
+        const cd = countdownAt(story, resolved, frame);
+        const countdown = cfg && cd ? { cfg, sinceStart: cd.since, stopped: cd.stopped } : undefined;
         return <Hud clock={story.meta.hud.clock} chapter={cur.def.chapter} time={t} countdown={countdown} />;
       })()}
       {story.meta.series && !story.meta.hud && (

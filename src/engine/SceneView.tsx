@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import type { CameraKey, PopupDef, StoryData } from "../types";
 import { BACKGROUND_LAYERS } from "../backgrounds";
@@ -6,7 +6,7 @@ import { Actor, WORLD_H, WORLD_W, buildKeys } from "../characters/Actor";
 import { clamp, easeInOut, easeOutBack, findSegment, forwardFill, hash, lerp } from "./anim";
 import { Fx } from "./Fx";
 import { Subtitles } from "./Subtitles";
-import type { ResolvedScene } from "./timing";
+import { countdownAt, resolveStory, type ResolvedScene } from "./timing";
 
 type CamFull = { t: number; dur?: number; zoom: number; x: number; y: number; rot: number; shake: number };
 
@@ -64,6 +64,10 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
   const def = scene.def;
   const layers = BACKGROUND_LAYERS[def.background];
   const fx = def.fx ?? [];
+  const allScenes = useMemo(() => resolveStory(story), [story]);
+  const cd = countdownAt(story, allScenes, scene.startFrame + frame);
+  const clock = cd && cd.since !== null ? cd.since : time;
+  const eta = cd && cd.since !== null ? cd.left : null;
 
   const camKeys = forwardFill<CameraKey, Omit<CamFull, "t" | "dur">>(
     def.camera && def.camera.length > 0 ? def.camera : [{ t: 0 }],
@@ -115,7 +119,7 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
         }}
       >
         <svg width={WORLD_W} height={WORLD_H} viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} style={{ position: "absolute", left: 0, top: 0 }}>
-          <layers.Back time={time} fx={fx} />
+          <layers.Back time={time} fx={fx} clock={clock} eta={eta} />
           {actors.map((a) => (
             <Actor
               key={a.id}
@@ -128,7 +132,7 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
               seed={a.seed}
             />
           ))}
-          {layers.Front && <layers.Front time={time} fx={fx} />}
+          {layers.Front && <layers.Front time={time} fx={fx} clock={clock} eta={eta} />}
         </svg>
         {tint && <div style={{ position: "absolute", inset: 0, background: tint.color, opacity: tint.opacity, mixBlendMode: "multiply" }} />}
       </div>

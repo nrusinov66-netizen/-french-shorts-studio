@@ -72,7 +72,7 @@ export const Fx: React.FC<{ fx: FxName[]; time: number }> = ({ fx, time }) => {
         <g>
           {Array.from({ length: 17 }, (_, i) => {
             const y = 120 + i * 108;
-            return <path key={i} d={`M 0 ${y} L ${W} ${y - 22} L ${W} ${y + 36} L 0 ${y + 58} Z`} fill="#6b4630" stroke="#1b1b24" strokeWidth={5} />;
+            return <path key={i} d={`M 0 ${y} L ${W} ${y - 22} L ${W} ${y + 22} L 0 ${y + 44} Z`} fill="#6b4630" stroke="#1b1b24" strokeWidth={5} />;
           })}
           <rect x={0} y={0} width={64} height={H} fill="#3a2518" />
           <rect x={W - 64} y={0} width={64} height={H} fill="#3a2518" />

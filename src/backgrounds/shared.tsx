@@ -6,7 +6,14 @@ export const O = { stroke: LINE, strokeWidth: 5, strokeLinejoin: "round", stroke
 export const W = 1080;
 export const H = 1920;
 
-export type BgProps = { time: number; fx: string[] };
+export type BgProps = {
+  time: number;
+  fx: string[];
+  /** Секунды звонка (с начала HUD-отсчёта) — чтобы таймер на телефоне не обнулялся между сценами. */
+  clock?: number;
+  /** Оставшиеся секунды HUD-отсчёта (null — отсчёт ещё не запущен). */
+  eta?: number | null;
+};
 
 /** Мерцающие звёзды в прямоугольнике. */
 export const Stars: React.FC<{ time: number; x: number; y: number; w: number; h: number; count: number; seed?: number }> = ({

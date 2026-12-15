@@ -4,7 +4,7 @@ import type { BgProps } from "./shared";
 import { BedroomBack, BedroomFront } from "./bedroom";
 import { HallwayBack, HallwayFront } from "./hallway";
 import { StreetBack } from "./street";
-import { BuildingNightBack, StairwellBack, DoorCloseBack, PhoneScreenBack } from "./voisin";
+import { BuildingNightBack, StairwellBack, DoorCloseBack, PhoneScreenBack, BedroomWideBack } from "./voisin";
 import { BakeryInsideBack, BakeryInsideFront, BakeryOutsideBack } from "./bakery";
 
 type Layers = { Back: React.FC<BgProps>; Front?: React.FC<BgProps> };
@@ -19,4 +19,5 @@ export const BACKGROUND_LAYERS: Record<BackgroundName, Layers> = {
   stairwell: { Back: StairwellBack },
   door_close: { Back: DoorCloseBack },
   phone_screen: { Back: PhoneScreenBack },
+  bedroom_wide: { Back: BedroomWideBack },
 };

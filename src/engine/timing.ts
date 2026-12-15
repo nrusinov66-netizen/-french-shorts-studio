@@ -79,3 +79,18 @@ export function resolveStory(story: StoryData): ResolvedStory {
     : 0;
   return { scenes, storyFrames: cursor, endCardFrames, totalFrames: cursor + endCardFrames };
 }
+
+export type CountdownState = { since: number | null; stopped: boolean; left: number };
+
+/** Состояние HUD-отсчёта на абсолютном кадре: общий расчёт для HUD и для экрана телефона. */
+export function countdownAt(story: StoryData, resolved: ResolvedStory, frame: number): CountdownState | null {
+  const cfg = story.meta.hud?.countdown;
+  if (!cfg) return null;
+  const fps = story.meta.fps ?? FPS;
+  const st = resolved.scenes.find((x) => x.def.id === cfg.startScene);
+  const sp = cfg.stopScene ? resolved.scenes.find((x) => x.def.id === cfg.stopScene) : undefined;
+  if (!st || frame < st.startFrame) return { since: null, stopped: false, left: cfg.from };
+  const stopped = !!(sp && frame >= sp.startFrame);
+  const since = ((stopped ? sp!.startFrame : frame) - st.startFrame) / fps;
+  return { since, stopped, left: Math.max(0, cfg.from - since * (cfg.rate ?? 8)) };
+}

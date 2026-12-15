@@ -134,8 +134,8 @@ export type CameraKey = {
 export type FxName =
   | "vignette" | "rain" | "flour" | "fog" | "sirens" | "flicker" | "fireflies"
   | "speedlines" | "dust" | "glow_warm" | "peephole" | "slats"
-  // флаги фонов (сами ничего не рисуют): building_night — lights_off; door_close — cracked, handle_off; phone_screen — call_ended
-  | "lights_off" | "cracked" | "handle_off" | "call_ended";
+  // флаги фонов (сами ничего не рисуют): building_night — lights_off; door_close — cracked, handle_off, handle_turn (ручка дважды нажимается на 1,3 с и 2,3 с сцены); phone_screen — call_ended
+  | "lights_off" | "cracked" | "handle_off" | "call_ended" | "handle_turn";
 
 export type PopupDef = {
   text: string;
@@ -156,7 +156,7 @@ export type TransitionDef = {
 
 export type BackgroundName =
   | "bedroom_night" | "hallway" | "street_night" | "bakery_outside" | "bakery_inside"
-  | "building_night" | "stairwell" | "door_close" | "phone_screen";
+  | "building_night" | "stairwell" | "door_close" | "phone_screen" | "bedroom_wide";
 
 export type SfxName =
   | "whoosh" | "impact" | "riser" | "pop" | "sting" | "heartbeat" | "creak" | "ding" | "steps" | "siren"

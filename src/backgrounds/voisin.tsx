@@ -1,5 +1,5 @@
 import React from "react";
-import { O, W, H, Stars, Moon, type BgProps } from "./shared";
+import { O, W, H, Stars, Moon, Planks, type BgProps } from "./shared";
 import { hash } from "../engine/anim";
 
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -87,9 +87,13 @@ export const BuildingNightBack: React.FC<BgProps> = ({ time, fx }) => {
 };
 
 /** Лестничная клетка: лампы-минутерия загораются по этажам, индикатор этажа, тень поднимающегося человека. */
+/** Моменты (сек. сцены), когда загорается лампа очередного этажа: «Premier étage», «Deuxième», «Il monte». */
+const STAIR_T = [3.3, 4.2, 5.6];
+
 export const StairwellBack: React.FC<BgProps> = ({ time }) => {
-  const lampOn = (k: number) => time >= 1.0 + k * 2.4;
-  const floor = 1 + [0, 1, 2].filter((k) => lampOn(k)).length;
+  const lampOn = (k: number) => time >= STAIR_T[k];
+  const floorNum = [0, 1, 2].filter((k) => lampOn(k)).length;
+  const floor = floorNum === 0 ? "RC" : String(floorNum);
   const prog = clamp((time - 0.6) / 10);
   return (
     <g>
@@ -129,7 +133,7 @@ export const StairwellBack: React.FC<BgProps> = ({ time }) => {
       {/* табличка этажа */}
       <g>
         <rect x={420} y={420} width={240} height={190} rx={18} fill="#1b222b" {...O} strokeWidth={6} />
-        <text x={540} y={560} textAnchor="middle" fontFamily="'DejaVu Sans Mono', monospace" fontWeight={900} fontSize={130} fill="#ff3b3b" style={{ filter: "drop-shadow(0 0 10px rgba(255,60,60,.8))" }}>
+        <text x={540} y={560} textAnchor="middle" fontFamily="'DejaVu Sans Mono', monospace" fontWeight={900} fontSize={floor === "RC" ? 110 : 130} fill="#ff3b3b" style={{ filter: "drop-shadow(0 0 10px rgba(255,60,60,.8))" }}>
           {floor}
         </text>
         <text x={540} y={470} textAnchor="middle" fontFamily="Arial Black, sans-serif" fontSize={34} fill="#cfd6ff">ÉTAGE</text>
@@ -153,8 +157,12 @@ export const StairwellBack: React.FC<BgProps> = ({ time }) => {
 export const DoorCloseBack: React.FC<BgProps> = ({ time, fx }) => {
   const cracked = has(fx, "cracked");
   const off = has(fx, "handle_off");
-  const press = ((time % 4.6) > 1.0 && (time % 4.6) < 1.35) || ((time % 4.6) > 2.0 && (time % 4.6) < 2.35);
-  const tilt = off ? 0 : press ? 26 : 0;
+  const turn = has(fx, "handle_turn");
+  // Два нажатия ручки на 1,3 с и 2,3 с сцены («Une fois. Deux fois.»), плавно вниз и обратно.
+  const pressAt = (t0: number) => Math.max(0, Math.sin(clamp((time - t0) / 0.4) * Math.PI));
+  const tilt = turn ? 30 * Math.max(pressAt(1.3), pressAt(2.3)) : 0;
+  // handle_off: удар в 0,15 с, ручка выпадает около 0,9 с и падает на пол.
+  const fall = clamp((time - 0.9) / 0.4);
   return (
     <g>
       <rect x={0} y={0} width={W} height={H} fill="#242638" />
@@ -180,20 +188,22 @@ export const DoorCloseBack: React.FC<BgProps> = ({ time, fx }) => {
         <circle cx={850} cy={1012} r={10} fill="#8a6c1c" />
       </g>
       {/* ручка */}
-      {!off && (
-        <g transform={`translate(780 1180) rotate(${tilt})`}>
+      {(!off || fall < 1) && (
+        <g transform={off ? `translate(${780 - 80 * fall} ${1180 + 380 * fall * fall}) rotate(${-12 * fall})` : `translate(780 1180) rotate(${tilt})`}>
           <circle cx={0} cy={0} r={34} fill="#c9a23a" {...O} strokeWidth={6} />
           <rect x={-120} y={-14} width={150} height={28} rx={14} fill="#d9b84a" {...O} strokeWidth={6} />
         </g>
       )}
-      {off && (
+      {off && fall > 0 && (
         <g>
           <circle cx={780} cy={1180} r={30} fill="#1b1b24" />
           <path d="M 780 1180 L 790 1210" stroke="#5a3a20" strokeWidth={10} />
-          <g transform="translate(700 1560) rotate(-12)">
-            <circle cx={0} cy={0} r={34} fill="#c9a23a" {...O} strokeWidth={6} />
-            <rect x={-120} y={-14} width={150} height={28} rx={14} fill="#d9b84a" {...O} strokeWidth={6} />
-          </g>
+        </g>
+      )}
+      {off && fall >= 1 && (
+        <g transform="translate(700 1560) rotate(-12)">
+          <circle cx={0} cy={0} r={34} fill="#c9a23a" {...O} strokeWidth={6} />
+          <rect x={-120} y={-14} width={150} height={28} rx={14} fill="#d9b84a" {...O} strokeWidth={6} />
         </g>
       )}
       {/* трещины */}
@@ -214,9 +224,10 @@ export const DoorCloseBack: React.FC<BgProps> = ({ time, fx }) => {
 };
 
 /** Экран телефона (вставка): звонок в 17 или «Appel terminé» (флаг call_ended). */
-export const PhoneScreenBack: React.FC<BgProps> = ({ time, fx }) => {
+export const PhoneScreenBack: React.FC<BgProps> = ({ time, fx, clock, eta }) => {
   const ended = has(fx, "call_ended");
-  const sec = Math.floor(time);
+  const sec = Math.floor(clock ?? time);
+  const etaText = eta === null || eta === undefined ? "≈ 12 min" : `${String(Math.floor(eta / 60)).padStart(2, "0")}:${String(Math.floor(eta) % 60).padStart(2, "0")}`;
   const mm = String(Math.floor(sec / 60)).padStart(2, "0");
   const ss = String(sec % 60).padStart(2, "0");
   const blink = Math.floor(time * 2) % 2 === 0;
@@ -224,6 +235,7 @@ export const PhoneScreenBack: React.FC<BgProps> = ({ time, fx }) => {
     <g>
       <rect x={0} y={0} width={W} height={H} fill="#0b0b18" />
       <rect x={0} y={0} width={W} height={H} fill="rgba(60,60,120,.12)" />
+      <g transform="translate(0 -120)">
       <rect x={200} y={260} width={680} height={1240} rx={70} fill="#161a28" {...O} strokeWidth={10} />
       <rect x={236} y={310} width={608} height={1140} rx={44} fill={ended ? "#2a0d12" : "#0f2438"} />
       <circle cx={540} cy={330} r={9} fill="#05060c" />
@@ -237,11 +249,82 @@ export const PhoneScreenBack: React.FC<BgProps> = ({ time, fx }) => {
           <text x={540} y={900} textAnchor="middle" fontFamily="Arial, sans-serif" fontSize={40} fill="#cfe6ff" opacity={blink ? 1 : 0.5}>Appel en cours</text>
           <rect x={290} y={980} width={500} height={150} rx={26} fill="#102f4a" stroke="#2c7fb8" strokeWidth={4} />
           <text x={540} y={1040} textAnchor="middle" fontFamily="Arial, sans-serif" fontSize={36} fill="#cfe6ff">Patrouille en route</text>
-          <text x={540} y={1100} textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight={900} fontSize={46} fill="#ffd75a">≈ 12 min</text>
+          <text x={540} y={1100} textAnchor="middle" fontFamily="'DejaVu Sans Mono', monospace" fontWeight={900} fontSize={50} fill="#ffd75a">{etaText}</text>
         </g>
       )}
       <circle cx={540} cy={1330} r={58} fill={ended ? "#3a1a1f" : "#c62828"} {...O} strokeWidth={5} />
       <path d="M 510 1335 Q 540 1305 570 1335" stroke="#fff" strokeWidth={9} fill="none" strokeLinecap="round" transform="rotate(135 540 1330)" />
+      </g>
     </g>
   );
 };
+
+/** Комната Jade (общий план): кровать слева, окно, шкаф справа; персонажи стоят на полу перед всем этим. */
+export const BedroomWideBack: React.FC<BgProps> = ({ time }) => (
+  <g>
+    <defs>
+      <linearGradient id="bw-wall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#323f73" />
+        <stop offset="1" stopColor="#242c58" />
+      </linearGradient>
+      <linearGradient id="bw-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#0d1440" />
+        <stop offset="1" stopColor="#35407f" />
+      </linearGradient>
+    </defs>
+    <rect x={0} y={0} width={W} height={1130} fill="url(#bw-wall)" />
+    {Array.from({ length: 11 }, (_, i) => (
+      <rect key={i} x={i * 100} y={0} width={50} height={1130} fill="rgba(255,255,255,0.03)" />
+    ))}
+    <rect x={0} y={940} width={W} height={190} fill="#29335f" />
+    <path d="M 0 940 L 1080 940" stroke="rgba(0,0,0,.35)" strokeWidth={4} />
+    <Planks y0={1130} base="#6a4636" line="#4a2e22" />
+    {/* окно */}
+    <g>
+      <rect x={250} y={190} width={400} height={500} rx={8} fill="url(#bw-sky)" {...O} strokeWidth={8} />
+      <Stars time={time} x={260} y={200} w={380} h={360} count={22} seed={6} />
+      <Moon x={520} y={330} r={58} time={time} />
+      <path d="M 450 690 L 450 190 M 250 440 L 650 440" {...O} strokeWidth={8} />
+      <rect x={236} y={680} width={428} height={24} rx={6} fill="#8a5b3a" {...O} />
+      <path d="M 210 160 Q 270 380 230 720 L 330 720 Q 300 380 340 160 Z" fill="#c9505f" {...O} />
+      <path d="M 690 160 Q 630 380 670 720 L 570 720 Q 600 380 560 160 Z" fill="#c9505f" {...O} />
+      <rect x={196} y={138} width={508} height={22} rx={10} fill="#8a5b3a" {...O} />
+      {/* лунный свет на полу */}
+      <path d="M 300 1130 L 600 1130 L 700 1500 L 160 1500 Z" fill="#cfe0ff" opacity={0.06} />
+    </g>
+    {/* постер */}
+    <g transform="rotate(-4 120 380)">
+      <rect x={40} y={260} width={150} height={200} fill="#f3e3b0" {...O} />
+      <circle cx={115} cy={335} r={38} fill="#e7653f" {...O} />
+      <path d="M 56 436 L 98 380 L 130 420 L 154 388 L 176 436 Z" fill="#3b7a63" {...O} />
+    </g>
+    {/* кровать (вид с изножья, у задней стены) */}
+    <g>
+      <rect x={10} y={760} width={500} height={110} rx={30} fill="#7c4a37" {...O} strokeWidth={7} />
+      <rect x={30} y={840} width={460} height={340} rx={26} fill="#3f9d93" {...O} strokeWidth={7} />
+      <path d="M 30 900 Q 260 870 490 900" fill="none" stroke="#e8f3ea" strokeWidth={30} strokeLinecap="round" opacity={0.9} />
+      <ellipse cx={140} cy={830} rx={85} ry={36} fill="#f2ede0" {...O} />
+      <ellipse cx={370} cy={830} rx={85} ry={36} fill="#f2ede0" {...O} />
+      {[110, 230, 350, 440].map((x, i) => (
+        <circle key={x} cx={x} cy={1010 + (i % 2) * 50} r={20} fill="#8fd6c9" stroke="rgba(0,0,0,.3)" strokeWidth={3} />
+      ))}
+      <rect x={20} y={1170} width={20} height={50} fill="#5a3526" {...O} strokeWidth={4} />
+      <rect x={470} y={1170} width={20} height={50} fill="#5a3526" {...O} strokeWidth={4} />
+    </g>
+    {/* шкаф (placard) */}
+    <g>
+      <rect x={690} y={300} width={370} height={920} rx={14} fill="#7a5238" {...O} strokeWidth={8} />
+      <rect x={712} y={324} width={158} height={872} rx={8} fill="#8f6243" stroke="#4a2e22" strokeWidth={5} />
+      <rect x={880} y={324} width={158} height={872} rx={8} fill="#8f6243" stroke="#4a2e22" strokeWidth={5} />
+      <rect x={734} y={360} width={114} height={330} rx={6} fill="rgba(0,0,0,.14)" stroke="rgba(0,0,0,.35)" strokeWidth={4} />
+      <rect x={902} y={360} width={114} height={330} rx={6} fill="rgba(0,0,0,.14)" stroke="rgba(0,0,0,.35)" strokeWidth={4} />
+      <rect x={734} y={730} width={114} height={420} rx={6} fill="rgba(0,0,0,.14)" stroke="rgba(0,0,0,.35)" strokeWidth={4} />
+      <rect x={902} y={730} width={114} height={420} rx={6} fill="rgba(0,0,0,.14)" stroke="rgba(0,0,0,.35)" strokeWidth={4} />
+      <circle cx={858} cy={760} r={9} fill="#e0b13a" {...O} strokeWidth={3} />
+      <circle cx={892} cy={760} r={9} fill="#e0b13a" {...O} strokeWidth={3} />
+      <rect x={690} y={1200} width={370} height={24} fill="#4a2e22" {...O} strokeWidth={4} />
+    </g>
+    {/* ковёр */}
+    <ellipse cx={440} cy={1560} rx={330} ry={86} fill="#b1495a" opacity={0.55} stroke="rgba(0,0,0,.3)" strokeWidth={4} />
+  </g>
+);
