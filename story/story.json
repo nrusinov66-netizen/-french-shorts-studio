@@ -3333,6 +3333,10 @@
         "from": 3.1,
         "to": 4.1
       },
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.08
+      },
       "duration": 5.9,
       "tension": 1.0
     }
