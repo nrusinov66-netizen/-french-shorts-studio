@@ -3832,9 +3832,9 @@
       ],
       "ambience": {
         "name": "amb_lift",
-        "volume": 0.015
+        "volume": 0.05
       },
-      "tension": 0.6,
+      "tension": 0.8,
       "musicHits": [
         {
           "at": 1.0,
