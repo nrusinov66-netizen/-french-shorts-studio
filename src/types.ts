@@ -36,6 +36,8 @@ export type CharacterDef = {
   longSleeves?: boolean;
   bottom?: string;
   shoes?: string;
+  /** Прямые ноги: колени не сгибаются в покое и при ходьбе (позы crouch сохраняют сгиб). */
+  straightLegs?: boolean;
   /** Масштаб роста персонажа, 1 = обычный. */
   height?: number;
   build?: "slim" | "normal" | "round";
@@ -135,7 +137,9 @@ export type FxName =
   | "vignette" | "rain" | "flour" | "fog" | "sirens" | "flicker" | "fireflies"
   | "speedlines" | "dust" | "glow_warm" | "peephole" | "slats"
   // флаги фонов (сами ничего не рисуют): building_night — lights_off; door_close — cracked, handle_off, handle_turn (ручка дважды нажимается на 1,3 с и 2,3 с сцены); phone_screen — call_ended
-  | "lights_off" | "cracked" | "handle_off" | "call_ended" | "handle_turn";
+  | "lights_off" | "cracked" | "handle_off" | "call_ended" | "handle_turn"
+  // лифт: floor_13, doors_open (elevator_cab); floor_13, passenger (elevator_panel); rule1, rule2, rule3 (plaque); msg_thanks (phone_msg)
+  | "floor_13" | "doors_open" | "passenger" | "rule1" | "rule2" | "rule3" | "msg_thanks";
 
 export type PopupDef = {
   text: string;
@@ -156,14 +160,15 @@ export type TransitionDef = {
 
 export type BackgroundName =
   | "bedroom_night" | "hallway" | "street_night" | "bakery_outside" | "bakery_inside"
-  | "building_night" | "stairwell" | "door_close" | "phone_screen" | "bedroom_wide";
+  | "building_night" | "stairwell" | "door_close" | "phone_screen" | "bedroom_wide"
+  | "elevator_cab" | "elevator_panel" | "plaque" | "phone_msg";
 
 export type SfxName =
   | "whoosh" | "impact" | "riser" | "pop" | "sting" | "heartbeat" | "creak" | "ding" | "steps" | "siren"
   | "door_open" | "door_close" | "thud" | "paper" | "tick" | "lowhit";
 
 /** Фоновые «атмосферы» (public/sfx/amb_*.wav): звучат всю сцену тихим слоем. */
-export type AmbienceName = "amb_room" | "amb_street" | "amb_night" | "amb_bakery";
+export type AmbienceName = "amb_room" | "amb_street" | "amb_night" | "amb_bakery" | "amb_lift";
 
 export type SfxEvent = {
   name: SfxName;

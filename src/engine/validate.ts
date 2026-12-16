@@ -1,6 +1,6 @@
 import type { StoryData } from "../types";
 
-export const BACKGROUNDS = ["bedroom_night", "hallway", "street_night", "bakery_outside", "bakery_inside", "building_night", "stairwell", "door_close", "phone_screen", "bedroom_wide"];
+export const BACKGROUNDS = ["bedroom_night", "hallway", "street_night", "bakery_outside", "bakery_inside", "building_night", "stairwell", "door_close", "phone_screen", "bedroom_wide", "elevator_cab", "elevator_panel", "plaque", "phone_msg"];
 export const POSES = [
   "idle", "scared", "surprised", "point", "shrug", "think", "hold", "cheer", "crouch", "sneak",
   "knead", "hips", "run", "freeze", "phone", "wave", "sad", "reach", "sit_up",
@@ -13,7 +13,7 @@ export const FACES = [
 export const HELD = ["baguette", "note", "key", "phone", "flashlight", "rolling_pin", "handcuffs", "hammer"];
 export const LOOPS = ["none", "bounce", "tremble", "sway", "wave", "knead", "gesture", "pace"];
 export const FX = [
-  "vignette", "rain", "flour", "fog", "sirens", "flicker", "fireflies", "speedlines", "dust", "glow_warm", "peephole", "slats", "lights_off", "cracked", "handle_off", "call_ended", "handle_turn",
+  "vignette", "rain", "flour", "fog", "sirens", "flicker", "fireflies", "speedlines", "dust", "glow_warm", "peephole", "slats", "lights_off", "cracked", "handle_off", "call_ended", "handle_turn", "floor_13", "doors_open", "passenger", "rule1", "rule2", "rule3", "msg_thanks",
 ];
 export const ACCESSORIES = [
   "glasses", "mustache", "beard", "scarf", "freckles", "earrings", "kepi", "beanie", "chef_hat", "hood",
@@ -21,7 +21,7 @@ export const ACCESSORIES = [
 export const HAIR_STYLES = ["short", "long", "curly", "bun", "bald", "spiky"];
 export const TOP_STYLES = ["plain", "stripes", "apron", "coat", "robe", "uniform"];
 export const SFX = ["whoosh", "impact", "riser", "pop", "sting", "heartbeat", "creak", "ding", "steps", "siren", "door_open", "door_close", "thud", "paper", "tick", "lowhit"];
-export const AMB = ["amb_room", "amb_street", "amb_night", "amb_bakery"];
+export const AMB = ["amb_room", "amb_street", "amb_night", "amb_bakery", "amb_lift"];
 export const TRANSITIONS = ["cut", "fade", "wipe", "iris", "zoom", "flash", "slide"];
 
 type Obj = Record<string, unknown>;

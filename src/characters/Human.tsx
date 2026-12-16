@@ -72,8 +72,9 @@ export const Human: React.FC<HumanProps> = ({ def, uid, rig, face, look, blink, 
   const hipR: P = { x: 26, y: hipY };
   const fL: P = { x: -36 - rig.spread + rig.footL.x, y: -rig.footL.y };
   const fR: P = { x: 36 + rig.spread + rig.footR.x, y: -rig.footR.y };
-  const kL = ik(hipL, fL, 86, 86, 1);
-  const kR = ik(hipR, fR, 86, 86, -1);
+  const legL = def.straightLegs ? 80.5 : 86;
+  const kL = ik(hipL, fL, legL, legL, 1);
+  const kR = ik(hipR, fR, legL, legL, -1);
 
   const shY = -288;
   const shL: P = { x: -(sw + 2), y: shY };

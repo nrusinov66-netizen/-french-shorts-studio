@@ -197,6 +197,15 @@ sounds.amb_bakery = (() => {
   return mix(scale(warm, 7), lowpass(fire, 4500), hum);
 })();
 
+sounds.amb_lift = (() => {
+  // шахта лифта: низкий гул троса и мотора, редкие металлические скрипы
+  const rumble = lowpass(buf(AMB).map(() => rnd()), 90);
+  const hum = sine(AMB, () => 62, () => 0.07);
+  const motor = sine(AMB, () => 124 + 3 * Math.sin(0.9), () => 0.02);
+  const air = bandNoise(AMB, () => 500, 0.8, (p) => 0.03 * (0.5 + 0.5 * slow(p * AMB, 0.17)));
+  return mix(scale(rumble, 10), hum, motor, air);
+})();
+
 const toWav = (b) => {
   let peak = 0;
   for (const v of b) peak = Math.max(peak, Math.abs(v));

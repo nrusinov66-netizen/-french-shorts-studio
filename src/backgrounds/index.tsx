@@ -4,6 +4,7 @@ import type { BgProps } from "./shared";
 import { BedroomBack, BedroomFront } from "./bedroom";
 import { HallwayBack, HallwayFront } from "./hallway";
 import { StreetBack } from "./street";
+import { ElevatorCabBack, ElevatorPanelBack, PlaqueBack, PhoneMsgBack } from "./ascenseur";
 import { BuildingNightBack, StairwellBack, DoorCloseBack, PhoneScreenBack, BedroomWideBack } from "./voisin";
 import { BakeryInsideBack, BakeryInsideFront, BakeryOutsideBack } from "./bakery";
 
@@ -20,4 +21,8 @@ export const BACKGROUND_LAYERS: Record<BackgroundName, Layers> = {
   door_close: { Back: DoorCloseBack },
   phone_screen: { Back: PhoneScreenBack },
   bedroom_wide: { Back: BedroomWideBack },
+  elevator_cab: { Back: ElevatorCabBack },
+  elevator_panel: { Back: ElevatorPanelBack },
+  plaque: { Back: PlaqueBack },
+  phone_msg: { Back: PhoneMsgBack },
 };

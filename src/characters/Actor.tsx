@@ -99,6 +99,8 @@ export const Actor: React.FC<ActorProps> = ({ def, keys, uid, time, speaking, se
   const T = time;
   const w = (n: LoopName) => loopW(n);
   pose = { ...pose };
+  const straight = !!def.straightLegs && b.pose !== "crouch" && a.pose !== "crouch";
+  if (straight) pose.drop = 0;
   if (w("bounce") > 0) {
     bob -= Math.abs(Math.sin(T * Math.PI * 3.2)) * 20 * w("bounce");
     pose.sL += Math.sin(T * 9) * 8 * w("bounce");
@@ -163,13 +165,13 @@ export const Actor: React.FC<ActorProps> = ({ def, keys, uid, time, speaking, se
 
   // ходьба
   if (gaitAmt > 0) {
-    const stride = running ? 22 : 14;
-    const lift = running ? 36 : b.pose === "sneak" ? 12 : 22;
+    const stride = running ? 22 : straight ? 19 : 14;
+    const lift = straight ? 4 : running ? 36 : b.pose === "sneak" ? 12 : 22;
     const s = Math.sin(gaitPhase);
     const c = Math.cos(gaitPhase);
     footL = { x: footL.x + s * stride * gaitAmt, y: footL.y + Math.max(0, c) * lift * gaitAmt };
     footR = { x: footR.x - s * stride * gaitAmt, y: footR.y + Math.max(0, -c) * lift * gaitAmt };
-    bob -= Math.abs(c) * (running ? 12 : 6) * gaitAmt;
+    bob -= Math.abs(c) * (straight ? 1 : running ? 12 : 6) * gaitAmt;
     pose.lean += s * 1.6 * gaitAmt;
     const armsDown = pose.sR < 40 && pose.sL < 40;
     const swing = running ? 34 : armsDown ? 13 : 0;
