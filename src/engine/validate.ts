@@ -20,7 +20,7 @@ export const ACCESSORIES = [
 ];
 export const HAIR_STYLES = ["short", "long", "curly", "bun", "bald", "spiky"];
 export const TOP_STYLES = ["plain", "stripes", "apron", "coat", "robe", "uniform"];
-export const SFX = ["whoosh", "impact", "riser", "pop", "sting", "heartbeat", "creak", "ding", "steps", "siren", "door_open", "door_close", "thud", "paper", "tick", "lowhit"];
+export const SFX = ["whoosh", "impact", "riser", "pop", "sting", "heartbeat", "creak", "ding", "steps", "siren", "door_open", "door_close", "thud", "paper", "tick", "lowhit", "boom", "glitch", "buzz", "notify", "breath", "metal", "stab"];
 export const AMB = ["amb_room", "amb_street", "amb_night", "amb_bakery", "amb_lift"];
 export const TRANSITIONS = ["cut", "fade", "wipe", "iris", "zoom", "flash", "slide"];
 
@@ -122,7 +122,8 @@ export function parseStory(raw: unknown): StoryData {
       str(`${lp}.text`, l.text);
       if (l.at !== undefined) num(`${lp}.at`, l.at, 0, 600);
       if (l.dur !== undefined) num(`${lp}.dur`, l.dur, 0.3, 30);
-      if (l.tone !== undefined) oneOf(`${lp}.tone`, l.tone, ["calm", "tense", "whisper", "punch"]);
+      if (l.tone !== undefined) oneOf(`${lp}.tone`, l.tone, ["calm", "tense", "whisper", "punch", "climax"]);
+      if (l.speed !== undefined) num(`${lp}.speed`, l.speed, 0.7, 1.2);
       if (l.mouth !== undefined && (typeof l.mouth !== "string" || !(l.mouth in chars))) fail(`${lp}.mouth`, `«${String(l.mouth)}» — нужен ключ из characters`);
       if (l.accent !== undefined && (!Array.isArray(l.accent) || l.accent.some((a) => typeof a !== "string"))) fail(`${lp}.accent`, "ожидался массив строк");
     });
@@ -158,6 +159,14 @@ export function parseStory(raw: unknown): StoryData {
         num(`${p}.musicCutAfter.line`, scene.musicCutAfter.line, 0, 99);
         num(`${p}.musicCutAfter.offset`, scene.musicCutAfter.offset, -5, 5);
       }
+    }
+    if (scene.musicHits !== undefined) {
+      if (!Array.isArray(scene.musicHits)) fail(`${p}.musicHits`, "ожидался массив");
+      else scene.musicHits.forEach((h: unknown, hi: number) => {
+        if (!isObj(h)) return fail(`${p}.musicHits[${hi}]`, "ожидался объект");
+        num(`${p}.musicHits[${hi}].at`, h.at, 0, 600);
+        if (h.gain !== undefined) num(`${p}.musicHits[${hi}].gain`, h.gain, 0, 4);
+      });
     }
     if (scene.musicRiser !== undefined) {
       if (!isObj(scene.musicRiser)) fail(`${p}.musicRiser`, "ожидался объект");

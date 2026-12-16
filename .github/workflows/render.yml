@@ -61,7 +61,7 @@ jobs:
       - name: Compute voice cache key
         if: ${{ inputs.voice }}
         id: voicekey
-        run: node -e "const s=require('./story/story.json');const h=require('crypto').createHash('sha256');h.update(JSON.stringify([s.meta.narratorVoiceId,s.characters,s.scenes.map(c=>c.lines.map(l=>[c.id,l.speaker,l.text,l.tts,l.tone]))]));h.update(require('fs').readFileSync('scripts/generate-voice.mjs'));console.log('key='+h.digest('hex').slice(0,24))" >> "$GITHUB_OUTPUT"
+        run: node -e "const s=require('./story/story.json');const h=require('crypto').createHash('sha256');h.update(JSON.stringify([s.meta.narratorVoiceId,s.characters,s.scenes.map(c=>c.lines.map(l=>[c.id,l.speaker,l.text,l.tts,l.tone,l.speed]))]));h.update(require('fs').readFileSync('scripts/generate-voice.mjs'));console.log('key='+h.digest('hex').slice(0,24))" >> "$GITHUB_OUTPUT"
 
       - name: Restore voice-over cache
         id: vcache
@@ -143,6 +143,9 @@ jobs:
 
       - name: Verify audio in final MP4
         run: node scripts/verify-audio.mjs out/video.mp4
+
+      - name: Verify first 3 s and last 10 s of final MP4
+        run: node scripts/verify-edges.mjs out/video.mp4
 
       - name: Verify motion in final MP4
         run: node scripts/verify-motion.mjs out/video.mp4

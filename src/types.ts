@@ -115,7 +115,9 @@ export type LineDef = {
   /** Какой персонаж «говорит» ртом, пока диктор читает реплику (один голос на всё видео). */
   mouth?: string;
   /** Подача диктора: меняет настройки голоса ElevenLabs. */
-  tone?: "calm" | "tense" | "whisper" | "punch";
+  tone?: "calm" | "tense" | "whisper" | "punch" | "climax";
+  /** Скорость речи (множитель, 0.7–1.2). Если не задана — берётся из подачи (tone). */
+  speed?: number;
   /** Файл озвучки в public/ (например "audio/s1_l1.mp3"). Необязательно. */
   audio?: string;
 };
@@ -165,7 +167,8 @@ export type BackgroundName =
 
 export type SfxName =
   | "whoosh" | "impact" | "riser" | "pop" | "sting" | "heartbeat" | "creak" | "ding" | "steps" | "siren"
-  | "door_open" | "door_close" | "thud" | "paper" | "tick" | "lowhit";
+  | "door_open" | "door_close" | "thud" | "paper" | "tick" | "lowhit"
+  | "boom" | "glitch" | "buzz" | "notify" | "breath" | "metal" | "stab";
 
 /** Фоновые «атмосферы» (public/sfx/amb_*.wav): звучат всю сцену тихим слоем. */
 export type AmbienceName = "amb_room" | "amb_street" | "amb_night" | "amb_bakery" | "amb_lift";
@@ -202,6 +205,8 @@ export type SceneDef = {
   tension?: number;
   /** Музыкальный нарастающий «подъём» (сек. внутри сцены): с `from` до `to`, на `to` — удар. */
   musicRiser?: { from: number; to: number };
+  /** Музыкальные удары (аккорд + бас) в моменты сцены: at — сек. от начала сцены, gain — сила (по умолчанию 1). */
+  musicHits?: Array<{ at: number; gain?: number }>;
   /** Время (сек. внутри сцены), когда музыка резко обрывается мощным аккордом. Только для финала. */
   musicCut?: number;
   /** Привязка обрыва к концу реплики: musicCut = конец речи + offset (пересчитывается при подстановке озвучки). */

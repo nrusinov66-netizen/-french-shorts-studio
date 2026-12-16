@@ -51,12 +51,18 @@ function normalizeVoice(file) {
 
 // Один и тот же голос, но подача меняется по сюжету (line.tone): спокойно / напряжённо / шёпотом / жёстко.
 const TONES = {
-  calm: { stability: 0.55, similarity_boost: 0.8, style: 0.35 },
-  tense: { stability: 0.38, similarity_boost: 0.8, style: 0.55 },
-  whisper: { stability: 0.7, similarity_boost: 0.8, style: 0.2 },
-  punch: { stability: 0.3, similarity_boost: 0.8, style: 0.7 },
+  // speed — множитель темпа ElevenLabs (1 = как раньше). Разные подачи ускорены по-разному (≈ +6…+14 %).
+  calm: { stability: 0.55, similarity_boost: 0.8, style: 0.35, speed: 1.08 },
+  tense: { stability: 0.38, similarity_boost: 0.8, style: 0.55, speed: 1.1 },
+  whisper: { stability: 0.7, similarity_boost: 0.8, style: 0.2, speed: 1.05 },
+  punch: { stability: 0.3, similarity_boost: 0.8, style: 0.7, speed: 1.12 },
+  climax: { stability: 0.25, similarity_boost: 0.8, style: 0.85, speed: 1.04 },
 };
-const settings = (line) => ({ ...(TONES[line.tone] ?? TONES.calm), use_speaker_boost: true });
+const settings = (line) => {
+  const s = { ...(TONES[line.tone] ?? TONES.calm), use_speaker_boost: true };
+  if (typeof line.speed === "number") s.speed = Math.min(1.2, Math.max(0.7, line.speed));
+  return s;
+};
 
 const clean = (t) => t.replace(/[«»]/g, "").replace(/\s+/g, " ").trim();
 

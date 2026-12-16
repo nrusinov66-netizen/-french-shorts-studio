@@ -135,6 +135,11 @@ for (const s of scenes) {
     }, 0.55);
     if (s.sc.musicCut === undefined || Math.abs(s.t0 + s.sc.musicCut - b) > 1e-3) stab(b, [146.83, 220, 293.66, 349.23], 0.55);
   }
+  for (const h of s.sc.musicHits ?? []) {
+    const g = h.gain ?? 1;
+    stab(s.t0 + h.at, [36.71, 73.42, 146.83, 207.65, 311.13], 1.3 * g); // Dm с тритоном — «удар страха»
+    add(dry, s.t0 + h.at, 0.25, (t) => rnd() * Math.exp(-14 * t), 0.5 * g);
+  }
   if (s.sc.musicCut !== undefined) {
     const c = s.t0 + s.sc.musicCut;
     stab(c, [36.71, 73.42, 110, 146.83, 220, 277.18, 349.23, 415.3], 2.4); // Dm с тритоновой остротой, мощнее всех акцентов
@@ -157,8 +162,9 @@ for (let i = 0; i < N; i++) {
 }
 
 // ── входы/выходы и обрыв ──
-const fadeIn = 1.5 * SR;
-for (let i = 0; i < Math.min(N, fadeIn); i++) out[i] *= (i / fadeIn) ** 2;
+// Вход: напряжение с первой секунды — только короткий (0,12 с) заглаживающий вход против щелчка.
+const fadeIn = Math.round(0.12 * SR);
+for (let i = 0; i < Math.min(N, fadeIn); i++) out[i] *= i / fadeIn;
 if (cutAbs !== null) {
   const ic = Math.round(cutAbs * SR), f = Math.round(0.008 * SR);
   for (let i = Math.max(0, ic - f); i < N; i++) out[i] *= i >= ic ? 0 : (ic - i) / f;

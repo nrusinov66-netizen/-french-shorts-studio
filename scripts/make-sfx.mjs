@@ -206,6 +206,59 @@ sounds.amb_lift = (() => {
   return mix(scale(rumble, 10), hum, motor, air);
 })();
 
+// ── v2: эффекты для хоррор-монтажа. Добавлены В КОНЕЦ (после всех остальных), чтобы общий ГПСЧ `rnd` не сдвигал старые звуки. ──
+// Суб-удар: глубокий «бум» с затухающим хвостом (появление угрозы).
+sounds.boom = mix(
+  sine(2.4, (p) => 30 + 70 * Math.exp(-10 * p), (p) => decay(2.4)(p) * 1.3),
+  sine(2.4, (p) => 58 + 40 * Math.exp(-8 * p), (p) => decay(3.5)(p) * 0.7),
+  lowpass(bandNoise(0.7, () => 600, 0.7, (p) => decay(8)(p) * 1.5), 1400),
+);
+// Глитч: стробирующий цифровой шум и рваные тоны.
+sounds.glitch = (() => {
+  const n = Math.round(0.6 * SR), o = new Float32Array(n);
+  let i = 0, on = true;
+  while (i < n) {
+    const len = Math.round((0.012 + 0.04 * Math.abs(rnd())) * SR);
+    const kind = Math.abs(rnd());
+    const f = 300 + 3400 * Math.abs(rnd());
+    for (let k = 0; k < len && i < n; k++, i++) {
+      if (!on) continue;
+      const x = kind < 0.5 ? rnd() : Math.sign(Math.sin((TAU * f * i) / SR)) * 0.7;
+      o[i] = x * (1 - 0.5 * (k / len));
+    }
+    on = Math.abs(rnd()) > 0.25 ? true : !on;
+  }
+  return mix(o, lowpass(o, 900).map((x) => x * 1.2));
+})();
+// Вибрация телефона: две «жужжащие» посылки.
+sounds.buzz = (() => {
+  const pulse = (len) => mix(
+    sine(len, () => 170, (p, t) => Math.min(1, t / 0.01, (len - t) / 0.02) * (0.7 + 0.3 * Math.sin(TAU * 42 * t)) * 0.8),
+    sine(len, () => 340, (p, t) => Math.min(1, t / 0.01, (len - t) / 0.02) * 0.25),
+    lowpass(bandNoise(len, () => 1200, 1, () => 0.25), 2500),
+  );
+  return mix(pulse(0.32), delay(pulse(0.32), 0.42));
+})();
+// Уведомление: два коротких тона вверх.
+sounds.notify = mix(
+  sine(0.5, () => 880, (p) => decay(6)(p) * 0.8),
+  delay(sine(0.6, () => 1318.5, (p) => decay(5)(p) * 0.8), 0.13),
+);
+// Тревожное дыхание: два вдоха-выдоха.
+sounds.breath = bandNoise(2.2, (p) => 1100 + 500 * Math.sin(p * 12), 0.8, (p) => bell((p * 2) % 1) ** 1.2 * 1.6);
+// Металлический скрежет кабины.
+sounds.metal = mix(
+  sine(1.9, (p) => 260 + 520 * p * (1 + 0.15 * Math.sin(p * 60)), (p) => bell(p) * 0.55),
+  sine(1.9, (p) => 395 + 790 * p * (1 + 0.15 * Math.sin(p * 55)), (p) => bell(p) * 0.35),
+  bandNoise(1.9, () => 2800, 3, (p) => bell(p) * 0.7 * (0.6 + 0.4 * Math.abs(Math.sin(p * 90)))),
+);
+// Стингер двойника: скрежещущий диссонанс + суб-удар.
+sounds.stab = mix(
+  ...[1244.5, 1318.5, 1480, 1865].map((f, k) => sine(1.5, (p) => f * (1 - 0.18 * p) , (p, t) => decay(3.2)(p) * 0.22 * (0.7 + 0.3 * Math.sin(t * (30 + 7 * k))))),
+  sine(1.5, (p) => 40 + 60 * Math.exp(-9 * p), (p) => decay(3)(p) * 1.1),
+  lowpass(bandNoise(0.4, () => 1500, 0.8, (p) => decay(12)(p) * 1.2), 3000),
+);
+
 const toWav = (b) => {
   let peak = 0;
   for (const v of b) peak = Math.max(peak, Math.abs(v));
