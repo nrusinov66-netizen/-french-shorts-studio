@@ -109,16 +109,16 @@ function voiceWindows(scenes: ResolvedScene[], fps: number): Array<[number, numb
 // Глубина приглушения по эффектам (множитель громкости под речью). Измерено по реальным wav: при такой глубине каждый эффект
 // остаётся ≥ 10 дБ ниже выровненного голоса, вне речи звучит в полную силу.
 // v2 (доработка «тихих эффектов»): раньше −23 дБ под речью делали эффекты неслышными на телефоне. Теперь эффекты глушатся
-// мягче (−14…−7 дБ), а голос остаётся разборчивым: это проверяет measure-sbr (запас голоса над фоном ≥ 8 дБ).
-const DUCK_SFX = 0.2; // обычные эффекты: −14 дБ
+// мягче (−16…−10 дБ), а голос остаётся разборчивым: это проверяет measure-sbr (запас голоса над фоном ≥ 8 дБ).
+const DUCK_SFX = 0.16; // обычные эффекты: −16 дБ
 const DUCK_BY_NAME: Record<string, number> = {
-  impact: 0.42, sting: 0.4, stab: 0.42, boom: 0.4, siren: 0.3, // «важные»: чётко слышны (≈ −8 дБ) в момент события
-  glitch: 0.32, buzz: 0.45, notify: 0.4, door_open: 0.3, door_close: 0.32, metal: 0.3, // эффекты событий на экране
-  riser: 0.3, whoosh: 0.3, heartbeat: 0.28, breath: 0.26, steps: 0.24, thud: 0.3,
+  impact: 0.3, sting: 0.3, stab: 0.3, boom: 0.25, siren: 0.25, // «важные»: чётко слышны (≈ −8 дБ) в момент события
+  glitch: 0.25, buzz: 0.35, notify: 0.3, door_open: 0.24, door_close: 0.26, metal: 0.22, // эффекты событий на экране
+  riser: 0.24, whoosh: 0.24, heartbeat: 0.24, breath: 0.2, steps: 0.2, thud: 0.24,
   lowhit: 0.16, // низкий удар богат энергией, а речи не мешает по частоте
 };
-const DUCK_AMBIENCE = 0.22; // атмосфера
-const DUCK_MUSIC = 0.15; // музыка: −16 дБ под речью
+const DUCK_AMBIENCE = 0.2; // атмосфера
+const DUCK_MUSIC = 0.11; // музыка: −19 дБ под речью
 const makeDuck = (windows: Array<[number, number]>, fps: number, depth: number) => {
   const ramp = Math.max(1, Math.round(fps * 0.12));
   return (abs: number): number => {

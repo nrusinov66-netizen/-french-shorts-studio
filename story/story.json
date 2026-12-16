@@ -269,7 +269,7 @@
           "speaker": "theo",
           "text": "Mon immeuble n’a que douze étages.",
           "tone": "punch",
-          "at": 0.05,
+          "at": 0.35,
           "accent": [
             "douze"
           ]
@@ -284,43 +284,43 @@
         {
           "name": "boom",
           "at": 0.0,
-          "volume": 0.95
+          "volume": 0.8
         },
         {
           "name": "stab",
           "at": 0.04,
-          "volume": 0.85
+          "volume": 0.7
         },
         {
           "name": "glitch",
           "at": 0.0,
-          "volume": 0.6
+          "volume": 0.35
         },
         {
           "name": "door_open",
           "at": 0.0,
-          "volume": 0.6
+          "volume": 0.4
         },
         {
           "name": "whoosh",
           "at": 0.12,
-          "volume": 0.7
+          "volume": 0.5
         },
         {
           "name": "metal",
-          "at": 0.4,
-          "volume": 0.5
+          "at": 0.9,
+          "volume": 0.25
         },
         {
           "name": "heartbeat",
           "at": 1.2,
-          "volume": 0.6
+          "volume": 0.35
         }
       ],
       "musicHits": [
         {
           "at": 0.04,
-          "gain": 1.5
+          "gain": 1.1
         }
       ]
     },
@@ -485,7 +485,7 @@
           "speaker": "theo",
           "text": "Alors pourquoi l’ascenseur vient-il de s’arrêter au treizième ?",
           "tone": "tense",
-          "at": 0.1,
+          "at": 0.3,
           "accent": [
             "pourquoi",
             "treizième"
@@ -501,27 +501,27 @@
         {
           "name": "whoosh",
           "at": 0.0,
-          "volume": 0.7
+          "volume": 0.6
         },
         {
           "name": "impact",
           "at": 0.05,
-          "volume": 0.8
+          "volume": 0.6
         },
         {
           "name": "notify",
           "at": 0.12,
-          "volume": 0.5
+          "volume": 0.35
         },
         {
           "name": "riser",
-          "at": 0.2,
-          "volume": 0.5
+          "at": 0.4,
+          "volume": 0.35
         },
         {
           "name": "glitch",
           "at": 1.3,
-          "volume": 0.5
+          "volume": 0.35
         }
       ]
     },
@@ -1077,29 +1077,25 @@
           "tone": "whisper",
           "accent": [
             "éteintes"
-          ]
+          ],
+          "at": 0.5
         }
       ],
       "sfx": [
         {
           "name": "boom",
           "at": 0.0,
-          "volume": 0.8
+          "volume": 0.55
         },
         {
           "name": "glitch",
           "at": 0.02,
-          "volume": 0.6
+          "volume": 0.3
         },
         {
           "name": "thud",
           "at": 0.05,
-          "volume": 0.7
-        },
-        {
-          "name": "breath",
-          "at": 0.9,
-          "volume": 0.5
+          "volume": 0.4
         }
       ],
       "ambience": {
@@ -1270,29 +1266,30 @@
           "accent": [
             "rouge",
             "treize"
-          ]
+          ],
+          "at": 0.4
         }
       ],
       "sfx": [
         {
           "name": "glitch",
           "at": 0.05,
-          "volume": 0.55
+          "volume": 0.3
         },
         {
           "name": "whoosh",
           "at": 0.3,
-          "volume": 0.6
+          "volume": 0.35
         },
         {
           "name": "lowhit",
           "at": 0.1,
-          "volume": 0.8
+          "volume": 0.5
         },
         {
           "name": "ding",
           "at": 0.9,
-          "volume": 0.5
+          "volume": 0.3
         }
       ],
       "ambience": {
@@ -2493,22 +2490,17 @@
         {
           "name": "whoosh",
           "at": 2.15,
-          "volume": 0.6
+          "volume": 0.4
         },
         {
           "name": "stab",
           "at": 2.25,
-          "volume": 0.9
+          "volume": 0.65
         },
         {
           "name": "boom",
           "at": 2.25,
-          "volume": 0.7
-        },
-        {
-          "name": "breath",
-          "at": 0.3,
-          "volume": 0.35
+          "volume": 0.45
         }
       ],
       "ambience": {
@@ -2870,24 +2862,25 @@
           "tone": "tense",
           "accent": [
             "propre numéro"
-          ]
+          ],
+          "at": 0.7
         }
       ],
       "sfx": [
         {
           "name": "buzz",
           "at": 0.05,
-          "volume": 0.95
+          "volume": 0.75
         },
         {
           "name": "heartbeat",
           "at": 1.5,
-          "volume": 0.6
+          "volume": 0.4
         },
         {
           "name": "notify",
           "at": 2.4,
-          "volume": 0.5
+          "volume": 0.35
         }
       ],
       "ambience": {
@@ -3814,7 +3807,7 @@
           "speaker": "theo",
           "text": "Il souriait.",
           "tone": "climax",
-          "at": 1.0,
+          "at": 1.45,
           "accent": [
             "souriait"
           ]
@@ -3824,17 +3817,17 @@
         {
           "name": "stab",
           "at": 1.0,
-          "volume": 0.95
+          "volume": 0.8
         },
         {
           "name": "boom",
           "at": 1.0,
-          "volume": 0.85
+          "volume": 0.6
         },
         {
           "name": "glitch",
           "at": 1.0,
-          "volume": 0.5
+          "volume": 0.4
         }
       ],
       "ambience": {
@@ -3845,7 +3838,7 @@
       "musicHits": [
         {
           "at": 1.0,
-          "gain": 1.5
+          "gain": 1.1
         }
       ]
     },
@@ -4378,23 +4371,23 @@
       "sfx": [
         {
           "name": "stab",
-          "at": 0.1,
-          "volume": 0.7
+          "at": 0.0,
+          "volume": 0.6
         },
         {
           "name": "lowhit",
-          "at": 0.1,
-          "volume": 0.8
+          "at": 0.0,
+          "volume": 0.6
         },
         {
           "name": "whoosh",
           "at": 0.7,
-          "volume": 0.5
+          "volume": 0.35
         },
         {
           "name": "glitch",
-          "at": 0.12,
-          "volume": 0.4
+          "at": 0.02,
+          "volume": 0.3
         }
       ],
       "ambience": {
@@ -4553,24 +4546,25 @@
           "tone": "tense",
           "accent": [
             "ma place"
-          ]
+          ],
+          "at": 0.6
         }
       ],
       "sfx": [
         {
           "name": "buzz",
           "at": 0.05,
-          "volume": 0.95
+          "volume": 0.7
         },
         {
           "name": "notify",
           "at": 1.0,
-          "volume": 0.7
+          "volume": 0.45
         },
         {
           "name": "heartbeat",
           "at": 2.0,
-          "volume": 0.7
+          "volume": 0.45
         }
       ],
       "ambience": {
@@ -4967,17 +4961,7 @@
         {
           "name": "whoosh",
           "at": 2.2,
-          "volume": 0.6
-        },
-        {
-          "name": "boom",
-          "at": 3.0,
-          "volume": 1.0
-        },
-        {
-          "name": "stab",
-          "at": 3.0,
-          "volume": 0.85
+          "volume": 0.5
         }
       ],
       "musicCutAfter": {
