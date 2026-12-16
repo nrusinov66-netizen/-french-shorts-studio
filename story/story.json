@@ -4975,7 +4975,7 @@
       },
       "ambience": {
         "name": "amb_lift",
-        "volume": 0.08
+        "volume": 0.03
       },
       "duration": 4.4,
       "tension": 1.0
