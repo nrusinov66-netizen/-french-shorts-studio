@@ -3834,7 +3834,7 @@
         "name": "amb_lift",
         "volume": 0.05
       },
-      "tension": 0.8,
+      "tension": 0.95,
       "musicHits": [
         {
           "at": 1.0,
@@ -4016,7 +4016,7 @@
         "name": "amb_lift",
         "volume": 0.04
       },
-      "tension": 0.4
+      "tension": 0.6
     },
     {
       "id": "sixieme",
