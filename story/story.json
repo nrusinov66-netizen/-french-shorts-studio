@@ -4966,7 +4966,7 @@
       ],
       "musicCutAfter": {
         "line": 0,
-        "offset": -0.4
+        "offset": 0.2
       },
       "musicCut": 3.0,
       "musicRiser": {
@@ -4975,7 +4975,7 @@
       },
       "ambience": {
         "name": "amb_lift",
-        "volume": 0.03
+        "volume": 0.05
       },
       "duration": 4.4,
       "tension": 1.0
