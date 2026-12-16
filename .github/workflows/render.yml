@@ -7,6 +7,10 @@ on:
         description: "Озвучить реплики через ElevenLabs (нужен секрет ELEVENLABS_API_KEY)"
         type: boolean
         default: false
+      reuse_old_voice:
+        description: "Если новой озвучки нет в кэше — взять прежнюю (кэш прошлой версии) и бесплатно ускорить через ffmpeg вместо вызова ElevenLabs"
+        type: boolean
+        default: false
       earshot:
         description: "Анализ готового MP4 инструментом Earshot (full ≈ +8 мин и ~1,1 ГБ моделей; measure — лёгкий; off — выключить). Отчёт ffmpeg делается всегда."
         type: choice
@@ -71,6 +75,20 @@ jobs:
           path: public/audio
           key: voice-${{ steps.voicekey.outputs.key }}
 
+      # Запасной путь, когда квота ElevenLabs исчерпана: берём ранее озвученные реплики (кэш прошлой версии) и ускоряем их
+      # бесплатно через ffmpeg. Платных вызовов нет; результат НЕ сохраняется под новым ключом кэша.
+      - name: Restore previous voice-over (fallback)
+        id: vold
+        if: ${{ inputs.voice && steps.vcache.outputs.cache-hit != 'true' && inputs.reuse_old_voice }}
+        uses: actions/cache/restore@v4
+        with:
+          path: public/audio
+          key: voice-0555387b45e9226c0dc3e608
+
+      - name: Speed up previous voice-over (+5…+12 %, ffmpeg)
+        if: ${{ steps.vold.outputs.cache-hit == 'true' }}
+        run: node scripts/speedup-voice.mjs
+
       - name: Generate AI voice-over (ElevenLabs)
         id: vgen
         if: ${{ inputs.voice }}
@@ -81,7 +99,7 @@ jobs:
       # Кэш сохраняем сразу после озвучки (а не в конце job), чтобы упавшая поздняя проверка не заставляла
       # заново тратить кредиты ElevenLabs.
       - name: Save voice-over cache
-        if: ${{ inputs.voice && steps.vgen.outcome == 'success' && steps.vcache.outputs.cache-hit != 'true' }}
+        if: ${{ inputs.voice && steps.vgen.outcome == 'success' && steps.vcache.outputs.cache-hit != 'true' && steps.vold.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@v4
         with:
           path: public/audio
