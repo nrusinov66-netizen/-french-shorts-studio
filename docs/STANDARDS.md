@@ -4,7 +4,7 @@
 
 ## Правила
 1. Длительность 70–90 с (по факту после озвучки, не по оценке).
-2. Один постоянный голос канала: «Narrateur Thriller FR» (`pQlUAmEvJj1bhD09Jh3i`), `meta.singleVoice = true`.
+2. Один постоянный голос канала: **Brian — Deep, Resonant and Comforting** (`nPczCjzI2devNBz1zQrb`, premade, работает по API на бесплатном тарифе), `meta.singleVoice = true`. Выбран 18.12.2026 по инструментальному сравнению 10 голосов (`docs/voice-selection.md`). Прежний «Narrateur Thriller FR» (`pQlUAmEvJj1bhD09Jh3i`) живёт в старом аккаунте и использовался в роликах №1–№2; «Martin Dupont — Thriller Narrator» (`wyZnrAs18zdIj8UgFSV8`) — профессиональный голос, по API требует платного тарифа.
 3. Оригинальные сюжеты, не повторяющие предыдущие (сверяться с `story/archive/` и `docs/drafts/`).
 4. Сильный хук с первой секунды.
 5. Постоянная визуальная динамика, без повторяющихся одинаковых кадров.
