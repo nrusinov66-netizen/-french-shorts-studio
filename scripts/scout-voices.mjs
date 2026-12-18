@@ -32,12 +32,12 @@ for (const v of free.slice(0, 25)) console.log(` * ${v.name} | ${v.voice_id} | $
 
 // 3. Кандидаты: мужские голоса аккаунта + 3 лучших бесплатных библиотечных
 const cand = [];
-for (const v of mine) if ((v.labels?.gender ?? "male") === "male") cand.push({ id: v.voice_id, name: v.name, src: "account", labels: v.labels });
-const want = /deep|raspy|gravel|narrat|thriller|dark|suspens|intense|serious|calm/i;
-const pick = free.filter((v) => want.test(`${v.descriptive} ${v.description} ${v.use_case} ${v.name}`)).concat(free).filter((v, i, a) => a.findIndex((x) => x.voice_id === v.voice_id) === i).slice(0, 3);
+for (const v of mine) if (v.labels?.gender === "male" && v.labels?.language === "fr") cand.push({ id: v.voice_id, name: v.name, src: "account", labels: v.labels });
+const want = /deep|whisper|thriller|dark|husky|raspy|gravel/i;
+const pick = free.filter((v) => want.test(`${v.descriptive} ${v.name}`) && v.use_case === "narrative_story").slice(0, 4);
 for (const v of pick) cand.push({ id: v.voice_id, name: v.name, src: "library", owner: v.public_owner_id, labels: { descriptive: v.descriptive, accent: v.accent } });
 const myIds = new Set(mine.map((v) => v.voice_id));
-const maxTest = Number(process.env.MAX_TEST ?? 5);
+const maxTest = Number(process.env.MAX_TEST ?? 6);
 
 const f0 = (file) => {
   const r = spawnSync("ffmpeg", ["-v", "error", "-i", file, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], { maxBuffer: 1 << 28 });
