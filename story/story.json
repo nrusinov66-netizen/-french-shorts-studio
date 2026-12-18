@@ -7,7 +7,8 @@
     "narratorVoiceId": "nPczCjzI2devNBz1zQrb",
     "singleVoice": true,
     "subtitleStyle": "punch",
-    "autoSfx": true
+    "autoSfx": true,
+    "style": "premium"
   },
   "characters": {
     "lea": {

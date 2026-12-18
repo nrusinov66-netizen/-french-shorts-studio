@@ -2,6 +2,7 @@ import React from "react";
 import type { CharacterDef } from "../types";
 import type { FaceParams } from "./poses";
 import { LINE, LINE_W } from "./poses";
+import { usePremium } from "../engine/premium";
 
 export type HeadProps = {
   def: CharacterDef;
@@ -30,6 +31,7 @@ const mouthShape = (w: number, open: number, curve: number): { fill: string; lin
 
 /** Голова: лицо, волосы, головные уборы. Начало координат — центр головы. */
 export const Head: React.FC<HeadProps> = ({ def, uid, face, look, blink, hood, gazeX = 0, gazeY = 0 }) => {
+  const pm = usePremium();
   const skin = def.skin ?? "#f2c9a0";
   const hair = def.hair ?? "#4a3020";
   const style = def.hairStyle ?? "short";
@@ -64,8 +66,28 @@ export const Head: React.FC<HeadProps> = ({ def, uid, face, look, blink, hood, g
     return (
       <g transform={`translate(${cx} -2) scale(${sx} ${eyeOpen})`}>
         <ellipse cx={0} cy={0} rx={19} ry={25} fill="#fff" {...S} strokeWidth={LINE_W / Math.max(0.5, Math.min(eyeOpen, 1)) > 9 ? 9 : LINE_W} />
-        <circle cx={gx} cy={3 + gazeY} r={10.5 * face.pupil} fill={eyeColor} />
-        <circle cx={gx - 3.5} cy={-2 + gazeY} r={3.4} fill="#fff" />
+        {pm ? (
+          <g>
+            <clipPath id={`ec-${uid}-${side}`}>
+              <ellipse cx={0} cy={0} rx={18} ry={24} />
+            </clipPath>
+            <g clipPath={`url(#ec-${uid}-${side})`}>
+              <ellipse cx={0} cy={-14} rx={20} ry={14} fill="#2a1f3d" opacity={0.2} />
+              <circle cx={gx} cy={3 + gazeY} r={13 * Math.max(0.7, face.pupil)} fill={eyeColor} />
+              <circle cx={gx} cy={3 + gazeY} r={13 * Math.max(0.7, face.pupil)} fill="none" stroke="#000" strokeOpacity={0.45} strokeWidth={2.4} />
+              <ellipse cx={gx} cy={9 + gazeY} rx={8} ry={5} fill="#fff" opacity={0.2} />
+              <circle cx={gx} cy={3 + gazeY} r={5.2 * face.pupil} fill="#0a0812" />
+              <circle cx={gx - 4.5} cy={-3 + gazeY} r={4.4} fill="#fff" />
+              <circle cx={gx + 5} cy={8 + gazeY} r={2} fill="#fff" opacity={0.85} />
+            </g>
+            <path d="M -18 -8 Q 0 -30 18 -8" fill="none" stroke={LINE} strokeWidth={7} strokeLinecap="round" />
+          </g>
+        ) : (
+          <g>
+            <circle cx={gx} cy={3 + gazeY} r={10.5 * face.pupil} fill={eyeColor} />
+            <circle cx={gx - 3.5} cy={-2 + gazeY} r={3.4} fill="#fff" />
+          </g>
+        )}
       </g>
     );
   };

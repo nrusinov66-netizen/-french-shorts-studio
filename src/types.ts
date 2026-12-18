@@ -231,6 +231,8 @@ export type StoryMeta = {
   singleVoice?: boolean;
   /** "punch" — субтитры по 1–3 слова с цветным акцентом; "classic" — прежний вид. */
   subtitleStyle?: "classic" | "punch";
+  /** Визуальный стиль: classic (по умолчанию) или premium (свет, объём, параллакс, зерно, цветокоррекция). */
+  style?: "classic" | "premium";
   /** Красные цифровые часы в углу, идущие вместе с видео («02:14:00» → …). */
   hud?: {
     clock: string;

@@ -1,6 +1,7 @@
 import React from "react";
 import type { ResolvedLine } from "./timing";
 import { clamp, easeOutBack } from "./anim";
+import { frTypo } from "./premium";
 
 type Props = {
   lines: ResolvedLine[];
@@ -9,14 +10,16 @@ type Props = {
   speakerColor: (speaker: string) => string;
   /** "punch": 1–3 слова на экране, акцентные слова цветом. */
   style?: "classic" | "punch";
+  /** Премиальный стиль: французская типографика, мягкая подложка, золотые акценты. */
+  premium?: boolean;
 };
 
 const MAX_WORDS = 5;
 const ACCENT = "#ff3b3b";
 
 /** Делит текст реплики на «страницы» по несколько слов, как в TikTok-субтитрах. */
-export function chunkWords(text: string, maxWords = MAX_WORDS): string[][] {
-  const words = text.replace(/[«»]/g, "").trim().split(/\s+/).filter(Boolean);
+export function chunkWords(text: string, maxWords = MAX_WORDS, typo = false): string[][] {
+  const words = (typo ? frTypo(text) : text.replace(/[«»]/g, "")).trim().split(typo ? / +/ : /\s+/).filter(Boolean);
   const pages: string[][] = [];
   const n = Math.max(1, Math.ceil(words.length / maxWords));
   const per = Math.ceil(words.length / n);
@@ -24,11 +27,11 @@ export function chunkWords(text: string, maxWords = MAX_WORDS): string[][] {
   return pages;
 }
 
-export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerColor, style = "classic" }) => {
+export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerColor, style = "classic", premium = false }) => {
   const punch = style === "punch";
   const line = lines.find((l) => time >= l.start && time < l.end + 0.08);
   if (!line) return null;
-  const pages = chunkWords(line.text, punch ? 3 : MAX_WORDS);
+  const pages = chunkWords(line.text, punch ? 3 : MAX_WORDS, premium);
   const total = pages.reduce((s, p) => s + p.join(" ").length, 0);
   const span = line.end - line.start;
   const local = clamp((time - line.start) / span);
@@ -64,12 +67,14 @@ export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerCo
   const accents = new Set((line.accent ?? []).map(norm));
 
   return (
+    <>
+    {premium && <div style={{ position: "absolute", left: 0, right: 0, top: 1240, height: 560, background: "linear-gradient(180deg, rgba(5,3,15,0) 0%, rgba(5,3,15,0.55) 45%, rgba(5,3,15,0) 100%)", opacity: clamp(sinceStart / 0.1) }} />}
     <div
       style={{
         position: "absolute",
         left: 60,
         right: 60,
-        top: punch ? 1260 : 1300,
+        top: premium ? 1330 : punch ? 1260 : 1300,
         height: 300,
         display: "flex",
         flexDirection: "column",
@@ -112,9 +117,10 @@ export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerCo
           lineHeight: 1.14,
           textTransform: "uppercase",
           color: "#fff",
-          WebkitTextStroke: "14px #0b0b14",
+          WebkitTextStroke: premium ? "9px #0b0814" : "14px #0b0b14",
           paintOrder: "stroke fill",
-          textShadow: "0 8px 0 rgba(0,0,0,0.45)",
+          letterSpacing: premium ? 1.5 : undefined,
+          textShadow: premium ? "0 6px 22px rgba(0,0,0,0.75)" : "0 8px 0 rgba(0,0,0,0.45)",
         }}
       >
         {wordProgress.map(({ w, from, to }, i) => {
@@ -124,7 +130,7 @@ export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerCo
             <span
               key={i}
               style={{
-                color: accents.has(norm(w)) ? ACCENT : active && !punch ? "#ffe14a" : "#ffffff",
+                color: accents.has(norm(w)) ? (premium ? "#ffc94a" : ACCENT) : active && !punch ? (premium ? "#fff1b8" : "#ffe14a") : "#ffffff",
                 opacity: upcoming && !punch ? 0.55 : 1,
                 display: "inline-block",
                 transform: active ? "scale(1.12) rotate(-1.5deg)" : "none",
@@ -136,5 +142,6 @@ export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerCo
         })}
       </div>
     </div>
+    </>
   );
 };

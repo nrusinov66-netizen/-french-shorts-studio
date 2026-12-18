@@ -6,6 +6,7 @@ import { Actor, WORLD_H, WORLD_W, buildKeys } from "../characters/Actor";
 import { clamp, easeInOut, easeOutBack, findSegment, forwardFill, hash, lerp } from "./anim";
 import { Fx } from "./Fx";
 import { Subtitles } from "./Subtitles";
+import { PremiumDefs, PremiumGrade, StyleContext } from "./premium";
 import { countdownAt, resolveStory, type ResolvedScene } from "./timing";
 
 type CamFull = { t: number; dur?: number; zoom: number; x: number; y: number; rot: number; shake: number };
@@ -104,9 +105,24 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
   actors.sort((a, b) => a.yNow - b.yNow);
 
   const tint = def.tint;
+  const premium = story.meta.style === "premium";
+  // Параллакс: задний план смещается медленнее камеры, передний — быстрее, персонажи — с камерой.
+  const pdx = (fxPos - 0.5) * WORLD_W * 0.085 + Math.sin(time * 0.4) * 5;
+  const pdy = (fyPos - 0.5) * WORLD_H * 0.05;
+  const backT = premium ? `translate(540 960) scale(1.12) translate(-540 -960) translate(${pdx.toFixed(1)} ${pdy.toFixed(1)})` : undefined;
+  const frontT = premium ? `translate(${(-pdx * 0.5).toFixed(1)} ${(-pdy * 0.5).toFixed(1)})` : undefined;
+  const warm = fx.includes("day") || fx.includes("glow_warm") || tens < 0.5;
 
   return (
+    <StyleContext.Provider value={{ premium }}>
     <AbsoluteFill style={{ background: "#000", overflow: "hidden" }}>
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          filter: premium ? "contrast(1.08) saturate(1.14)" : undefined,
+        }}
+      >
       <div
         style={{
           position: "absolute",
@@ -119,7 +135,11 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
         }}
       >
         <svg width={WORLD_W} height={WORLD_H} viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} style={{ position: "absolute", left: 0, top: 0 }}>
-          <layers.Back time={time} fx={fx} clock={clock} eta={eta} />
+          {premium && <PremiumDefs />}
+          <g transform={backT} filter={premium ? "url(#pm-dof)" : undefined}>
+            <layers.Back time={time} fx={fx} clock={clock} eta={eta} />
+          </g>
+          <g filter={premium ? "url(#pm-light)" : undefined}>
           {actors.map((a) => (
             <Actor
               key={a.id}
@@ -132,10 +152,17 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
               seed={a.seed}
             />
           ))}
-          {layers.Front && <layers.Front time={time} fx={fx} clock={clock} eta={eta} />}
+          </g>
+          {layers.Front && (
+            <g transform={frontT}>
+              <layers.Front time={time} fx={fx} clock={clock} eta={eta} />
+            </g>
+          )}
         </svg>
         {tint && <div style={{ position: "absolute", inset: 0, background: tint.color, opacity: tint.opacity, mixBlendMode: "multiply" }} />}
       </div>
+      </div>
+      {premium && <PremiumGrade time={time} tension={tens} warm={warm} />}
       <Fx fx={fx} time={time} />
       {(def.popups ?? []).map((p, i) => (
         <Popup key={i} p={p} time={time} />
@@ -146,7 +173,9 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
         speakerName={(s) => story.characters[s]?.name ?? s}
         speakerColor={(s) => story.characters[s]?.color ?? "#fff"}
         style={story.meta.subtitleStyle}
+        premium={premium}
       />
     </AbsoluteFill>
+    </StyleContext.Provider>
   );
 };

@@ -4,6 +4,7 @@ import type { FaceParams } from "./poses";
 import { LINE, LINE_W } from "./poses";
 import { Head } from "./Head";
 import { Prop } from "./Prop";
+import { usePremium } from "../engine/premium";
 
 export type Rig = {
   sL: number; bL: number; sR: number; bR: number;
@@ -54,6 +55,7 @@ const arm = (sh: P, s: number, b: number, out: 1 | -1, l1 = 68, l2 = 66): { el: 
 };
 
 export const Human: React.FC<HumanProps> = ({ def, uid, rig, face, look, blink, hood, hold, mainSide, time, gazeX, gazeY }) => {
+  const pm = usePremium();
   const skin = def.skin ?? "#f2c9a0";
   const top = def.top ?? "#4a6fd1";
   const accent = def.topAccent ?? "#ffffff";
@@ -174,7 +176,14 @@ export const Human: React.FC<HumanProps> = ({ def, uid, rig, face, look, blink, 
 
   return (
     <g>
-      <ellipse cx={0} cy={2} rx={78} ry={16} fill="rgba(0,0,0,0.25)" />
+      {pm ? (
+        <g>
+          <ellipse cx={26} cy={4} rx={120} ry={22} fill="#05030f" opacity={0.42} filter="url(#pm-soft)" />
+          <ellipse cx={0} cy={2} rx={64} ry={11} fill="#05030f" opacity={0.35} />
+        </g>
+      ) : (
+        <ellipse cx={0} cy={2} rx={78} ry={16} fill="rgba(0,0,0,0.25)" />
+      )}
       {/* ноги */}
       {limb([hipL, kL, fL], 34, bottom)}
       {limb([hipR, kR, fR], 34, bottom)}
@@ -188,6 +197,14 @@ export const Human: React.FC<HumanProps> = ({ def, uid, rig, face, look, blink, 
         {/* дальняя рука под торсом не нужна — рисуем обе после торса */}
         <path d={torso} fill={top} {...S} />
         {outfit()}
+        {pm && (
+          <g clipPath={`url(#tc-${uid})`}>
+            <path d={torso} fill="url(#pm-cloth)" />
+            <path d={`M ${-sw * 0.3} -250 Q ${-sw * 0.1} -215 ${-ww * 0.4} -168`} fill="none" stroke="#0a0620" strokeOpacity={0.22} strokeWidth={5} strokeLinecap="round" />
+            <path d={`M ${sw * 0.45} -262 Q ${sw * 0.2} -226 ${ww * 0.5} -172`} fill="none" stroke="#0a0620" strokeOpacity={0.18} strokeWidth={4} strokeLinecap="round" />
+            <path d={`M ${-sw * 0.6} -290 Q ${-sw * 0.4} -300 ${-sw * 0.1} -302`} fill="none" stroke="#fff" strokeOpacity={0.3} strokeWidth={6} strokeLinecap="round" />
+          </g>
+        )}
         {scarf && (
           <g>
             <path d="M -48 -312 Q 0 -280 48 -312 L 44 -292 Q 0 -262 -44 -292 Z" fill="#d94b4b" {...S} />
