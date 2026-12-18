@@ -1,9 +1,8 @@
 {
   "meta": {
-    "title": "L'ascenseur du 13e étage",
-    "series": "PARTIE 1",
-    "endCard": "À SUIVRE…",
-    "endCardDuration": 2.5,
+    "title": "Le père qui marque toute une vie",
+    "endCard": "ENVOIE-LE À QUELQU’UN QUI DOIT L’ENTENDRE",
+    "endCardDuration": 3.0,
     "fps": 60,
     "narratorVoiceId": "pQlUAmEvJj1bhD09Jh3i",
     "singleVoice": true,
@@ -11,275 +10,319 @@
     "autoSfx": true
   },
   "characters": {
-    "theo": {
-      "skin": "#b9825a",
-      "hair": "#1c1816",
-      "hairStyle": "short",
-      "eyeColor": "#2a1c14",
-      "topStyle": "coat",
-      "topAccent": "#e8d9a0",
-      "longSleeves": true,
-      "top": "#2f6f4e",
-      "bottom": "#33384a",
-      "shoes": "#ececec",
-      "build": "normal",
-      "height": 1.02,
-      "accessories": [
-        "glasses"
-      ],
-      "straightLegs": true,
-      "name": "Théo",
-      "color": "#7bd88f",
-      "voice": "homme d'une trentaine d'années, fatigué après le travail"
-    },
-    "theo_sans": {
-      "skin": "#b9825a",
-      "hair": "#1c1816",
-      "hairStyle": "short",
-      "eyeColor": "#2a1c14",
+    "lea": {
+      "skin": "#e6b48c",
+      "hair": "#3b2216",
+      "hairStyle": "curly",
+      "eyeColor": "#3a2418",
       "topStyle": "plain",
-      "topAccent": "#e8d9a0",
-      "longSleeves": false,
-      "top": "#e9e4d8",
-      "bottom": "#33384a",
-      "shoes": "#ececec",
-      "build": "normal",
-      "height": 1.02,
-      "accessories": [
-        "glasses"
-      ],
-      "straightLegs": true,
-      "name": "Théo",
-      "color": "#7bd88f",
-      "voice": "le même, sans sa veste"
-    },
-    "reflet": {
-      "skin": "#b9825a",
-      "hair": "#1c1816",
-      "hairStyle": "short",
-      "eyeColor": "#c4161c",
-      "topStyle": "coat",
-      "topAccent": "#e8d9a0",
       "longSleeves": true,
-      "top": "#2f6f4e",
-      "bottom": "#33384a",
-      "shoes": "#ececec",
-      "build": "normal",
-      "height": 1.02,
+      "top": "#f2a43a",
+      "bottom": "#6d78c9",
+      "shoes": "#ddd",
+      "build": "slim",
+      "height": 0.62,
       "accessories": [
-        "glasses"
+        "freckles"
       ],
       "straightLegs": true,
-      "name": "Le reflet",
-      "color": "#ff5a5a",
-      "voice": "son double, sourire figé"
+      "name": "Léa (6 ans)",
+      "color": "#ffb15a",
+      "voice": "narrateur"
+    },
+    "pere": {
+      "skin": "#c99a72",
+      "hair": "#2b2320",
+      "hairStyle": "short",
+      "eyeColor": "#3a2418",
+      "topStyle": "plain",
+      "longSleeves": true,
+      "top": "#5a6678",
+      "bottom": "#2a2f3d",
+      "shoes": "#ddd",
+      "build": "round",
+      "height": 1.12,
+      "accessories": [
+        "beard"
+      ],
+      "straightLegs": true,
+      "name": "Le père",
+      "color": "#7aa3d9",
+      "voice": "narrateur"
+    },
+    "mere": {
+      "skin": "#e0b08a",
+      "hair": "#6a3b22",
+      "hairStyle": "bun",
+      "eyeColor": "#3a2418",
+      "topStyle": "plain",
+      "longSleeves": true,
+      "top": "#b04a6a",
+      "bottom": "#3a3550",
+      "shoes": "#ddd",
+      "build": "slim",
+      "height": 0.99,
+      "accessories": [],
+      "straightLegs": true,
+      "name": "La mère",
+      "color": "#e07a9a",
+      "voice": "narrateur"
+    },
+    "lea_a": {
+      "skin": "#e6b48c",
+      "hair": "#3b2216",
+      "hairStyle": "curly",
+      "eyeColor": "#3a2418",
+      "topStyle": "plain",
+      "longSleeves": true,
+      "top": "#e0873a",
+      "bottom": "#4a5a8a",
+      "shoes": "#ddd",
+      "build": "normal",
+      "height": 1.0,
+      "accessories": [
+        "freckles"
+      ],
+      "straightLegs": true,
+      "name": "Léa (40 ans)",
+      "color": "#ffb15a",
+      "voice": "narrateur"
+    },
+    "fille": {
+      "skin": "#e6b48c",
+      "hair": "#3b2216",
+      "hairStyle": "spiky",
+      "eyeColor": "#3a2418",
+      "topStyle": "plain",
+      "longSleeves": true,
+      "top": "#ffd34a",
+      "bottom": "#d8503f",
+      "shoes": "#ddd",
+      "build": "slim",
+      "height": 0.6,
+      "accessories": [
+        "freckles"
+      ],
+      "straightLegs": true,
+      "name": "Sa fille",
+      "color": "#ffd34a",
+      "voice": "narrateur"
     }
   },
   "scenes": [
     {
       "id": "hook1",
-      "background": "elevator_cab",
+      "background": "living_room",
       "fx": [
-        "floor_13",
-        "doors_open",
-        "vignette",
-        "flicker"
+        "vignette"
       ],
-      "tint": {
-        "color": "#d02020",
-        "opacity": 0.18
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.2,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.8
-        },
-        {
-          "t": 0.2,
-          "zoom": 2.7,
-          "x": 0.58,
-          "y": 0.46,
-          "dur": 0.7,
-          "shake": 0.7
-        },
-        {
-          "t": 1.05,
-          "zoom": 2.16,
-          "x": 0.53,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 2.7,
-          "x": 0.58,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 2.16,
-          "x": 0.53,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 2.7,
-          "x": 0.58,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 2.16,
-          "x": 0.53,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 2.7,
-          "x": 0.58,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 2.16,
-          "x": 0.53,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 2.7,
-          "x": 0.58,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 2.16,
-          "x": 0.53,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 2.7,
-          "x": 0.58,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 2.16,
-          "x": 0.53,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 2.7,
-          "x": 0.58,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 2.16,
-          "x": 0.53,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 2.7,
-          "x": 0.58,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 2.16,
-          "x": 0.53,
-          "y": 0.46,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "popups": [],
       "characters": [
         {
-          "character": "theo",
+          "character": "lea",
           "timeline": [
             {
               "t": 0,
-              "x": 0.2,
-              "y": 0.92,
-              "scale": 1.0,
-              "facing": 0.9,
-              "pose": "scared",
+              "x": 0.5,
+              "y": 0.93,
+              "scale": 1.15,
+              "facing": 0.5,
+              "pose": "crouch",
+              "face": "worried"
+            },
+            {
+              "t": 1.6,
+              "pose": "sneak",
               "face": "scared",
-              "loop": "tremble"
+              "dur": 0.4
             }
           ]
         },
         {
-          "character": "reflet",
+          "character": "pere",
           "timeline": [
             {
               "t": 0,
-              "x": 0.6,
-              "y": 0.74,
-              "scale": 0.62,
-              "facing": 0,
+              "x": 0.9,
+              "y": 0.82,
+              "scale": 0.7,
+              "facing": -0.6,
               "pose": "idle",
-              "face": "neutral"
-            },
-            {
-              "t": 0.35,
-              "face": "grin",
-              "dur": 0.2
+              "face": "tired"
             }
           ]
         }
       ],
       "lines": [
         {
-          "speaker": "theo",
-          "text": "Mon immeuble n’a que douze étages.",
+          "speaker": "lea",
+          "text": "Elle a six ans. Elle range ses jouets sans un seul bruit.",
           "tone": "punch",
-          "at": 0.35,
-          "accent": [
-            "douze"
-          ]
+          "at": 0.4
         }
       ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.1
-      },
-      "tension": 0.9,
+      "popups": [],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.9,
+          "dur": 0.02,
+          "shake": 0.6
+        },
+        {
+          "t": 0.15,
+          "zoom": 2.4,
+          "x": 0.46,
+          "y": 0.88,
+          "dur": 0.6,
+          "shake": 0.4
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.92,
+          "x": 0.41,
+          "y": 0.88,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 1.25,
+          "zoom": 1.7,
+          "x": 0.55,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.3
+        },
+        {
+          "t": 1.8,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.75,
+          "dur": 0.5,
+          "shake": 0.0
+        },
+        {
+          "t": 2.7,
+          "zoom": 2.3,
+          "x": 0.5,
+          "y": 0.85,
+          "dur": 0.02,
+          "shake": 0.4
+        },
+        {
+          "t": 3.15,
+          "zoom": 2.3,
+          "x": 0.5,
+          "y": 0.85,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.4,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.1,
+          "zoom": 2.0,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.4
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 2.0,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 2.0,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 2.0,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 2.0,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 2.0,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
       "sfx": [
         {
           "name": "boom",
@@ -288,35 +331,20 @@
         },
         {
           "name": "stab",
-          "at": 0.04,
-          "volume": 0.7
+          "at": 0.05,
+          "volume": 0.55
         },
         {
-          "name": "glitch",
-          "at": 0.0,
-          "volume": 0.35
-        },
-        {
-          "name": "door_open",
-          "at": 0.0,
-          "volume": 0.4
-        },
-        {
-          "name": "whoosh",
-          "at": 0.12,
-          "volume": 0.5
-        },
-        {
-          "name": "metal",
-          "at": 0.9,
-          "volume": 0.25
-        },
-        {
-          "name": "heartbeat",
+          "name": "tick",
           "at": 1.2,
-          "volume": 0.35
+          "volume": 0.4
         }
       ],
+      "tension": 0.85,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      },
       "musicHits": [
         {
           "at": 0.04,
@@ -326,4400 +354,447 @@
     },
     {
       "id": "hook2",
-      "background": "elevator_panel",
-      "fx": [
-        "floor_13",
-        "vignette"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.45,
-          "dur": 0.02
-        },
-        {
-          "t": 0.3,
-          "zoom": 1.6,
-          "x": 0.4,
-          "y": 0.74,
-          "dur": 1.1
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.28,
-          "x": 0.35,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.6,
-          "x": 0.4,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.28,
-          "x": 0.35,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.6,
-          "x": 0.4,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.28,
-          "x": 0.35,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.6,
-          "x": 0.4,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.28,
-          "x": 0.35,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.6,
-          "x": 0.4,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.28,
-          "x": 0.35,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.6,
-          "x": 0.4,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.28,
-          "x": 0.35,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.6,
-          "x": 0.4,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.28,
-          "x": 0.35,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.6,
-          "x": 0.4,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.28,
-          "x": 0.35,
-          "y": 0.74,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "popups": [
-        {
-          "text": "13 ?",
-          "at": 1.3,
-          "dur": 0.9,
-          "y": 0.12,
-          "color": "#ff3b3b",
-          "size": 260,
-          "style": "slam",
-          "rot": -4
-        }
-      ],
-      "characters": [],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Alors pourquoi l’ascenseur vient-il de s’arrêter au treizième ?",
-          "tone": "tense",
-          "at": 0.3,
-          "accent": [
-            "pourquoi",
-            "treizième"
-          ]
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.08
-      },
-      "tension": 0.8,
-      "sfx": [
-        {
-          "name": "whoosh",
-          "at": 0.0,
-          "volume": 0.6
-        },
-        {
-          "name": "impact",
-          "at": 0.05,
-          "volume": 0.6
-        },
-        {
-          "name": "notify",
-          "at": 0.12,
-          "volume": 0.35
-        },
-        {
-          "name": "riser",
-          "at": 0.4,
-          "volume": 0.35
-        },
-        {
-          "name": "glitch",
-          "at": 1.3,
-          "volume": 0.35
-        }
-      ]
-    },
-    {
-      "id": "minuit",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette"
-      ],
-      "chapter": "MINUIT",
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [
-        {
-          "character": "theo",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.32,
-              "y": 0.9,
-              "scale": 1.0,
-              "facing": 0.8,
-              "pose": "idle",
-              "face": "tired"
-            },
-            {
-              "t": 1.2,
-              "pose": "point",
-              "face": "tired",
-              "dur": 0.4
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Minuit. J’ai appuyé sur le six.",
-          "tone": "calm"
-        }
-      ],
-      "sfx": [
-        {
-          "name": "door_close",
-          "at": 0.0,
-          "volume": 0.6
-        },
-        {
-          "name": "metal",
-          "at": 0.5,
-          "volume": 0.4
-        },
-        {
-          "name": "pop",
-          "at": 1.5,
-          "volume": 0.5
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.07
-      },
-      "tension": 0.35
-    },
-    {
-      "id": "monte",
-      "background": "elevator_cab",
+      "background": "living_room",
       "fx": [
         "vignette",
-        "flicker"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.15,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.7
-        },
-        {
-          "t": 0.5,
-          "zoom": 1.15,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.4,
-          "shake": 0.15
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.47,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.15,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.47,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.15,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.47,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.15,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.47,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.15,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.47,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.15,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.47,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.15,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.47,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.15,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.47,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        }
+        "tv"
       ],
       "characters": [
         {
-          "character": "theo",
+          "character": "lea",
           "timeline": [
             {
               "t": 0,
-              "x": 0.32,
-              "y": 0.9,
-              "scale": 1.0,
-              "facing": 0.8,
-              "pose": "surprised",
-              "face": "worried",
-              "loop": "tremble"
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Mais la cabine est montée… toute seule.",
-          "tone": "tense",
-          "accent": [
-            "toute seule"
-          ]
-        }
-      ],
-      "sfx": [
-        {
-          "name": "riser",
-          "at": 0.1,
-          "volume": 0.6
-        },
-        {
-          "name": "metal",
-          "at": 0.6,
-          "volume": 0.5
-        },
-        {
-          "name": "whoosh",
-          "at": 0.05,
-          "volume": 0.5
-        },
-        {
-          "name": "lowhit",
-          "at": 1.8,
-          "volume": 0.7
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.1
-      },
-      "tension": 0.6
-    },
-    {
-      "id": "lumieres",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette",
-        "lights_off"
-      ],
-      "transition": {
-        "type": "flash",
-        "dur": 0.25
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [
-        {
-          "character": "theo",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.32,
-              "y": 0.9,
-              "scale": 1.0,
-              "facing": 0.8,
+              "x": 0.45,
+              "y": 0.92,
+              "scale": 1.5,
+              "facing": 0.4,
               "pose": "scared",
               "face": "scared",
               "loop": "tremble"
             }
           ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Les lumières se sont éteintes.",
-          "tone": "whisper",
-          "accent": [
-            "éteintes"
-          ],
-          "at": 0.5
-        }
-      ],
-      "sfx": [
-        {
-          "name": "boom",
-          "at": 0.0,
-          "volume": 0.55
-        },
-        {
-          "name": "glitch",
-          "at": 0.02,
-          "volume": 0.3
-        },
-        {
-          "name": "thud",
-          "at": 0.05,
-          "volume": 0.4
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.08
-      },
-      "tension": 0.75,
-      "musicHits": [
-        {
-          "at": 0.0,
-          "gain": 1.0
-        }
-      ]
-    },
-    {
-      "id": "rouge",
-      "background": "elevator_panel",
-      "fx": [
-        "floor_13",
-        "vignette"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.4,
-          "dur": 0.02
-        },
-        {
-          "t": 0.4,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.22,
-          "dur": 1.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.22,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "popups": [
-        {
-          "text": "13",
-          "at": 1.2,
-          "dur": 0.8,
-          "y": 0.12,
-          "color": "#ff3b3b",
-          "size": 300,
-          "style": "slam",
-          "rot": -4
-        }
-      ],
-      "characters": [],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "L’écran a affiché un chiffre rouge : treize.",
-          "tone": "punch",
-          "accent": [
-            "rouge",
-            "treize"
-          ],
-          "at": 0.4
-        }
-      ],
-      "sfx": [
-        {
-          "name": "glitch",
-          "at": 0.05,
-          "volume": 0.3
-        },
-        {
-          "name": "whoosh",
-          "at": 0.3,
-          "volume": 0.35
-        },
-        {
-          "name": "lowhit",
-          "at": 0.1,
-          "volume": 0.5
-        },
-        {
-          "name": "ding",
-          "at": 0.9,
-          "volume": 0.3
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.08
-      },
-      "tension": 0.8
-    },
-    {
-      "id": "plaque_a",
-      "background": "plaque",
-      "fx": [
-        "vignette"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Sous le miroir, une plaque que je n’avais jamais vue.",
-          "tone": "calm"
-        }
-      ],
-      "sfx": [
-        {
-          "name": "whoosh",
-          "at": 0.0,
-          "volume": 0.5
-        },
-        {
-          "name": "paper",
-          "at": 0.3,
-          "volume": 0.4
-        },
-        {
-          "name": "tick",
-          "at": 1.8,
-          "volume": 0.5
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.06
-      },
-      "tension": 0.6
-    },
-    {
-      "id": "rule1",
-      "background": "plaque",
-      "fx": [
-        "vignette",
-        "rule1"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.2,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.54,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.2,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.54,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.2,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.54,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.2,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.54,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.2,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.54,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.2,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.54,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.2,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
         },
-        {
-          "t": 13.65,
-          "zoom": 1.54,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.2,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.54,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Au treizième, ne sortez pas.",
-          "tone": "tense",
-          "at": 0.1
-        }
-      ],
-      "sfx": [
-        {
-          "name": "thud",
-          "at": 0.1,
-          "volume": 0.7
-        },
-        {
-          "name": "tick",
-          "at": 0.6,
-          "volume": 0.4
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.06
-      },
-      "tension": 0.7
-    },
-    {
-      "id": "rule2",
-      "background": "plaque",
-      "fx": [
-        "vignette",
-        "rule2"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.3,
-          "x": 0.5,
-          "y": 0.58,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.3,
-          "x": 0.5,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.3,
-          "x": 0.5,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.3,
-          "x": 0.5,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.3,
-          "x": 0.5,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.3,
-          "x": 0.5,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.3,
-          "x": 0.5,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.3,
-          "x": 0.5,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.58,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Ne répondez pas.",
-          "tone": "tense",
-          "at": 0.1
-        }
-      ],
-      "sfx": [
-        {
-          "name": "thud",
-          "at": 0.1,
-          "volume": 0.75
-        },
-        {
-          "name": "glitch",
-          "at": 0.2,
-          "volume": 0.4
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.06
-      },
-      "tension": 0.75
-    },
-    {
-      "id": "rule3",
-      "background": "plaque",
-      "fx": [
-        "vignette",
-        "rule3"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.6,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.4,
-          "x": 0.5,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Ne vous retournez pas.",
-          "tone": "punch",
-          "at": 0.1,
-          "accent": [
-            "retournez"
-          ]
-        }
-      ],
-      "sfx": [
-        {
-          "name": "lowhit",
-          "at": 0.1,
-          "volume": 0.8
-        },
-        {
-          "name": "stab",
-          "at": 0.12,
-          "volume": 0.6
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.06
-      },
-      "tension": 0.8
-    },
-    {
-      "id": "visage",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette",
-        "lights_off",
-        "floor_13"
-      ],
-      "duration": 1.1,
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 2.2,
-          "x": 0.3,
-          "y": 0.53,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.76,
-          "x": 0.25,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 2.2,
-          "x": 0.3,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.76,
-          "x": 0.25,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 2.2,
-          "x": 0.3,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.76,
-          "x": 0.25,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 2.2,
-          "x": 0.3,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.76,
-          "x": 0.25,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 2.2,
-          "x": 0.3,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.76,
-          "x": 0.25,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 2.2,
-          "x": 0.3,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.76,
-          "x": 0.25,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 2.2,
-          "x": 0.3,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.76,
-          "x": 0.25,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 2.2,
-          "x": 0.3,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.76,
-          "x": 0.25,
-          "y": 0.53,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [
         {
-          "character": "theo",
+          "character": "pere",
           "timeline": [
             {
               "t": 0,
-              "x": 0.3,
-              "y": 0.9,
-              "scale": 1.0,
-              "facing": 0.3,
-              "pose": "scared",
-              "face": "scared",
-              "loop": "tremble"
-            }
-          ]
-        }
-      ],
-      "lines": [],
-      "sfx": [
-        {
-          "name": "riser",
-          "at": 0.0,
-          "volume": 0.7
-        },
-        {
-          "name": "heartbeat",
-          "at": 0.05,
-          "volume": 0.8
-        },
-        {
-          "name": "breath",
-          "at": 0.3,
-          "volume": 0.6
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.07
-      },
-      "tension": 0.8
-    },
-    {
-      "id": "couloir",
-      "background": "hallway",
-      "fx": [
-        "vignette",
-        "flicker"
-      ],
-      "tint": {
-        "color": "#d04848",
-        "opacity": 0.28
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Les portes se sont ouvertes sur mon couloir. Même tapis. Même lumière.",
-          "tone": "tense",
-          "accent": [
-            "mon couloir"
-          ]
-        }
-      ],
-      "sfx": [
-        {
-          "name": "ding",
-          "at": 0.05,
-          "volume": 0.6
-        },
-        {
-          "name": "door_open",
-          "at": 0.2,
-          "volume": 0.7
-        },
-        {
-          "name": "steps",
-          "at": 1.6,
-          "volume": 0.5
-        },
-        {
-          "name": "metal",
-          "at": 2.4,
-          "volume": 0.3
-        }
-      ],
-      "ambience": {
-        "name": "amb_room",
-        "volume": 0.06
-      },
-      "tension": 0.7
-    },
-    {
-      "id": "signe",
-      "background": "hallway",
-      "fx": [
-        "vignette",
-        "flicker"
-      ],
-      "tint": {
-        "color": "#d04848",
-        "opacity": 0.3
-      },
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.1,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.41,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.2,
-          "zoom": 2.3,
-          "x": 0.5,
-          "y": 0.42,
-          "dur": 0.02
-        },
-        {
-          "t": 3.15,
-          "zoom": 2.3,
-          "x": 0.5,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.84,
-          "x": 0.45,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 2.3,
-          "x": 0.5,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.84,
-          "x": 0.45,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 2.3,
-          "x": 0.5,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.84,
-          "x": 0.45,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 2.3,
-          "x": 0.5,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.84,
-          "x": 0.45,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 2.3,
-          "x": 0.5,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.84,
-          "x": 0.45,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 2.3,
-          "x": 0.5,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.84,
-          "x": 0.45,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 2.3,
-          "x": 0.5,
-          "y": 0.42,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [
-        {
-          "character": "reflet",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.5,
-              "y": 0.66,
-              "scale": 0.55,
-              "facing": 0,
-              "pose": "wave",
-              "face": "neutral",
-              "loop": "wave"
-            },
-            {
-              "t": 2.2,
-              "face": "grin",
-              "dur": 0.3
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Au fond, quelqu’un me faisait signe… avec ma veste.",
-          "tone": "tense",
-          "accent": [
-            "signe",
-            "ma veste"
-          ]
-        }
-      ],
-      "sfx": [
-        {
-          "name": "whoosh",
-          "at": 2.15,
-          "volume": 0.4
-        },
-        {
-          "name": "stab",
-          "at": 2.25,
-          "volume": 0.65
-        },
-        {
-          "name": "boom",
-          "at": 2.25,
-          "volume": 0.45
-        }
-      ],
-      "ambience": {
-        "name": "amb_room",
-        "volume": 0.06
-      },
-      "tension": 0.85,
-      "musicHits": [
-        {
-          "at": 2.25,
-          "gain": 1.2
-        }
-      ]
-    },
-    {
-      "id": "recule",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette",
-        "floor_13",
-        "doors_open"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [
-        {
-          "character": "theo",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.55,
-              "y": 0.9,
-              "scale": 1.0,
-              "facing": 0.6,
-              "pose": "scared",
-              "face": "scared"
-            },
-            {
-              "t": 0.15,
-              "x": 0.22,
-              "facing": 0.6,
+              "x": 0.88,
+              "y": 0.8,
+              "scale": 0.7,
+              "facing": -0.7,
               "pose": "idle",
-              "dur": 1.1
+              "face": "angry"
             }
           ]
         }
       ],
       "lines": [
         {
-          "speaker": "theo",
-          "text": "J’ai reculé.",
-          "tone": "whisper",
-          "at": 0.15
-        }
-      ],
-      "sfx": [
-        {
-          "name": "whoosh",
-          "at": 0.05,
-          "volume": 0.5
-        },
-        {
-          "name": "steps",
-          "at": 0.15,
-          "volume": 0.6
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.07
-      },
-      "tension": 0.8
-    },
-    {
-      "id": "vibre",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette",
-        "floor_13"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.5,
-          "x": 0.2,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.4
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.2,
-          "x": 0.15,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.5,
-          "x": 0.2,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.2,
-          "x": 0.15,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.5,
-          "x": 0.2,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.2,
-          "x": 0.15,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.5,
-          "x": 0.2,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.2,
-          "x": 0.15,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.5,
-          "x": 0.2,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.2,
-          "x": 0.15,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.5,
-          "x": 0.2,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.2,
-          "x": 0.15,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.5,
-          "x": 0.2,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.2,
-          "x": 0.15,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.5,
-          "x": 0.2,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.2,
-          "x": 0.15,
-          "y": 0.62,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [
-        {
-          "character": "theo",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.22,
-              "y": 0.9,
-              "scale": 1.0,
-              "facing": 0.1,
-              "pose": "phone",
-              "face": "worried",
-              "hold": "phone"
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Mon téléphone a vibré. Un message… de mon propre numéro.",
+          "speaker": "lea",
+          "text": "Ce n’est pas de la sagesse…",
           "tone": "tense",
-          "accent": [
-            "propre numéro"
-          ],
-          "at": 0.7
-        }
-      ],
-      "sfx": [
-        {
-          "name": "buzz",
-          "at": 0.05,
-          "volume": 0.75
+          "at": 0.1
         },
         {
-          "name": "heartbeat",
-          "at": 1.5,
-          "volume": 0.4
-        },
-        {
-          "name": "notify",
-          "at": 2.4,
-          "volume": 0.35
+          "speaker": "lea",
+          "text": "c’est la peur de déranger.",
+          "tone": "climax",
+          "gap": 0.45
         }
       ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.07
-      },
-      "tension": 0.85
-    },
-    {
-      "id": "msg1",
-      "background": "phone_msg",
-      "fx": [
-        "vignette"
-      ],
+      "popups": [],
       "camera": [
         {
           "t": 0,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.34,
+          "zoom": 1.8,
           "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Ne te retourne pas.",
-          "tone": "whisper",
-          "at": 0.8,
-          "accent": [
-            "retourne"
-          ]
-        }
-      ],
-      "sfx": [
-        {
-          "name": "notify",
-          "at": 0.05,
-          "volume": 0.8
-        },
-        {
-          "name": "glitch",
-          "at": 0.85,
-          "volume": 0.5
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.05
-      },
-      "tension": 0.9
-    },
-    {
-      "id": "souffle",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette",
-        "lights_off",
-        "floor_13"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 2.3,
-          "x": 0.3,
-          "y": 0.54,
+          "y": 0.78,
           "dur": 0.02,
           "shake": 0.2
         },
         {
           "t": 1.05,
-          "zoom": 1.84,
-          "x": 0.25,
-          "y": 0.54,
+          "zoom": 1.44,
+          "x": 0.4,
+          "y": 0.78,
           "dur": 0.02,
           "shake": 0.0
+        },
+        {
+          "t": 1.2,
+          "zoom": 2.6,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.8,
+          "shake": 0.5
         },
         {
           "t": 2.1,
-          "zoom": 2.3,
-          "x": 0.3,
-          "y": 0.54,
+          "zoom": 2.6,
+          "x": 0.45,
+          "y": 0.7,
           "dur": 0.02,
           "shake": 0.0
         },
         {
-          "t": 3.15,
-          "zoom": 1.84,
-          "x": 0.25,
-          "y": 0.54,
-          "dur": 0.02,
-          "shake": 0.0
+          "t": 2.8,
+          "zoom": 1.4,
+          "x": 0.55,
+          "y": 0.75,
+          "dur": 0.4
         },
         {
           "t": 4.2,
-          "zoom": 2.3,
-          "x": 0.3,
-          "y": 0.54,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 5.25,
-          "zoom": 1.84,
-          "x": 0.25,
-          "y": 0.54,
+          "zoom": 1.4,
+          "x": 0.55,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 6.3,
-          "zoom": 2.3,
-          "x": 0.3,
-          "y": 0.54,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 7.35,
-          "zoom": 1.84,
-          "x": 0.25,
-          "y": 0.54,
+          "zoom": 1.4,
+          "x": 0.55,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 8.4,
-          "zoom": 2.3,
-          "x": 0.3,
-          "y": 0.54,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 9.45,
-          "zoom": 1.84,
-          "x": 0.25,
-          "y": 0.54,
+          "zoom": 1.4,
+          "x": 0.55,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 10.5,
-          "zoom": 2.3,
-          "x": 0.3,
-          "y": 0.54,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 11.55,
-          "zoom": 1.84,
-          "x": 0.25,
-          "y": 0.54,
+          "zoom": 1.4,
+          "x": 0.55,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 12.6,
-          "zoom": 2.3,
-          "x": 0.3,
-          "y": 0.54,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 13.65,
-          "zoom": 1.84,
-          "x": 0.25,
-          "y": 0.54,
+          "zoom": 1.4,
+          "x": 0.55,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 14.7,
-          "zoom": 2.3,
-          "x": 0.3,
-          "y": 0.54,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 15.75,
-          "zoom": 1.84,
-          "x": 0.25,
-          "y": 0.54,
+          "zoom": 1.4,
+          "x": 0.55,
+          "y": 0.75,
           "dur": 0.02,
           "shake": 0.0
-        }
-      ],
-      "characters": [
-        {
-          "character": "theo",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.3,
-              "y": 0.9,
-              "scale": 1.0,
-              "facing": 0,
-              "pose": "freeze",
-              "face": "shocked",
-              "loop": "tremble"
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Une respiration, contre ma nuque.",
-          "tone": "whisper",
-          "at": 0.6
         }
       ],
       "sfx": [
         {
-          "name": "heartbeat",
-          "at": 0.1,
-          "volume": 0.85
-        },
-        {
-          "name": "breath",
-          "at": 0.4,
-          "volume": 0.9
-        },
-        {
-          "name": "creak",
-          "at": 1.2,
-          "volume": 0.4
-        },
-        {
-          "name": "metal",
-          "at": 1.8,
-          "volume": 0.35
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.05
-      },
-      "tension": 0.9
-    },
-    {
-      "id": "passager",
-      "background": "elevator_panel",
-      "fx": [
-        "floor_13",
-        "passenger",
-        "vignette"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.35,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.35,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Sur l’écran : passager supplémentaire détecté.",
-          "tone": "tense",
-          "accent": [
-            "supplémentaire"
-          ]
-        }
-      ],
-      "sfx": [
-        {
-          "name": "glitch",
+          "name": "lowhit",
           "at": 0.05,
-          "volume": 0.6
-        },
-        {
-          "name": "ding",
-          "at": 0.1,
-          "volume": 0.65
-        },
-        {
-          "name": "impact",
-          "at": 0.12,
-          "volume": 0.55
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.05
-      },
-      "tension": 0.9
-    },
-    {
-      "id": "reflet_a",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette",
-        "lights_off",
-        "floor_13"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 1.8,
-          "zoom": 1.35,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.35,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.35,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.35,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.35,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.35,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.35,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.35,
-          "x": 0.5,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.65,
-          "x": 0.45,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [
-        {
-          "character": "theo",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.34,
-              "y": 0.92,
-              "scale": 1.0,
-              "facing": 0,
-              "pose": "scared",
-              "face": "scared",
-              "loop": "tremble"
-            }
-          ]
-        },
-        {
-          "character": "reflet",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.64,
-              "y": 0.88,
-              "scale": 0.9,
-              "facing": 0,
-              "pose": "idle",
-              "face": "neutral"
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Les portes se sont refermées. Dans le métal poli, derrière moi, j’ai vu mon visage.",
-          "tone": "climax",
-          "accent": [
-            "mon visage"
-          ]
-        }
-      ],
-      "sfx": [
-        {
-          "name": "door_close",
-          "at": 0.1,
-          "volume": 0.9
-        },
-        {
-          "name": "whoosh",
-          "at": 1.7,
           "volume": 0.6
         },
         {
           "name": "riser",
           "at": 1.3,
-          "volume": 0.75
+          "volume": 0.45
         },
         {
           "name": "heartbeat",
-          "at": 0.4,
+          "at": 2.6,
           "volume": 0.5
         }
       ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.05
-      },
-      "tension": 0.95
-    },
-    {
-      "id": "reflet_b",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette",
-        "lights_off",
-        "floor_13"
-      ],
-      "duration": 3.2,
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 2.5,
-          "x": 0.64,
-          "y": 0.56,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 2.0,
-          "x": 0.59,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 2.5,
-          "x": 0.64,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 2.0,
-          "x": 0.59,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 2.5,
-          "x": 0.64,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 2.0,
-          "x": 0.59,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 2.5,
-          "x": 0.64,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 2.0,
-          "x": 0.59,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 2.5,
-          "x": 0.64,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 2.0,
-          "x": 0.59,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 2.5,
-          "x": 0.64,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 2.0,
-          "x": 0.59,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 2.5,
-          "x": 0.64,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 2.0,
-          "x": 0.59,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 2.5,
-          "x": 0.64,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 2.0,
-          "x": 0.59,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [
-        {
-          "character": "theo",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.34,
-              "y": 0.92,
-              "scale": 1.0,
-              "facing": 0,
-              "pose": "scared",
-              "face": "scared"
-            }
-          ]
-        },
-        {
-          "character": "reflet",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.64,
-              "y": 0.88,
-              "scale": 0.9,
-              "facing": 0,
-              "pose": "idle",
-              "face": "neutral"
-            },
-            {
-              "t": 0.9,
-              "face": "grin",
-              "dur": 0.25
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Il souriait.",
-          "tone": "climax",
-          "at": 1.45,
-          "accent": [
-            "souriait"
-          ]
-        }
-      ],
-      "sfx": [
-        {
-          "name": "stab",
-          "at": 1.0,
-          "volume": 0.8
-        },
-        {
-          "name": "boom",
-          "at": 1.0,
-          "volume": 0.6
-        },
-        {
-          "name": "glitch",
-          "at": 1.0,
-          "volume": 0.4
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.05
-      },
-      "tension": 0.95,
-      "musicHits": [
-        {
-          "at": 1.0,
-          "gain": 1.1
-        }
-      ]
-    },
-    {
-      "id": "yeux",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.1,
-          "x": 0.4,
-          "y": 0.5,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.41,
-          "x": 0.35,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.1,
-          "x": 0.4,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.41,
-          "x": 0.35,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.1,
-          "x": 0.4,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.41,
-          "x": 0.35,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.1,
-          "x": 0.4,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.41,
-          "x": 0.35,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.1,
-          "x": 0.4,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.41,
-          "x": 0.35,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.1,
-          "x": 0.4,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.41,
-          "x": 0.35,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.1,
-          "x": 0.4,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.41,
-          "x": 0.35,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.1,
-          "x": 0.4,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.41,
-          "x": 0.35,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [
-        {
-          "character": "theo",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.3,
-              "y": 0.9,
-              "scale": 1.0,
-              "facing": 0,
-              "pose": "idle",
-              "face": "sleep"
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "J’ai fermé les yeux.",
-          "tone": "whisper"
-        }
-      ],
-      "sfx": [
-        {
-          "name": "breath",
-          "at": 0.1,
-          "volume": 0.5
-        },
-        {
-          "name": "whoosh",
-          "at": 0.6,
-          "volume": 0.5
-        }
-      ],
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.04
-      },
-      "tension": 0.6
-    },
-    {
-      "id": "sixieme",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette",
-        "doors_open"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.0,
-          "x": 0.5,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.28,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [
-        {
-          "character": "theo_sans",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.3,
-              "y": 0.9,
-              "scale": 1.0,
-              "facing": 0.3,
-              "pose": "idle",
-              "face": "neutral"
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Sixième étage. Tout était normal.",
-          "tone": "calm",
-          "accent": [
-            "normal"
-          ]
-        }
-      ],
-      "sfx": [
-        {
-          "name": "ding",
-          "at": 0.05,
-          "volume": 0.6
-        },
-        {
-          "name": "door_open",
-          "at": 0.15,
-          "volume": 0.5
-        }
-      ],
+      "tension": 0.9,
       "ambience": {
         "name": "amb_room",
         "volume": 0.05
       },
-      "tension": 0.3
-    },
-    {
-      "id": "veste",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette",
-        "doors_open"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.0,
-          "x": 0.4,
-          "y": 0.55,
-          "dur": 0.02
-        },
-        {
-          "t": 0.7,
-          "zoom": 1.9,
-          "x": 0.3,
-          "y": 0.6,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.52,
-          "x": 0.25,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.9,
-          "x": 0.3,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.52,
-          "x": 0.25,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.9,
-          "x": 0.3,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.52,
-          "x": 0.25,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.9,
-          "x": 0.3,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.52,
-          "x": 0.25,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.9,
-          "x": 0.3,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.52,
-          "x": 0.25,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.9,
-          "x": 0.3,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.52,
-          "x": 0.25,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.9,
-          "x": 0.3,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.52,
-          "x": 0.25,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.9,
-          "x": 0.3,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.52,
-          "x": 0.25,
-          "y": 0.6,
-          "dur": 0.02,
-          "shake": 0.0
-        }
-      ],
-      "characters": [
-        {
-          "character": "theo_sans",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.3,
-              "y": 0.9,
-              "scale": 1.0,
-              "facing": 0,
-              "pose": "surprised",
-              "face": "shocked"
-            }
-          ]
-        }
-      ],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Sauf une chose : je ne portais plus ma veste.",
-          "tone": "punch",
-          "gap": 0.4,
-          "accent": [
-            "plus ma veste"
-          ]
-        }
-      ],
-      "sfx": [
-        {
-          "name": "stab",
-          "at": 0.0,
-          "volume": 0.6
-        },
-        {
-          "name": "lowhit",
-          "at": 0.0,
-          "volume": 0.6
-        },
-        {
-          "name": "whoosh",
-          "at": 0.7,
-          "volume": 0.35
-        },
-        {
-          "name": "glitch",
-          "at": 0.02,
-          "volume": 0.3
-        }
-      ],
-      "ambience": {
-        "name": "amb_room",
-        "volume": 0.05
-      },
-      "tension": 0.6,
       "musicHits": [
         {
-          "at": 0.1,
+          "at": 2.6,
           "gain": 0.9
         }
       ]
     },
     {
-      "id": "merci",
-      "background": "phone_msg",
+      "id": "intrigue2",
+      "background": "living_room",
       "fx": [
-        "vignette",
-        "msg_thanks"
+        "tv"
       ],
+      "characters": [
+        {
+          "character": "pere",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.7,
+              "y": 0.92,
+              "scale": 1.0,
+              "facing": -0.3,
+              "pose": "hips",
+              "face": "angry"
+            }
+          ]
+        },
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.2,
+              "y": 0.93,
+              "scale": 0.9,
+              "facing": 0.7,
+              "pose": "idle",
+              "face": "scared"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Elle l’a apprise… en regardant son père.",
+          "tone": "tense",
+          "accent": [
+            "père"
+          ]
+        }
+      ],
+      "popups": [],
       "camera": [
         {
           "t": 0,
-          "zoom": 1.05,
+          "zoom": 1.0,
           "x": 0.5,
-          "y": 0.5,
+          "y": 0.7,
           "dur": 0.02
         },
         {
-          "t": 1.05,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
-          "dur": 0.02,
-          "shake": 0.0
+          "t": 0.5,
+          "zoom": 1.7,
+          "x": 0.62,
+          "y": 0.55,
+          "dur": 0.8,
+          "shake": 0.3
         },
         {
           "t": 2.1,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
+          "zoom": 1.36,
+          "x": 0.57,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 3.15,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
+          "zoom": 1.7,
+          "x": 0.62,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 4.2,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
+          "zoom": 1.36,
+          "x": 0.57,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 5.25,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
+          "zoom": 1.7,
+          "x": 0.62,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 6.3,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
+          "zoom": 1.36,
+          "x": 0.57,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 7.35,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
+          "zoom": 1.7,
+          "x": 0.62,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 8.4,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
+          "zoom": 1.36,
+          "x": 0.57,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 9.45,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
+          "zoom": 1.7,
+          "x": 0.62,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 10.5,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
+          "zoom": 1.36,
+          "x": 0.57,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 11.55,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
+          "zoom": 1.7,
+          "x": 0.62,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 12.6,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
+          "zoom": 1.36,
+          "x": 0.57,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 13.65,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
+          "zoom": 1.7,
+          "x": 0.62,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 14.7,
-          "zoom": 1.05,
-          "x": 0.5,
-          "y": 0.5,
+          "zoom": 1.36,
+          "x": 0.57,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 15.75,
-          "zoom": 1.34,
-          "x": 0.45,
-          "y": 0.5,
+          "zoom": 1.7,
+          "x": 0.62,
+          "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
-        }
-      ],
-      "characters": [],
-      "lines": [
-        {
-          "speaker": "theo",
-          "text": "Et mon téléphone a vibré : merci d’avoir pris ma place.",
-          "tone": "tense",
-          "accent": [
-            "ma place"
-          ],
-          "at": 0.6
         }
       ],
       "sfx": [
         {
-          "name": "buzz",
-          "at": 0.05,
-          "volume": 0.7
-        },
-        {
-          "name": "notify",
-          "at": 1.0,
-          "volume": 0.45
-        },
-        {
           "name": "heartbeat",
-          "at": 2.0,
-          "volume": 0.45
+          "at": 0.1,
+          "volume": 0.5
+        },
+        {
+          "name": "lowhit",
+          "at": 1.6,
+          "volume": 0.5
         }
       ],
+      "tension": 0.7,
       "ambience": {
         "name": "amb_room",
         "volume": 0.05
-      },
-      "tension": 0.85
+      }
     },
     {
-      "id": "final1",
-      "background": "elevator_cab",
+      "id": "psy",
+      "background": "living_room",
       "fx": [
-        "vignette",
-        "floor_13",
-        "doors_open"
-      ],
-      "camera": [
-        {
-          "t": 0,
-          "zoom": 1.15,
-          "x": 0.4,
-          "y": 0.55,
-          "dur": 0.02
-        },
-        {
-          "t": 1.05,
-          "zoom": 1.47,
-          "x": 0.35,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 2.1,
-          "zoom": 1.15,
-          "x": 0.4,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.47,
-          "x": 0.35,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 4.2,
-          "zoom": 1.15,
-          "x": 0.4,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 5.25,
-          "zoom": 1.47,
-          "x": 0.35,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 6.3,
-          "zoom": 1.15,
-          "x": 0.4,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 7.35,
-          "zoom": 1.47,
-          "x": 0.35,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 8.4,
-          "zoom": 1.15,
-          "x": 0.4,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 9.45,
-          "zoom": 1.47,
-          "x": 0.35,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 10.5,
-          "zoom": 1.15,
-          "x": 0.4,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 11.55,
-          "zoom": 1.47,
-          "x": 0.35,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 12.6,
-          "zoom": 1.15,
-          "x": 0.4,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 13.65,
-          "zoom": 1.47,
-          "x": 0.35,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 14.7,
-          "zoom": 1.15,
-          "x": 0.4,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        },
-        {
-          "t": 15.75,
-          "zoom": 1.47,
-          "x": 0.35,
-          "y": 0.55,
-          "dur": 0.02,
-          "shake": 0.0
-        }
+        "day"
       ],
       "characters": [
         {
-          "character": "theo_sans",
+          "character": "pere",
           "timeline": [
             {
               "t": 0,
               "x": 0.3,
-              "y": 0.9,
+              "y": 0.93,
               "scale": 1.0,
-              "facing": 0.1,
+              "facing": 0.5,
+              "pose": "idle",
+              "face": "neutral"
+            }
+          ]
+        },
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.7,
+              "y": 0.93,
+              "scale": 0.95,
+              "facing": -0.4,
               "pose": "idle",
               "face": "worried"
             }
@@ -4728,57 +803,1511 @@
       ],
       "lines": [
         {
-          "speaker": "theo",
-          "text": "Derrière moi, l’ascenseur s’est rouvert.",
+          "speaker": "lea",
+          "text": "C’est l’apprentissage par observation. Et un père laisse quatre traces.",
           "tone": "tense"
         }
       ],
-      "sfx": [
+      "popups": [
         {
-          "name": "ding",
-          "at": 0.05,
-          "volume": 0.6
-        },
-        {
-          "name": "door_open",
+          "text": "APPRENTISSAGE PAR OBSERVATION",
           "at": 0.2,
-          "volume": 0.8
+          "dur": 2.2,
+          "y": 0.17,
+          "color": "#fff6c8",
+          "size": 64,
+          "style": "slam",
+          "rot": -3
         },
         {
-          "name": "metal",
-          "at": 0.9,
-          "volume": 0.5
-        },
-        {
-          "name": "whoosh",
-          "at": 1.6,
-          "volume": 0.5
+          "text": "4 TRACES",
+          "at": 2.6,
+          "dur": 1.9,
+          "y": 0.15,
+          "color": "#ffd34a",
+          "size": 150,
+          "style": "slam",
+          "rot": -4
         }
-      ],
-      "ambience": {
-        "name": "amb_room",
-        "volume": 0.06
-      },
-      "tension": 0.9
-    },
-    {
-      "id": "final2",
-      "background": "elevator_cab",
-      "fx": [
-        "vignette",
-        "floor_13"
       ],
       "camera": [
         {
           "t": 0,
-          "zoom": 1.15,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.3,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 1.2
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.5
+        },
+        {
+          "name": "pop",
+          "at": 0.25,
+          "volume": 0.5
+        },
+        {
+          "name": "riser",
+          "at": 1.8,
+          "volume": 0.5
+        },
+        {
+          "name": "impact",
+          "at": 2.6,
+          "volume": 0.6
+        }
+      ],
+      "tension": 0.65,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "un",
+      "background": "living_room",
+      "fx": [
+        "dinner",
+        "vignette"
+      ],
+      "characters": [
+        {
+          "character": "pere",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.93,
+              "scale": 1.0,
+              "facing": 0.6,
+              "pose": "hips",
+              "face": "angry"
+            }
+          ]
+        },
+        {
+          "character": "mere",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.72,
+              "y": 0.91,
+              "scale": 0.95,
+              "facing": -0.5,
+              "pose": "sad",
+              "face": "sad"
+            }
+          ]
+        },
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.9,
+              "y": 0.95,
+              "scale": 0.6,
+              "facing": -0.7,
+              "pose": "idle",
+              "face": "scared"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Un. La façon dont il traite sa mère.",
+          "tone": "punch"
+        }
+      ],
+      "popups": [
+        {
+          "text": "1",
+          "at": 0.2,
+          "dur": 1.8,
+          "y": 0.14,
+          "color": "#ffd34a",
+          "size": 320,
+          "style": "slam",
+          "rot": -5
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 0.8,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 1.2,
+          "shake": 0.3
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.55
+        },
+        {
+          "name": "thud",
+          "at": 0.15,
+          "volume": 0.6
+        },
+        {
+          "name": "lowhit",
+          "at": 0.2,
+          "volume": 0.5
+        }
+      ],
+      "tension": 0.6,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "un_b",
+      "background": "living_room",
+      "fx": [
+        "dinner",
+        "vignette"
+      ],
+      "characters": [
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.5,
+              "y": 0.95,
+              "scale": 1.7,
+              "facing": 0.1,
+              "pose": "idle",
+              "face": "worried",
+              "loop": "sway"
+            }
+          ]
+        },
+        {
+          "character": "pere",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.15,
+              "y": 0.8,
+              "scale": 0.55,
+              "facing": 0.7,
+              "pose": "hips",
+              "face": "angry"
+            }
+          ]
+        },
+        {
+          "character": "mere",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.85,
+              "y": 0.8,
+              "scale": 0.55,
+              "facing": -0.7,
+              "pose": "sad",
+              "face": "sad"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "L’amour, un enfant ne l’apprend pas avec des leçons. Il l’apprend en regardant.",
+          "tone": "tense"
+        }
+      ],
+      "popups": [],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.8,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.44,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.8,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.5,
+          "zoom": 2.4,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 1.6,
+          "shake": 0.2
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.92,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 2.4,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.92,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 2.4,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.92,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 2.4,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.92,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 2.4,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.92,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 2.4,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.92,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 2.4,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0.2,
+          "volume": 0.5
+        },
+        {
+          "name": "breath",
+          "at": 2.2,
+          "volume": 0.35
+        }
+      ],
+      "tension": 0.7,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "un_c",
+      "background": "hallway",
+      "fx": [
+        "vignette"
+      ],
+      "characters": [
+        {
+          "character": "pere",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.92,
+              "scale": 1.1,
+              "facing": 0.7,
+              "pose": "hips",
+              "face": "angry"
+            },
+            {
+              "t": 2.4,
+              "x": 0.05,
+              "dur": 0.6
+            }
+          ]
+        },
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.72,
+              "y": 0.94,
+              "scale": 0.95,
+              "facing": -0.4,
+              "pose": "freeze",
+              "face": "scared"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Chaque soupir, chaque porte qui claque… il enregistre tout. Et il le cherchera.",
+          "tone": "tense",
+          "accent": [
+            "claque",
+            "glacé"
+          ]
+        }
+      ],
+      "popups": [],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.4,
+          "y": 0.6,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.35,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 1.6,
+          "zoom": 1.4,
+          "x": 0.6,
+          "y": 0.7,
+          "dur": 0.9,
+          "shake": 0.4
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.4,
+          "x": 0.6,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.4,
+          "zoom": 1.2,
+          "x": 0.65,
+          "y": 0.7,
+          "dur": 0.3,
+          "shake": 0.3
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.54,
+          "x": 0.6,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.2,
+          "x": 0.65,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.54,
+          "x": 0.6,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.2,
+          "x": 0.65,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.54,
+          "x": 0.6,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.2,
+          "x": 0.65,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.54,
+          "x": 0.6,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.2,
+          "x": 0.65,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.54,
+          "x": 0.6,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.2,
+          "x": 0.65,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.54,
+          "x": 0.6,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.2,
+          "x": 0.65,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "at": 0.1,
+          "volume": 0.5
+        },
+        {
+          "name": "door_close",
+          "at": 2.9,
+          "volume": 0.8
+        },
+        {
+          "name": "boom",
+          "at": 2.95,
+          "volume": 0.55
+        },
+        {
+          "name": "glitch",
+          "at": 3.0,
+          "volume": 0.3
+        }
+      ],
+      "tension": 0.8,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      },
+      "musicHits": [
+        {
+          "at": 2.95,
+          "gain": 1.0
+        }
+      ]
+    },
+    {
+      "id": "deux",
+      "background": "living_room",
+      "fx": [
+        "day",
+        "gifts"
+      ],
+      "characters": [
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.5,
+              "y": 0.93,
+              "scale": 0.9,
+              "facing": 0.0,
+              "pose": "idle",
+              "face": "neutral"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Deux. La sécurité. Pas des cadeaux.",
+          "tone": "punch"
+        }
+      ],
+      "popups": [
+        {
+          "text": "2",
+          "at": 0.2,
+          "dur": 1.8,
+          "y": 0.14,
+          "color": "#ffd34a",
+          "size": 320,
+          "style": "slam",
+          "rot": -5
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 0.8,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.8,
+          "dur": 1.3
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.8,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.55
+        },
+        {
+          "name": "impact",
+          "at": 0.2,
+          "volume": 0.6
+        },
+        {
+          "name": "paper",
+          "at": 1.6,
+          "volume": 0.4
+        }
+      ],
+      "tension": 0.45,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "deux_b",
+      "background": "hallway",
+      "fx": [
+        "vignette"
+      ],
+      "characters": [
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.45,
+              "y": 0.94,
+              "scale": 1.1,
+              "facing": 0.2,
+              "pose": "crouch",
+              "face": "sad"
+            },
+            {
+              "t": 1.5,
+              "face": "worried",
+              "dur": 0.4
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Le droit de ne jamais se sentir comme un poids.",
+          "tone": "tense",
+          "accent": [
+            "poids"
+          ]
+        }
+      ],
+      "popups": [],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02
+        },
+        {
+          "t": 0.8,
+          "zoom": 1.9,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 1.4,
+          "shake": 0.2
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.52,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.9,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.52,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.9,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.52,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.9,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.52,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.9,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.52,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.9,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.52,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.9,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.52,
+          "x": 0.4,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.9,
+          "x": 0.45,
+          "y": 0.82,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "thud",
+          "at": 0.1,
+          "volume": 0.5
+        },
+        {
+          "name": "heartbeat",
+          "at": 1.0,
+          "volume": 0.5
+        },
+        {
+          "name": "lowhit",
+          "at": 2.2,
+          "volume": 0.5
+        }
+      ],
+      "tension": 0.7,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "deux_c",
+      "background": "living_room",
+      "fx": [
+        "day",
+        "glow_warm"
+      ],
+      "characters": [
+        {
+          "character": "pere",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.93,
+              "scale": 1.1,
+              "facing": 0.5,
+              "pose": "crouch",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.78,
+              "y": 0.94,
+              "scale": 0.95,
+              "facing": -0.6,
+              "pose": "run",
+              "face": "happy"
+            },
+            {
+              "t": 1.0,
+              "x": 0.42,
+              "dur": 0.9
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "De ne pas culpabiliser d’avoir besoin de lui.",
+          "tone": "calm"
+        }
+      ],
+      "popups": [],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02
+        },
+        {
+          "t": 0.8,
+          "zoom": 1.5,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 1.6
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.2,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.5,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.2,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.5,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.2,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.5,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.2,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.5,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.2,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.5,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.2,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.5,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.2,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.5,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "steps",
+          "at": 0.9,
+          "volume": 0.4
+        },
+        {
+          "name": "pop",
+          "at": 1.9,
+          "volume": 0.4
+        }
+      ],
+      "tension": 0.35,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "sci",
+      "background": "living_room",
+      "fx": [
+        "day",
+        "glow_warm"
+      ],
+      "characters": [
+        {
+          "character": "pere",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.93,
+              "scale": 1.05,
+              "facing": 0.6,
+              "pose": "idle",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.68,
+              "y": 0.94,
+              "scale": 0.9,
+              "facing": -0.3,
+              "pose": "cheer",
+              "face": "laugh",
+              "loop": "bounce"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "En deux mille huit, une revue de vingt-quatre travaux, dirigée par Anna Sarkadi, l’a montré : avec un père, ou une figure paternelle, présent, les enfants vont en moyenne mieux.",
+          "tone": "calm",
+          "accent": [
+            "présent",
+            "mieux"
+          ]
+        }
+      ],
+      "popups": [
+        {
+          "text": "2008 · 24 ÉTUDES",
+          "at": 0.3,
+          "dur": 2.4,
+          "y": 0.12,
+          "color": "#fff6c8",
+          "size": 84,
+          "style": "slam",
+          "rot": -3
+        },
+        {
+          "text": "ÊTRE LÀ",
+          "at": 5.2,
+          "dur": 1.8,
+          "y": 0.14,
+          "color": "#ffd34a",
+          "size": 150,
+          "style": "slam",
+          "rot": -3
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
           "x": 0.5,
           "y": 0.55,
           "dur": 0.02
         },
         {
           "t": 1.05,
-          "zoom": 1.47,
+          "zoom": 1.28,
           "x": 0.45,
           "y": 0.55,
           "dur": 0.02,
@@ -4786,199 +2315,2079 @@
         },
         {
           "t": 2.1,
-          "zoom": 1.15,
+          "zoom": 1.0,
           "x": 0.5,
           "y": 0.55,
           "dur": 0.02,
           "shake": 0.0
         },
         {
-          "t": 2.3,
-          "zoom": 2.1,
-          "x": 0.64,
-          "y": 0.56,
-          "dur": 0.02
-        },
-        {
-          "t": 3.15,
-          "zoom": 1.68,
-          "x": 0.59,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
+          "t": 2.5,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 2.0
         },
         {
           "t": 4.2,
-          "zoom": 2.1,
-          "x": 0.64,
-          "y": 0.56,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.62,
           "dur": 0.02,
           "shake": 0.0
         },
         {
-          "t": 5.25,
-          "zoom": 1.68,
-          "x": 0.59,
-          "y": 0.56,
-          "dur": 0.02,
-          "shake": 0.0
+          "t": 5.0,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 1.0
         },
         {
           "t": 6.3,
-          "zoom": 2.1,
-          "x": 0.64,
-          "y": 0.56,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.7,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 7.35,
-          "zoom": 1.68,
-          "x": 0.59,
-          "y": 0.56,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.7,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 8.4,
-          "zoom": 2.1,
-          "x": 0.64,
-          "y": 0.56,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.7,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 9.45,
-          "zoom": 1.68,
-          "x": 0.59,
-          "y": 0.56,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.7,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 10.5,
-          "zoom": 2.1,
-          "x": 0.64,
-          "y": 0.56,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.7,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 11.55,
-          "zoom": 1.68,
-          "x": 0.59,
-          "y": 0.56,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.7,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 12.6,
-          "zoom": 2.1,
-          "x": 0.64,
-          "y": 0.56,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.7,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 13.65,
-          "zoom": 1.68,
-          "x": 0.59,
-          "y": 0.56,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.7,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 14.7,
-          "zoom": 2.1,
-          "x": 0.64,
-          "y": 0.56,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.7,
           "dur": 0.02,
           "shake": 0.0
         },
         {
           "t": 15.75,
-          "zoom": 1.68,
-          "x": 0.59,
-          "y": 0.56,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.7,
           "dur": 0.02,
           "shake": 0.0
         }
       ],
-      "characters": [
+      "sfx": [
         {
-          "character": "theo_sans",
-          "timeline": [
-            {
-              "t": 0,
-              "x": 0.3,
-              "y": 0.9,
-              "scale": 1.0,
-              "facing": 0.3,
-              "pose": "freeze",
-              "face": "shocked"
-            }
-          ]
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.45
         },
         {
-          "character": "reflet",
+          "name": "pop",
+          "at": 0.3,
+          "volume": 0.45
+        },
+        {
+          "name": "impact",
+          "at": 5.2,
+          "volume": 0.5
+        }
+      ],
+      "tension": 0.4,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "trois",
+      "background": "drawing",
+      "fx": [
+        "star"
+      ],
+      "characters": [
+        {
+          "character": "lea",
           "timeline": [
             {
               "t": 0,
-              "x": 0.64,
-              "y": 0.88,
-              "scale": 0.9,
-              "facing": 0,
-              "pose": "wave",
-              "face": "grin",
-              "loop": "wave"
+              "x": 0.5,
+              "y": 0.95,
+              "scale": 1.1,
+              "facing": 0.0,
+              "pose": "hold",
+              "face": "happy"
             }
           ]
         }
       ],
       "lines": [
         {
-          "speaker": "theo",
-          "text": "Et mon reflet… m’a fait signe.",
-          "tone": "climax",
-          "at": 1.0,
+          "speaker": "lea",
+          "text": "Trois. Plus de félicitations que de reproches.",
+          "tone": "punch"
+        }
+      ],
+      "popups": [
+        {
+          "text": "3",
+          "at": 0.2,
+          "dur": 1.8,
+          "y": 0.1,
+          "color": "#e04b5a",
+          "size": 300,
+          "style": "slam",
+          "rot": -5
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 0.8,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 1.4
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.55
+        },
+        {
+          "name": "impact",
+          "at": 0.2,
+          "volume": 0.55
+        },
+        {
+          "name": "ding",
+          "at": 1.2,
+          "volume": 0.4
+        }
+      ],
+      "tension": 0.45,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "trois_b",
+      "background": "bedroom_wide",
+      "fx": [
+        "vignette"
+      ],
+      "characters": [
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.45,
+              "y": 0.88,
+              "scale": 1.0,
+              "facing": 0.0,
+              "pose": "sit_up",
+              "face": "worried"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Un jour, sa voix deviendra la petite voix dans sa tête.",
+          "tone": "tense"
+        }
+      ],
+      "popups": [
+        {
+          "text": "LA PETITE VOIX",
+          "at": 1.8,
+          "dur": 2.0,
+          "y": 0.22,
+          "color": "#cfe0ff",
+          "size": 90,
+          "style": "slam",
+          "rot": -2
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02
+        },
+        {
+          "t": 0.9,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 2.4
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.28,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.28,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.28,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.28,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.28,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.28,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.28,
+          "x": 0.4,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.6,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "breath",
+          "at": 0.2,
+          "volume": 0.35
+        },
+        {
+          "name": "riser",
+          "at": 1.4,
+          "volume": 0.5
+        },
+        {
+          "name": "heartbeat",
+          "at": 2.6,
+          "volume": 0.45
+        }
+      ],
+      "tension": 0.7,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "trois_c",
+      "background": "drawing",
+      "fx": [
+        "star"
+      ],
+      "characters": [
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.5,
+              "y": 0.95,
+              "scale": 1.1,
+              "facing": 0.0,
+              "pose": "hold",
+              "face": "worried"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Cette voix dira quoi ? « Bravo »…",
+          "tone": "tense",
           "accent": [
-            "signe"
-          ],
-          "gap": 0.0
+            "Bravo"
+          ]
+        }
+      ],
+      "popups": [
+        {
+          "text": "BRAVO",
+          "at": 2.0,
+          "dur": 1.5,
+          "y": 0.12,
+          "color": "#ffd34a",
+          "size": 190,
+          "style": "slam",
+          "rot": -4
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 1.6,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 1.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "riser",
+          "at": 0.1,
+          "volume": 0.5
+        },
+        {
+          "name": "ding",
+          "at": 2.0,
+          "volume": 0.5
+        },
+        {
+          "name": "impact",
+          "at": 2.0,
+          "volume": 0.4
+        }
+      ],
+      "tension": 0.7,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "trois_d",
+      "background": "drawing",
+      "fx": [
+        "cross"
+      ],
+      "characters": [
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.5,
+              "y": 0.95,
+              "scale": 1.1,
+              "facing": 0.0,
+              "pose": "sad",
+              "face": "sad"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "…ou « Tu n’y arriveras jamais » ?",
+          "tone": "climax",
+          "at": 0.5,
+          "accent": [
+            "jamais"
+          ]
+        }
+      ],
+      "popups": [
+        {
+          "text": "TU N’Y ARRIVERAS JAMAIS",
+          "at": 1.4,
+          "dur": 2.4,
+          "y": 0.1,
+          "color": "#ff6b6b",
+          "size": 56,
+          "style": "slam",
+          "rot": -3
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.5
+        },
+        {
+          "t": 1.0,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 1.8,
+          "shake": 0.3
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "boom",
+          "at": 0.0,
+          "volume": 0.7
+        },
+        {
+          "name": "lowhit",
+          "at": 0.05,
+          "volume": 0.6
+        },
+        {
+          "name": "glitch",
+          "at": 1.4,
+          "volume": 0.35
+        },
+        {
+          "name": "heartbeat",
+          "at": 2.2,
+          "volume": 0.5
+        }
+      ],
+      "tension": 0.9,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      },
+      "tint": {
+        "color": "#101018",
+        "opacity": 0.35
+      },
+      "musicHits": [
+        {
+          "at": 0.05,
+          "gain": 1.0
+        }
+      ]
+    },
+    {
+      "id": "quatre",
+      "background": "calendar",
+      "fx": [
+        "hours"
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Quatre. Du temps. Pas un cadeau de plus : un mercredi après-midi.",
+          "tone": "punch",
+          "accent": [
+            "mercredi"
+          ]
+        }
+      ],
+      "popups": [
+        {
+          "text": "4",
+          "at": 0.2,
+          "dur": 1.6,
+          "y": 0.1,
+          "color": "#d8503f",
+          "size": 300,
+          "style": "slam",
+          "rot": -5
+        }
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.5
+        },
+        {
+          "t": 0.8,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 2.5
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.55
+        },
+        {
+          "name": "impact",
+          "at": 0.2,
+          "volume": 0.55
+        },
+        {
+          "name": "tick",
+          "at": 0.7,
+          "volume": 0.5
+        },
+        {
+          "name": "tick",
+          "at": 1.3,
+          "volume": 0.5
+        },
+        {
+          "name": "paper",
+          "at": 2.6,
+          "volume": 0.4
+        }
+      ],
+      "tension": 0.4,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "quatre_c",
+      "background": "living_room",
+      "fx": [
+        "day",
+        "castle",
+        "glow_warm"
+      ],
+      "characters": [
+        {
+          "character": "pere",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.93,
+              "scale": 1.1,
+              "facing": 0.6,
+              "pose": "crouch",
+              "face": "laugh",
+              "loop": "bounce"
+            }
+          ]
+        },
+        {
+          "character": "lea",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.62,
+              "y": 0.94,
+              "scale": 0.95,
+              "facing": -0.5,
+              "pose": "cheer",
+              "face": "laugh",
+              "loop": "bounce"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Un enfant compte l’amour en heures, pas en euros.",
+          "tone": "tense",
+          "accent": [
+            "euros",
+            "heures"
+          ]
+        }
+      ],
+      "popups": [],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 1.2,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 1.8
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.0,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.65,
+          "dur": 1.2
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.65,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.65,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.65,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.65,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.65,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.65,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.65,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.65,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.65,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.65,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.65,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.4
+        },
+        {
+          "name": "pop",
+          "at": 1.0,
+          "volume": 0.4
+        }
+      ],
+      "tension": 0.3,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "final1",
+      "background": "hallway",
+      "fx": [
+        "vignette"
+      ],
+      "characters": [
+        {
+          "character": "lea_a",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.5,
+              "y": 0.92,
+              "scale": 1.0,
+              "facing": 0.0,
+              "pose": "sad",
+              "face": "sad"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Si ça n’a pas été ton histoire, tout n’est pas perdu.",
+          "tone": "calm"
+        }
+      ],
+      "popups": [],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02
+        },
+        {
+          "t": 0.8,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 2.5
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.2,
+          "x": 0.45,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.5,
+          "x": 0.5,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.45
+        },
+        {
+          "name": "breath",
+          "at": 1.0,
+          "volume": 0.35
+        }
+      ],
+      "tension": 0.45,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "final2",
+      "background": "hallway",
+      "fx": [
+        "glow_warm"
+      ],
+      "characters": [
+        {
+          "character": "lea_a",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.5,
+              "y": 0.92,
+              "scale": 1.0,
+              "facing": 0.0,
+              "pose": "idle",
+              "face": "determined"
+            },
+            {
+              "t": 3.0,
+              "pose": "cheer",
+              "face": "happy",
+              "dur": 0.5
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Tu peux offrir ce que tu n’as pas reçu.",
+          "tone": "tense",
+          "accent": [
+            "offre"
+          ]
+        }
+      ],
+      "popups": [],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02
+        },
+        {
+          "t": 0.5,
+          "zoom": 1.6,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 3.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.6,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.6,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.6,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.6,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.6,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.6,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.6,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "riser",
+          "at": 0.3,
+          "volume": 0.55
+        },
+        {
+          "name": "ding",
+          "at": 3.3,
+          "volume": 0.5
+        }
+      ],
+      "tension": 0.7,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "final3",
+      "background": "living_room",
+      "fx": [
+        "day",
+        "glow_warm",
+        "gifts"
+      ],
+      "characters": [
+        {
+          "character": "lea_a",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.25,
+              "y": 0.93,
+              "scale": 1.05,
+              "facing": 0.6,
+              "pose": "idle",
+              "face": "happy"
+            }
+          ]
+        },
+        {
+          "character": "fille",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.7,
+              "y": 0.94,
+              "scale": 0.9,
+              "facing": -0.4,
+              "pose": "cheer",
+              "face": "laugh",
+              "loop": "bounce"
+            },
+            {
+              "t": 3.0,
+              "x": 0.8,
+              "dur": 0.8
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Aujourd’hui, elle a quarante ans. Sa fille, elle, fait beaucoup de bruit.",
+          "tone": "calm",
+          "accent": [
+            "bruit"
+          ]
+        }
+      ],
+      "popups": [],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02
+        },
+        {
+          "t": 1.0,
+          "zoom": 1.4,
+          "x": 0.55,
+          "y": 0.7,
+          "dur": 2.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.4,
+          "x": 0.55,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.65,
+          "x": 0.5,
+          "y": 0.7,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.0,
+          "zoom": 1.3,
+          "x": 0.7,
+          "y": 0.75,
+          "dur": 0.6
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.3,
+          "x": 0.7,
+          "y": 0.75,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.65,
+          "x": 0.65,
+          "y": 0.75,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.3,
+          "x": 0.7,
+          "y": 0.75,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.65,
+          "x": 0.65,
+          "y": 0.75,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.3,
+          "x": 0.7,
+          "y": 0.75,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.65,
+          "x": 0.65,
+          "y": 0.75,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.3,
+          "x": 0.7,
+          "y": 0.75,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.65,
+          "x": 0.65,
+          "y": 0.75,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.3,
+          "x": 0.7,
+          "y": 0.75,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.65,
+          "x": 0.65,
+          "y": 0.75,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.4
+        },
+        {
+          "name": "thud",
+          "at": 5.0,
+          "volume": 0.55
+        },
+        {
+          "name": "pop",
+          "at": 5.4,
+          "volume": 0.4
+        }
+      ],
+      "tension": 0.4,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      }
+    },
+    {
+      "id": "final4",
+      "background": "living_room",
+      "fx": [
+        "day",
+        "glow_warm"
+      ],
+      "characters": [
+        {
+          "character": "lea_a",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.5,
+              "y": 0.95,
+              "scale": 1.3,
+              "facing": 0.0,
+              "pose": "idle",
+              "face": "happy"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "lea",
+          "text": "Et elle sourit.",
+          "tone": "climax",
+          "at": 0.6
+        }
+      ],
+      "popups": [],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02
+        },
+        {
+          "t": 0.8,
+          "zoom": 1.9,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 1.6
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.52,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.9,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.52,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.9,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.52,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.9,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.52,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.9,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.52,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.9,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.52,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.9,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.52,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.9,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
         }
       ],
       "sfx": [
         {
           "name": "heartbeat",
           "at": 0.1,
-          "volume": 0.7
-        },
-        {
-          "name": "riser",
-          "at": 0.8,
-          "volume": 0.85
-        },
-        {
-          "name": "whoosh",
-          "at": 2.2,
           "volume": 0.5
+        },
+        {
+          "name": "ding",
+          "at": 1.0,
+          "volume": 0.45
         }
       ],
+      "tension": 0.5,
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.04
+      },
       "musicCutAfter": {
         "line": 0,
-        "offset": 0.2
+        "offset": 0.3
       },
-      "musicCut": 3.0,
+      "musicCut": 2.4,
       "musicRiser": {
-        "from": 1.2,
-        "to": 3.0
+        "from": 0.0,
+        "to": 2.4
       },
-      "ambience": {
-        "name": "amb_lift",
-        "volume": 0.05
-      },
-      "duration": 4.4,
-      "tension": 1.0
+      "duration": 3.2
     }
   ],
   "music": {

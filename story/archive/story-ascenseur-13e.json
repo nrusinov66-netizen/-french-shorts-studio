@@ -1,0 +1,4988 @@
+{
+  "meta": {
+    "title": "L'ascenseur du 13e étage",
+    "series": "PARTIE 1",
+    "endCard": "À SUIVRE…",
+    "endCardDuration": 2.5,
+    "fps": 60,
+    "narratorVoiceId": "pQlUAmEvJj1bhD09Jh3i",
+    "singleVoice": true,
+    "subtitleStyle": "punch",
+    "autoSfx": true
+  },
+  "characters": {
+    "theo": {
+      "skin": "#b9825a",
+      "hair": "#1c1816",
+      "hairStyle": "short",
+      "eyeColor": "#2a1c14",
+      "topStyle": "coat",
+      "topAccent": "#e8d9a0",
+      "longSleeves": true,
+      "top": "#2f6f4e",
+      "bottom": "#33384a",
+      "shoes": "#ececec",
+      "build": "normal",
+      "height": 1.02,
+      "accessories": [
+        "glasses"
+      ],
+      "straightLegs": true,
+      "name": "Théo",
+      "color": "#7bd88f",
+      "voice": "homme d'une trentaine d'années, fatigué après le travail"
+    },
+    "theo_sans": {
+      "skin": "#b9825a",
+      "hair": "#1c1816",
+      "hairStyle": "short",
+      "eyeColor": "#2a1c14",
+      "topStyle": "plain",
+      "topAccent": "#e8d9a0",
+      "longSleeves": false,
+      "top": "#e9e4d8",
+      "bottom": "#33384a",
+      "shoes": "#ececec",
+      "build": "normal",
+      "height": 1.02,
+      "accessories": [
+        "glasses"
+      ],
+      "straightLegs": true,
+      "name": "Théo",
+      "color": "#7bd88f",
+      "voice": "le même, sans sa veste"
+    },
+    "reflet": {
+      "skin": "#b9825a",
+      "hair": "#1c1816",
+      "hairStyle": "short",
+      "eyeColor": "#c4161c",
+      "topStyle": "coat",
+      "topAccent": "#e8d9a0",
+      "longSleeves": true,
+      "top": "#2f6f4e",
+      "bottom": "#33384a",
+      "shoes": "#ececec",
+      "build": "normal",
+      "height": 1.02,
+      "accessories": [
+        "glasses"
+      ],
+      "straightLegs": true,
+      "name": "Le reflet",
+      "color": "#ff5a5a",
+      "voice": "son double, sourire figé"
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook1",
+      "background": "elevator_cab",
+      "fx": [
+        "floor_13",
+        "doors_open",
+        "vignette",
+        "flicker"
+      ],
+      "tint": {
+        "color": "#d02020",
+        "opacity": 0.18
+      },
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.8
+        },
+        {
+          "t": 0.2,
+          "zoom": 2.7,
+          "x": 0.58,
+          "y": 0.46,
+          "dur": 0.7,
+          "shake": 0.7
+        },
+        {
+          "t": 1.05,
+          "zoom": 2.16,
+          "x": 0.53,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 2.7,
+          "x": 0.58,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 2.16,
+          "x": 0.53,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 2.7,
+          "x": 0.58,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 2.16,
+          "x": 0.53,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 2.7,
+          "x": 0.58,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 2.16,
+          "x": 0.53,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 2.7,
+          "x": 0.58,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 2.16,
+          "x": 0.53,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 2.7,
+          "x": 0.58,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 2.16,
+          "x": 0.53,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 2.7,
+          "x": 0.58,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 2.16,
+          "x": 0.53,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 2.7,
+          "x": 0.58,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 2.16,
+          "x": 0.53,
+          "y": 0.46,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "popups": [],
+      "characters": [
+        {
+          "character": "theo",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.2,
+              "y": 0.92,
+              "scale": 1.0,
+              "facing": 0.9,
+              "pose": "scared",
+              "face": "scared",
+              "loop": "tremble"
+            }
+          ]
+        },
+        {
+          "character": "reflet",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.6,
+              "y": 0.74,
+              "scale": 0.62,
+              "facing": 0,
+              "pose": "idle",
+              "face": "neutral"
+            },
+            {
+              "t": 0.35,
+              "face": "grin",
+              "dur": 0.2
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Mon immeuble n’a que douze étages.",
+          "tone": "punch",
+          "at": 0.35,
+          "accent": [
+            "douze"
+          ]
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.1
+      },
+      "tension": 0.9,
+      "sfx": [
+        {
+          "name": "boom",
+          "at": 0.0,
+          "volume": 0.8
+        },
+        {
+          "name": "stab",
+          "at": 0.04,
+          "volume": 0.7
+        },
+        {
+          "name": "glitch",
+          "at": 0.0,
+          "volume": 0.35
+        },
+        {
+          "name": "door_open",
+          "at": 0.0,
+          "volume": 0.4
+        },
+        {
+          "name": "whoosh",
+          "at": 0.12,
+          "volume": 0.5
+        },
+        {
+          "name": "metal",
+          "at": 0.9,
+          "volume": 0.25
+        },
+        {
+          "name": "heartbeat",
+          "at": 1.2,
+          "volume": 0.35
+        }
+      ],
+      "musicHits": [
+        {
+          "at": 0.04,
+          "gain": 1.1
+        }
+      ]
+    },
+    {
+      "id": "hook2",
+      "background": "elevator_panel",
+      "fx": [
+        "floor_13",
+        "vignette"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.45,
+          "dur": 0.02
+        },
+        {
+          "t": 0.3,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.74,
+          "dur": 1.1
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.35,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.28,
+          "x": 0.35,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.28,
+          "x": 0.35,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.28,
+          "x": 0.35,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.28,
+          "x": 0.35,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.28,
+          "x": 0.35,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.28,
+          "x": 0.35,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.6,
+          "x": 0.4,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.28,
+          "x": 0.35,
+          "y": 0.74,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "popups": [
+        {
+          "text": "13 ?",
+          "at": 1.3,
+          "dur": 0.9,
+          "y": 0.12,
+          "color": "#ff3b3b",
+          "size": 260,
+          "style": "slam",
+          "rot": -4
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Alors pourquoi l’ascenseur vient-il de s’arrêter au treizième ?",
+          "tone": "tense",
+          "at": 0.3,
+          "accent": [
+            "pourquoi",
+            "treizième"
+          ]
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.08
+      },
+      "tension": 0.8,
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.6
+        },
+        {
+          "name": "impact",
+          "at": 0.05,
+          "volume": 0.6
+        },
+        {
+          "name": "notify",
+          "at": 0.12,
+          "volume": 0.35
+        },
+        {
+          "name": "riser",
+          "at": 0.4,
+          "volume": 0.35
+        },
+        {
+          "name": "glitch",
+          "at": 1.3,
+          "volume": 0.35
+        }
+      ]
+    },
+    {
+      "id": "minuit",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette"
+      ],
+      "chapter": "MINUIT",
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.32,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0.8,
+              "pose": "idle",
+              "face": "tired"
+            },
+            {
+              "t": 1.2,
+              "pose": "point",
+              "face": "tired",
+              "dur": 0.4
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Minuit. J’ai appuyé sur le six.",
+          "tone": "calm"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "door_close",
+          "at": 0.0,
+          "volume": 0.6
+        },
+        {
+          "name": "metal",
+          "at": 0.5,
+          "volume": 0.4
+        },
+        {
+          "name": "pop",
+          "at": 1.5,
+          "volume": 0.5
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.07
+      },
+      "tension": 0.35
+    },
+    {
+      "id": "monte",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "flicker"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.7
+        },
+        {
+          "t": 0.5,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.4,
+          "shake": 0.15
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.32,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0.8,
+              "pose": "surprised",
+              "face": "worried",
+              "loop": "tremble"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Mais la cabine est montée… toute seule.",
+          "tone": "tense",
+          "accent": [
+            "toute seule"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "riser",
+          "at": 0.1,
+          "volume": 0.6
+        },
+        {
+          "name": "metal",
+          "at": 0.6,
+          "volume": 0.5
+        },
+        {
+          "name": "whoosh",
+          "at": 0.05,
+          "volume": 0.5
+        },
+        {
+          "name": "lowhit",
+          "at": 1.8,
+          "volume": 0.7
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.1
+      },
+      "tension": 0.6
+    },
+    {
+      "id": "lumieres",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "lights_off"
+      ],
+      "transition": {
+        "type": "flash",
+        "dur": 0.25
+      },
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.32,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0.8,
+              "pose": "scared",
+              "face": "scared",
+              "loop": "tremble"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Les lumières se sont éteintes.",
+          "tone": "whisper",
+          "accent": [
+            "éteintes"
+          ],
+          "at": 0.5
+        }
+      ],
+      "sfx": [
+        {
+          "name": "boom",
+          "at": 0.0,
+          "volume": 0.55
+        },
+        {
+          "name": "glitch",
+          "at": 0.02,
+          "volume": 0.3
+        },
+        {
+          "name": "thud",
+          "at": 0.05,
+          "volume": 0.4
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.08
+      },
+      "tension": 0.75,
+      "musicHits": [
+        {
+          "at": 0.0,
+          "gain": 1.0
+        }
+      ]
+    },
+    {
+      "id": "rouge",
+      "background": "elevator_panel",
+      "fx": [
+        "floor_13",
+        "vignette"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.4,
+          "dur": 0.02
+        },
+        {
+          "t": 0.4,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.22,
+          "dur": 1.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.22,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "popups": [
+        {
+          "text": "13",
+          "at": 1.2,
+          "dur": 0.8,
+          "y": 0.12,
+          "color": "#ff3b3b",
+          "size": 300,
+          "style": "slam",
+          "rot": -4
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "L’écran a affiché un chiffre rouge : treize.",
+          "tone": "punch",
+          "accent": [
+            "rouge",
+            "treize"
+          ],
+          "at": 0.4
+        }
+      ],
+      "sfx": [
+        {
+          "name": "glitch",
+          "at": 0.05,
+          "volume": 0.3
+        },
+        {
+          "name": "whoosh",
+          "at": 0.3,
+          "volume": 0.35
+        },
+        {
+          "name": "lowhit",
+          "at": 0.1,
+          "volume": 0.5
+        },
+        {
+          "name": "ding",
+          "at": 0.9,
+          "volume": 0.3
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.08
+      },
+      "tension": 0.8
+    },
+    {
+      "id": "plaque_a",
+      "background": "plaque",
+      "fx": [
+        "vignette"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Sous le miroir, une plaque que je n’avais jamais vue.",
+          "tone": "calm"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.0,
+          "volume": 0.5
+        },
+        {
+          "name": "paper",
+          "at": 0.3,
+          "volume": 0.4
+        },
+        {
+          "name": "tick",
+          "at": 1.8,
+          "volume": 0.5
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.06
+      },
+      "tension": 0.6
+    },
+    {
+      "id": "rule1",
+      "background": "plaque",
+      "fx": [
+        "vignette",
+        "rule1"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.2,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.54,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Au treizième, ne sortez pas.",
+          "tone": "tense",
+          "at": 0.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "thud",
+          "at": 0.1,
+          "volume": 0.7
+        },
+        {
+          "name": "tick",
+          "at": 0.6,
+          "volume": 0.4
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.06
+      },
+      "tension": 0.7
+    },
+    {
+      "id": "rule2",
+      "background": "plaque",
+      "fx": [
+        "vignette",
+        "rule2"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.58,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.3,
+          "x": 0.5,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.58,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Ne répondez pas.",
+          "tone": "tense",
+          "at": 0.1
+        }
+      ],
+      "sfx": [
+        {
+          "name": "thud",
+          "at": 0.1,
+          "volume": 0.75
+        },
+        {
+          "name": "glitch",
+          "at": 0.2,
+          "volume": 0.4
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.06
+      },
+      "tension": 0.75
+    },
+    {
+      "id": "rule3",
+      "background": "plaque",
+      "fx": [
+        "vignette",
+        "rule3"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.4,
+          "x": 0.5,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Ne vous retournez pas.",
+          "tone": "punch",
+          "at": 0.1,
+          "accent": [
+            "retournez"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "lowhit",
+          "at": 0.1,
+          "volume": 0.8
+        },
+        {
+          "name": "stab",
+          "at": 0.12,
+          "volume": 0.6
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.06
+      },
+      "tension": 0.8
+    },
+    {
+      "id": "visage",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "lights_off",
+        "floor_13"
+      ],
+      "duration": 1.1,
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 2.2,
+          "x": 0.3,
+          "y": 0.53,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.76,
+          "x": 0.25,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 2.2,
+          "x": 0.3,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.76,
+          "x": 0.25,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 2.2,
+          "x": 0.3,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.76,
+          "x": 0.25,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 2.2,
+          "x": 0.3,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.76,
+          "x": 0.25,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 2.2,
+          "x": 0.3,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.76,
+          "x": 0.25,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 2.2,
+          "x": 0.3,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.76,
+          "x": 0.25,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 2.2,
+          "x": 0.3,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.76,
+          "x": 0.25,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 2.2,
+          "x": 0.3,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.76,
+          "x": 0.25,
+          "y": 0.53,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0.3,
+              "pose": "scared",
+              "face": "scared",
+              "loop": "tremble"
+            }
+          ]
+        }
+      ],
+      "lines": [],
+      "sfx": [
+        {
+          "name": "riser",
+          "at": 0.0,
+          "volume": 0.7
+        },
+        {
+          "name": "heartbeat",
+          "at": 0.05,
+          "volume": 0.8
+        },
+        {
+          "name": "breath",
+          "at": 0.3,
+          "volume": 0.6
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.07
+      },
+      "tension": 0.8
+    },
+    {
+      "id": "couloir",
+      "background": "hallway",
+      "fx": [
+        "vignette",
+        "flicker"
+      ],
+      "tint": {
+        "color": "#d04848",
+        "opacity": 0.28
+      },
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Les portes se sont ouvertes sur mon couloir. Même tapis. Même lumière.",
+          "tone": "tense",
+          "accent": [
+            "mon couloir"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 0.05,
+          "volume": 0.6
+        },
+        {
+          "name": "door_open",
+          "at": 0.2,
+          "volume": 0.7
+        },
+        {
+          "name": "steps",
+          "at": 1.6,
+          "volume": 0.5
+        },
+        {
+          "name": "metal",
+          "at": 2.4,
+          "volume": 0.3
+        }
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.06
+      },
+      "tension": 0.7
+    },
+    {
+      "id": "signe",
+      "background": "hallway",
+      "fx": [
+        "vignette",
+        "flicker"
+      ],
+      "tint": {
+        "color": "#d04848",
+        "opacity": 0.3
+      },
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.1,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.41,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.2,
+          "zoom": 2.3,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02
+        },
+        {
+          "t": 3.15,
+          "zoom": 2.3,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.84,
+          "x": 0.45,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 2.3,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.84,
+          "x": 0.45,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 2.3,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.84,
+          "x": 0.45,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 2.3,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.84,
+          "x": 0.45,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 2.3,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.84,
+          "x": 0.45,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 2.3,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.84,
+          "x": 0.45,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 2.3,
+          "x": 0.5,
+          "y": 0.42,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "reflet",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.5,
+              "y": 0.66,
+              "scale": 0.55,
+              "facing": 0,
+              "pose": "wave",
+              "face": "neutral",
+              "loop": "wave"
+            },
+            {
+              "t": 2.2,
+              "face": "grin",
+              "dur": 0.3
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Au fond, quelqu’un me faisait signe… avec ma veste.",
+          "tone": "tense",
+          "accent": [
+            "signe",
+            "ma veste"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 2.15,
+          "volume": 0.4
+        },
+        {
+          "name": "stab",
+          "at": 2.25,
+          "volume": 0.65
+        },
+        {
+          "name": "boom",
+          "at": 2.25,
+          "volume": 0.45
+        }
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.06
+      },
+      "tension": 0.85,
+      "musicHits": [
+        {
+          "at": 2.25,
+          "gain": 1.2
+        }
+      ]
+    },
+    {
+      "id": "recule",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "floor_13",
+        "doors_open"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.55,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0.6,
+              "pose": "scared",
+              "face": "scared"
+            },
+            {
+              "t": 0.15,
+              "x": 0.22,
+              "facing": 0.6,
+              "pose": "idle",
+              "dur": 1.1
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "J’ai reculé.",
+          "tone": "whisper",
+          "at": 0.15
+        }
+      ],
+      "sfx": [
+        {
+          "name": "whoosh",
+          "at": 0.05,
+          "volume": 0.5
+        },
+        {
+          "name": "steps",
+          "at": 0.15,
+          "volume": 0.6
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.07
+      },
+      "tension": 0.8
+    },
+    {
+      "id": "vibre",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "floor_13"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.5,
+          "x": 0.2,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.4
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.2,
+          "x": 0.15,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.5,
+          "x": 0.2,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.2,
+          "x": 0.15,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.5,
+          "x": 0.2,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.2,
+          "x": 0.15,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.5,
+          "x": 0.2,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.2,
+          "x": 0.15,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.5,
+          "x": 0.2,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.2,
+          "x": 0.15,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.5,
+          "x": 0.2,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.2,
+          "x": 0.15,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.5,
+          "x": 0.2,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.2,
+          "x": 0.15,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.5,
+          "x": 0.2,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.2,
+          "x": 0.15,
+          "y": 0.62,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.22,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0.1,
+              "pose": "phone",
+              "face": "worried",
+              "hold": "phone"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Mon téléphone a vibré. Un message… de mon propre numéro.",
+          "tone": "tense",
+          "accent": [
+            "propre numéro"
+          ],
+          "at": 0.7
+        }
+      ],
+      "sfx": [
+        {
+          "name": "buzz",
+          "at": 0.05,
+          "volume": 0.75
+        },
+        {
+          "name": "heartbeat",
+          "at": 1.5,
+          "volume": 0.4
+        },
+        {
+          "name": "notify",
+          "at": 2.4,
+          "volume": 0.35
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.07
+      },
+      "tension": 0.85
+    },
+    {
+      "id": "msg1",
+      "background": "phone_msg",
+      "fx": [
+        "vignette"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Ne te retourne pas.",
+          "tone": "whisper",
+          "at": 0.8,
+          "accent": [
+            "retourne"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "notify",
+          "at": 0.05,
+          "volume": 0.8
+        },
+        {
+          "name": "glitch",
+          "at": 0.85,
+          "volume": 0.5
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.05
+      },
+      "tension": 0.9
+    },
+    {
+      "id": "souffle",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "lights_off",
+        "floor_13"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 2.3,
+          "x": 0.3,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.2
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.84,
+          "x": 0.25,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 2.3,
+          "x": 0.3,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.84,
+          "x": 0.25,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 2.3,
+          "x": 0.3,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.84,
+          "x": 0.25,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 2.3,
+          "x": 0.3,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.84,
+          "x": 0.25,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 2.3,
+          "x": 0.3,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.84,
+          "x": 0.25,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 2.3,
+          "x": 0.3,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.84,
+          "x": 0.25,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 2.3,
+          "x": 0.3,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.84,
+          "x": 0.25,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 2.3,
+          "x": 0.3,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.84,
+          "x": 0.25,
+          "y": 0.54,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0,
+              "pose": "freeze",
+              "face": "shocked",
+              "loop": "tremble"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Une respiration, contre ma nuque.",
+          "tone": "whisper",
+          "at": 0.6
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0.1,
+          "volume": 0.85
+        },
+        {
+          "name": "breath",
+          "at": 0.4,
+          "volume": 0.9
+        },
+        {
+          "name": "creak",
+          "at": 1.2,
+          "volume": 0.4
+        },
+        {
+          "name": "metal",
+          "at": 1.8,
+          "volume": 0.35
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.05
+      },
+      "tension": 0.9
+    },
+    {
+      "id": "passager",
+      "background": "elevator_panel",
+      "fx": [
+        "floor_13",
+        "passenger",
+        "vignette"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.35,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.35,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Sur l’écran : passager supplémentaire détecté.",
+          "tone": "tense",
+          "accent": [
+            "supplémentaire"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "glitch",
+          "at": 0.05,
+          "volume": 0.6
+        },
+        {
+          "name": "ding",
+          "at": 0.1,
+          "volume": 0.65
+        },
+        {
+          "name": "impact",
+          "at": 0.12,
+          "volume": 0.55
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.05
+      },
+      "tension": 0.9
+    },
+    {
+      "id": "reflet_a",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "lights_off",
+        "floor_13"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 1.8,
+          "zoom": 1.35,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.35,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.35,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.35,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.35,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.35,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.35,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.35,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.65,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.34,
+              "y": 0.92,
+              "scale": 1.0,
+              "facing": 0,
+              "pose": "scared",
+              "face": "scared",
+              "loop": "tremble"
+            }
+          ]
+        },
+        {
+          "character": "reflet",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.64,
+              "y": 0.88,
+              "scale": 0.9,
+              "facing": 0,
+              "pose": "idle",
+              "face": "neutral"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Les portes se sont refermées. Dans le métal poli, derrière moi, j’ai vu mon visage.",
+          "tone": "climax",
+          "accent": [
+            "mon visage"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "door_close",
+          "at": 0.1,
+          "volume": 0.9
+        },
+        {
+          "name": "whoosh",
+          "at": 1.7,
+          "volume": 0.6
+        },
+        {
+          "name": "riser",
+          "at": 1.3,
+          "volume": 0.75
+        },
+        {
+          "name": "heartbeat",
+          "at": 0.4,
+          "volume": 0.5
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.05
+      },
+      "tension": 0.95
+    },
+    {
+      "id": "reflet_b",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "lights_off",
+        "floor_13"
+      ],
+      "duration": 3.2,
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 2.5,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 2.0,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 2.5,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 2.0,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 2.5,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 2.0,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 2.5,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 2.0,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 2.5,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 2.0,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 2.5,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 2.0,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 2.5,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 2.0,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 2.5,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 2.0,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.34,
+              "y": 0.92,
+              "scale": 1.0,
+              "facing": 0,
+              "pose": "scared",
+              "face": "scared"
+            }
+          ]
+        },
+        {
+          "character": "reflet",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.64,
+              "y": 0.88,
+              "scale": 0.9,
+              "facing": 0,
+              "pose": "idle",
+              "face": "neutral"
+            },
+            {
+              "t": 0.9,
+              "face": "grin",
+              "dur": 0.25
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Il souriait.",
+          "tone": "climax",
+          "at": 1.45,
+          "accent": [
+            "souriait"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "stab",
+          "at": 1.0,
+          "volume": 0.8
+        },
+        {
+          "name": "boom",
+          "at": 1.0,
+          "volume": 0.6
+        },
+        {
+          "name": "glitch",
+          "at": 1.0,
+          "volume": 0.4
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.05
+      },
+      "tension": 0.95,
+      "musicHits": [
+        {
+          "at": 1.0,
+          "gain": 1.1
+        }
+      ]
+    },
+    {
+      "id": "yeux",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.1,
+          "x": 0.4,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.41,
+          "x": 0.35,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.1,
+          "x": 0.4,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.41,
+          "x": 0.35,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.1,
+          "x": 0.4,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.41,
+          "x": 0.35,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.1,
+          "x": 0.4,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.41,
+          "x": 0.35,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.1,
+          "x": 0.4,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.41,
+          "x": 0.35,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.1,
+          "x": 0.4,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.41,
+          "x": 0.35,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.1,
+          "x": 0.4,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.41,
+          "x": 0.35,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.1,
+          "x": 0.4,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.41,
+          "x": 0.35,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0,
+              "pose": "idle",
+              "face": "sleep"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "J’ai fermé les yeux.",
+          "tone": "whisper"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "breath",
+          "at": 0.1,
+          "volume": 0.5
+        },
+        {
+          "name": "whoosh",
+          "at": 0.6,
+          "volume": 0.5
+        }
+      ],
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.04
+      },
+      "tension": 0.6
+    },
+    {
+      "id": "sixieme",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "doors_open"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.0,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.28,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo_sans",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0.3,
+              "pose": "idle",
+              "face": "neutral"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Sixième étage. Tout était normal.",
+          "tone": "calm",
+          "accent": [
+            "normal"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 0.05,
+          "volume": 0.6
+        },
+        {
+          "name": "door_open",
+          "at": 0.15,
+          "volume": 0.5
+        }
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      },
+      "tension": 0.3
+    },
+    {
+      "id": "veste",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "doors_open"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.0,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02
+        },
+        {
+          "t": 0.7,
+          "zoom": 1.9,
+          "x": 0.3,
+          "y": 0.6,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.52,
+          "x": 0.25,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.9,
+          "x": 0.3,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.52,
+          "x": 0.25,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.9,
+          "x": 0.3,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.52,
+          "x": 0.25,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.9,
+          "x": 0.3,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.52,
+          "x": 0.25,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.9,
+          "x": 0.3,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.52,
+          "x": 0.25,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.9,
+          "x": 0.3,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.52,
+          "x": 0.25,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.9,
+          "x": 0.3,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.52,
+          "x": 0.25,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.9,
+          "x": 0.3,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.52,
+          "x": 0.25,
+          "y": 0.6,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo_sans",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0,
+              "pose": "surprised",
+              "face": "shocked"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Sauf une chose : je ne portais plus ma veste.",
+          "tone": "punch",
+          "gap": 0.4,
+          "accent": [
+            "plus ma veste"
+          ]
+        }
+      ],
+      "sfx": [
+        {
+          "name": "stab",
+          "at": 0.0,
+          "volume": 0.6
+        },
+        {
+          "name": "lowhit",
+          "at": 0.0,
+          "volume": 0.6
+        },
+        {
+          "name": "whoosh",
+          "at": 0.7,
+          "volume": 0.35
+        },
+        {
+          "name": "glitch",
+          "at": 0.02,
+          "volume": 0.3
+        }
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      },
+      "tension": 0.6,
+      "musicHits": [
+        {
+          "at": 0.1,
+          "gain": 0.9
+        }
+      ]
+    },
+    {
+      "id": "merci",
+      "background": "phone_msg",
+      "fx": [
+        "vignette",
+        "msg_thanks"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.05,
+          "x": 0.5,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.34,
+          "x": 0.45,
+          "y": 0.5,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Et mon téléphone a vibré : merci d’avoir pris ma place.",
+          "tone": "tense",
+          "accent": [
+            "ma place"
+          ],
+          "at": 0.6
+        }
+      ],
+      "sfx": [
+        {
+          "name": "buzz",
+          "at": 0.05,
+          "volume": 0.7
+        },
+        {
+          "name": "notify",
+          "at": 1.0,
+          "volume": 0.45
+        },
+        {
+          "name": "heartbeat",
+          "at": 2.0,
+          "volume": 0.45
+        }
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.05
+      },
+      "tension": 0.85
+    },
+    {
+      "id": "final1",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "floor_13",
+        "doors_open"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.15,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.47,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.15,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.47,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 1.15,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.47,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 1.15,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.47,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 1.15,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.47,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 1.15,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.47,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 1.15,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.47,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 1.15,
+          "x": 0.4,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.47,
+          "x": 0.35,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo_sans",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0.1,
+              "pose": "idle",
+              "face": "worried"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Derrière moi, l’ascenseur s’est rouvert.",
+          "tone": "tense"
+        }
+      ],
+      "sfx": [
+        {
+          "name": "ding",
+          "at": 0.05,
+          "volume": 0.6
+        },
+        {
+          "name": "door_open",
+          "at": 0.2,
+          "volume": 0.8
+        },
+        {
+          "name": "metal",
+          "at": 0.9,
+          "volume": 0.5
+        },
+        {
+          "name": "whoosh",
+          "at": 1.6,
+          "volume": 0.5
+        }
+      ],
+      "ambience": {
+        "name": "amb_room",
+        "volume": 0.06
+      },
+      "tension": 0.9
+    },
+    {
+      "id": "final2",
+      "background": "elevator_cab",
+      "fx": [
+        "vignette",
+        "floor_13"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02
+        },
+        {
+          "t": 1.05,
+          "zoom": 1.47,
+          "x": 0.45,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.1,
+          "zoom": 1.15,
+          "x": 0.5,
+          "y": 0.55,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 2.3,
+          "zoom": 2.1,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02
+        },
+        {
+          "t": 3.15,
+          "zoom": 1.68,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 4.2,
+          "zoom": 2.1,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 5.25,
+          "zoom": 1.68,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 6.3,
+          "zoom": 2.1,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 7.35,
+          "zoom": 1.68,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 8.4,
+          "zoom": 2.1,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 9.45,
+          "zoom": 1.68,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 10.5,
+          "zoom": 2.1,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 11.55,
+          "zoom": 1.68,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 12.6,
+          "zoom": 2.1,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 13.65,
+          "zoom": 1.68,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 14.7,
+          "zoom": 2.1,
+          "x": 0.64,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        },
+        {
+          "t": 15.75,
+          "zoom": 1.68,
+          "x": 0.59,
+          "y": 0.56,
+          "dur": 0.02,
+          "shake": 0.0
+        }
+      ],
+      "characters": [
+        {
+          "character": "theo_sans",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.3,
+              "y": 0.9,
+              "scale": 1.0,
+              "facing": 0.3,
+              "pose": "freeze",
+              "face": "shocked"
+            }
+          ]
+        },
+        {
+          "character": "reflet",
+          "timeline": [
+            {
+              "t": 0,
+              "x": 0.64,
+              "y": 0.88,
+              "scale": 0.9,
+              "facing": 0,
+              "pose": "wave",
+              "face": "grin",
+              "loop": "wave"
+            }
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "speaker": "theo",
+          "text": "Et mon reflet… m’a fait signe.",
+          "tone": "climax",
+          "at": 1.0,
+          "accent": [
+            "signe"
+          ],
+          "gap": 0.0
+        }
+      ],
+      "sfx": [
+        {
+          "name": "heartbeat",
+          "at": 0.1,
+          "volume": 0.7
+        },
+        {
+          "name": "riser",
+          "at": 0.8,
+          "volume": 0.85
+        },
+        {
+          "name": "whoosh",
+          "at": 2.2,
+          "volume": 0.5
+        }
+      ],
+      "musicCutAfter": {
+        "line": 0,
+        "offset": 0.2
+      },
+      "musicCut": 3.0,
+      "musicRiser": {
+        "from": 1.2,
+        "to": 3.0
+      },
+      "ambience": {
+        "name": "amb_lift",
+        "volume": 0.05
+      },
+      "duration": 4.4,
+      "tension": 1.0
+    }
+  ],
+  "music": {
+    "file": "music/detective.wav",
+    "volume": 0.5
+  }
+}

@@ -6,6 +6,7 @@ import { HallwayBack, HallwayFront } from "./hallway";
 import { StreetBack } from "./street";
 import { ElevatorCabBack, ElevatorPanelBack, PlaqueBack, PhoneMsgBack } from "./ascenseur";
 import { BuildingNightBack, StairwellBack, DoorCloseBack, PhoneScreenBack, BedroomWideBack } from "./voisin";
+import { LivingRoomBack, DrawingBack, CalendarBack } from "./famille";
 import { BakeryInsideBack, BakeryInsideFront, BakeryOutsideBack } from "./bakery";
 
 type Layers = { Back: React.FC<BgProps>; Front?: React.FC<BgProps> };
@@ -21,6 +22,9 @@ export const BACKGROUND_LAYERS: Record<BackgroundName, Layers> = {
   door_close: { Back: DoorCloseBack },
   phone_screen: { Back: PhoneScreenBack },
   bedroom_wide: { Back: BedroomWideBack },
+  living_room: { Back: LivingRoomBack },
+  drawing: { Back: DrawingBack },
+  calendar: { Back: CalendarBack },
   elevator_cab: { Back: ElevatorCabBack },
   elevator_panel: { Back: ElevatorPanelBack },
   plaque: { Back: PlaqueBack },

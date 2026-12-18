@@ -141,7 +141,9 @@ export type FxName =
   // флаги фонов (сами ничего не рисуют): building_night — lights_off; door_close — cracked, handle_off, handle_turn (ручка дважды нажимается на 1,3 с и 2,3 с сцены); phone_screen — call_ended
   | "lights_off" | "cracked" | "handle_off" | "call_ended" | "handle_turn"
   // лифт: floor_13, doors_open (elevator_cab); floor_13, passenger (elevator_panel); rule1, rule2, rule3 (plaque); msg_thanks (phone_msg)
-  | "floor_13" | "doors_open" | "passenger" | "rule1" | "rule2" | "rule3" | "msg_thanks";
+  | "floor_13" | "doors_open" | "passenger" | "rule1" | "rule2" | "rule3" | "msg_thanks"
+  // семья: living_room — day, dinner, tv, gifts, castle; drawing — star, cross; calendar — hours
+  | "day" | "dinner" | "tv" | "gifts" | "castle" | "star" | "cross" | "hours";
 
 export type PopupDef = {
   text: string;
@@ -163,7 +165,8 @@ export type TransitionDef = {
 export type BackgroundName =
   | "bedroom_night" | "hallway" | "street_night" | "bakery_outside" | "bakery_inside"
   | "building_night" | "stairwell" | "door_close" | "phone_screen" | "bedroom_wide"
-  | "elevator_cab" | "elevator_panel" | "plaque" | "phone_msg";
+  | "elevator_cab" | "elevator_panel" | "plaque" | "phone_msg"
+  | "living_room" | "drawing" | "calendar";
 
 export type SfxName =
   | "whoosh" | "impact" | "riser" | "pop" | "sting" | "heartbeat" | "creak" | "ding" | "steps" | "siren"
