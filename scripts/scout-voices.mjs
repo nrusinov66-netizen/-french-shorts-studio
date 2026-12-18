@@ -32,10 +32,10 @@ for (const v of free.slice(0, 25)) console.log(` * ${v.name} | ${v.voice_id} | $
 
 // 3. Кандидаты: мужские голоса аккаунта + 3 лучших бесплатных библиотечных
 const cand = [];
-for (const v of mine) if (v.labels?.gender === "male" && v.labels?.language === "fr") cand.push({ id: v.voice_id, name: v.name, src: "account", labels: v.labels });
+for (const v of mine) if (v.category === "premade" && /^(Brian|Adam|Daniel|Bill|Eric) /.test(v.name)) cand.push({ id: v.voice_id, name: v.name, src: "account", labels: v.labels });
 const want = /deep|whisper|thriller|dark|husky|raspy|gravel/i;
 const pick = free.filter((v) => want.test(`${v.descriptive} ${v.name}`) && v.use_case === "narrative_story").slice(0, 4);
-for (const v of pick) cand.push({ id: v.voice_id, name: v.name, src: "library", owner: v.public_owner_id, labels: { descriptive: v.descriptive, accent: v.accent } });
+if (process.env.TRY_LIBRARY === "1") for (const v of pick) cand.push({ id: v.voice_id, name: v.name, src: "library", owner: v.public_owner_id, labels: { descriptive: v.descriptive, accent: v.accent } });
 const myIds = new Set(mine.map((v) => v.voice_id));
 const maxTest = Number(process.env.MAX_TEST ?? 6);
 
@@ -77,6 +77,32 @@ for (const c of cand) {
   tested++;
   const d = dur(file), l = loud(file), p = f0(file);
   results.push({ ...c, file, seconds: +d.toFixed(2), charsPerSec: +(TEXT.length / d).toFixed(1), lufs: l.lufs, peak: l.tp, f0: Math.round(p.median), voiced: p.voicedFrames });
+}
+
+// 4. Voice Design (доступно на бесплатном тарифе): создаём свой французский «нуар»-голос рассказчика
+let designed = null;
+if (process.env.DESIGN !== "0") {
+  const desc = "Voix masculine française grave et profonde, légèrement rauque, accent parisien naturel, ton de narrateur de thriller psychologique, débit rapide et tendu, pauses dramatiques, expressif et captivant";
+  const r = await fetch(`${API}/v1/text-to-voice/design`, { method: "POST", headers: H, body: JSON.stringify({ voice_description: desc, text: TEXT + " Personne ne sait ce qui m’attend derrière cette porte, et pourtant, je fais un pas en avant.", model_id: "eleven_multilingual_ttv_v2", auto_generate_text: false }) });
+  if (!r.ok) console.log("Voice Design недоступен:", r.status, (await r.text()).slice(0, 200));
+  else {
+    const j = await r.json(); const rows = [];
+    for (const [i, pv] of (j.previews ?? []).entries()) {
+      const file = `${out}/design_${i}.mp3`; writeFileSync(file, Buffer.from(pv.audio_base_64, "base64"));
+      const d = dur(file), l = loud(file), p = f0(file);
+      rows.push({ id: pv.generated_voice_id, file, seconds: +d.toFixed(2), lufs: l.lufs, peak: l.tp, f0: Math.round(p.median), voiced: p.voicedFrames });
+      console.log(`design_${i} | ${pv.generated_voice_id} | ${d.toFixed(1)} с | ${l.lufs} LUFS | пик ${l.tp} | F0 ${Math.round(p.median)} Гц (кадров ${p.voicedFrames})`);
+    }
+    // выбираем самый глубокий при достаточной озвученности (≥ 85 % от максимума)
+    const maxV = Math.max(...rows.map((x) => x.voiced));
+    const ok = rows.filter((x) => x.voiced >= 0.85 * maxV && x.f0 >= 75).sort((a, b) => a.f0 - b.f0);
+    const best = ok[0] ?? rows[0];
+    if (best && process.env.SAVE_DESIGN === "1") {
+      const sv = await fetch(`${API}/v1/text-to-voice`, { method: "POST", headers: H, body: JSON.stringify({ voice_name: "Narrateur Noir FR", voice_description: desc, generated_voice_id: best.id }) });
+      if (!sv.ok) console.log("сохранить голос нельзя:", sv.status, (await sv.text()).slice(0, 200));
+      else { designed = await sv.json(); console.log(`СОХРАНЁН голос Narrateur Noir FR | ${designed.voice_id}`); }
+    }
+  }
 }
 console.log("\n== РЕЗУЛЬТАТЫ ==");
 for (const r of results) console.log(r.error ? `${r.name}: ОШИБКА ${r.error}` : `${r.name} | ${r.id} | ${r.src} | ${r.seconds} с | ${r.charsPerSec} зн/с | ${r.lufs} LUFS | пик ${r.peak} | медианный F0 ${r.f0} Гц (озвуч. кадров ${r.voiced})`);
