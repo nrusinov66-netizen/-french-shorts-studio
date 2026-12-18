@@ -7,6 +7,10 @@ on:
         description: "Озвучить реплики через ElevenLabs (нужен секрет ELEVENLABS_API_KEY)"
         type: boolean
         default: false
+      scout:
+        description: "Режим подбора голоса: вместо рендера опросить ElevenLabs и озвучить несколько кандидатов (артефакт voice-scout)"
+        type: boolean
+        default: false
       reuse_old_voice:
         description: "Если новой озвучки нет в кэше — взять прежнюю (кэш прошлой версии) и бесплатно ускорить через ffmpeg вместо вызова ElevenLabs"
         type: boolean
@@ -26,6 +30,7 @@ permissions:
 jobs:
   # Проверка типов идёт отдельно и не блокирует рендер.
   typecheck:
+    if: ${{ !inputs.scout }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -43,7 +48,29 @@ jobs:
       - name: TypeScript check
         run: npm run typecheck
 
+  scout:
+    if: ${{ inputs.scout }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Scout voices
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: node scripts/scout-voices.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: voice-scout
+          path: out/voice-scout
+
   render:
+    if: ${{ !inputs.scout }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
