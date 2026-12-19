@@ -157,7 +157,7 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
           </g>
           {premium && (
             <g transform={frontT}>
-              <DepthFront bg={def.background} time={time} />
+              <DepthFront bg={def.background} time={time} fx={fx} />
             </g>
           )}
           {layers.Front && (

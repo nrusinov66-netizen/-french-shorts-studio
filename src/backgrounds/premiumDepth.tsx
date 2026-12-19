@@ -146,20 +146,24 @@ export const DepthBack: React.FC<{ bg: BackgroundName; time: number; fx: string[
 };
 
 /** Передний план ПОВЕРХ персонажей: тёмные силуэты по краям, смещаются быстрее фона (параллакс). */
-export const DepthFront: React.FC<{ bg: BackgroundName; time: number }> = ({ bg, time }) => {
+export const DepthFront: React.FC<{ bg: BackgroundName; time: number; fx?: string[] }> = ({ bg, time, fx = [] }) => {
   const c = CFG[bg];
   if (!c || c.kind !== "room") return null;
   const sway = Math.sin(time * 0.7) * 3;
+  const day = fx.includes("day");
+  const c1 = day ? "#4f6b3a" : "#0b0716";
+  const c2 = day ? "#648547" : "#120a20";
+  const c3 = day ? "#3d5430" : "#070410";
   return (
     <g style={{ pointerEvents: "none" }} opacity={0.88}>
       {/* листья комнатного растения в левом нижнем углу, вне центра кадра */}
       <g transform={`translate(${sway} 0)`}>
-        <path d="M -40 1920 C -20 1700 40 1600 120 1540 C 110 1640 90 1760 130 1920 Z" fill="#0b0716" />
-        <path d="M 30 1920 C 40 1780 110 1690 210 1660 C 170 1760 160 1840 190 1920 Z" fill="#120a20" />
-        <path d="M -40 1920 C -60 1800 -40 1700 20 1620 C 40 1720 30 1820 60 1920 Z" fill="#070410" />
+        <path d="M -40 1920 C -20 1700 40 1600 120 1540 C 110 1640 90 1760 130 1920 Z" fill={c1} />
+        <path d="M 30 1920 C 40 1780 110 1690 210 1660 C 170 1760 160 1840 190 1920 Z" fill={c2} />
+        <path d="M -40 1920 C -60 1800 -40 1700 20 1620 C 40 1720 30 1820 60 1920 Z" fill={c3} />
       </g>
       {/* край дверного косяка / шторы справа */}
-      <path d="M 1080 380 L 1030 380 C 1050 800 1040 1300 1060 1920 L 1080 1920 Z" fill="#0b0716" opacity={0.75} />
+      <path d="M 1080 380 L 1030 380 C 1050 800 1040 1300 1060 1920 L 1080 1920 Z" fill={day ? "#8a6a4a" : "#0b0716"} opacity={day ? 0.5 : 0.75} />
     </g>
   );
 };
