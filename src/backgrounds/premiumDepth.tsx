@@ -22,6 +22,7 @@ const CFG: Partial<Record<BackgroundName, Cfg>> = {
   living_room: { kind: "room", floorY: 1130, floor: "planks", window: { x: 830, y: 425 } },
   bedroom_night: { kind: "room", floorY: 1130, floor: "planks", window: { x: 830, y: 420 }, cold: true },
   bedroom_wide: { kind: "room", floorY: 1130, floor: "planks", window: { x: 830, y: 420 }, cold: true },
+  gamer_room: { kind: "room", floorY: 1130, floor: "planks" },
   hallway: { kind: "room", floorY: 1120, floor: "tile" },
   bakery_inside: { kind: "room", floorY: 1120, floor: "tile", window: { x: 300, y: 420 } },
   stairwell: { kind: "room" },
