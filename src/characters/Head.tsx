@@ -324,6 +324,14 @@ export const Head: React.FC<HeadProps> = ({ def, uid, face, look, blink, hood, g
         />
       )}
       {!hooded && hairFront()}
+      {pm && !hooded && style !== "bald" && (
+        <g style={{ pointerEvents: "none" }}>
+          <path d="M -74 -66 Q -40 -108 18 -104" fill="none" stroke="#fff1d0" strokeOpacity={0.42} strokeWidth={9} strokeLinecap="round" />
+          <path d="M -52 -58 Q -26 -84 6 -86" fill="none" stroke="#fff1d0" strokeOpacity={0.25} strokeWidth={5} strokeLinecap="round" />
+          <path d="M 60 -80 Q 84 -50 86 -8" fill="none" stroke="#000" strokeOpacity={0.14} strokeWidth={12} strokeLinecap="round" />
+          <path d="M 70 20 Q 86 70 52 108" fill="none" stroke="#2a1030" strokeOpacity={0.12} strokeWidth={16} strokeLinecap="round" />
+        </g>
+      )}
       {hooded && (
         <g>
           <path

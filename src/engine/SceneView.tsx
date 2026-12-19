@@ -1,3 +1,4 @@
+import { DepthBack, DepthFront } from "../backgrounds/premiumDepth";
 import React, { useMemo } from "react";
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import type { CameraKey, PopupDef, StoryData } from "../types";
@@ -138,6 +139,7 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
           {premium && <PremiumDefs />}
           <g transform={backT}>
             <layers.Back time={time} fx={fx} clock={clock} eta={eta} />
+            {premium && <DepthBack bg={def.background} time={time} fx={fx} />}
           </g>
           <g filter={premium ? "url(#pm-light)" : undefined}>
           {actors.map((a) => (
@@ -153,6 +155,11 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
             />
           ))}
           </g>
+          {premium && (
+            <g transform={frontT}>
+              <DepthFront bg={def.background} time={time} />
+            </g>
+          )}
           {layers.Front && (
             <g transform={frontT}>
               <layers.Front time={time} fx={fx} clock={clock} eta={eta} />
