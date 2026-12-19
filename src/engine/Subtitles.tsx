@@ -109,7 +109,7 @@ export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerCo
           display: "flex",
           flexWrap: "wrap",
           justifyContent: "center",
-          columnGap: 36,
+          columnGap: premium ? 40 : 36,
           textAlign: "center",
           fontFamily: "'Arial Black', Impact, 'DejaVu Sans', sans-serif",
           fontWeight: 900,
@@ -133,7 +133,7 @@ export const Subtitles: React.FC<Props> = ({ lines, time, speakerName, speakerCo
                 color: accents.has(norm(w)) ? (premium ? "#ffc94a" : ACCENT) : active && !punch ? (premium ? "#fff1b8" : "#ffe14a") : "#ffffff",
                 opacity: upcoming && !punch ? 0.55 : 1,
                 display: "inline-block",
-                transform: active ? "scale(1.12) rotate(-1.5deg)" : "none",
+                transform: active ? (premium ? "translateY(-6px)" : "scale(1.12) rotate(-1.5deg)") : "none",
               }}
             >
               {w}
