@@ -155,6 +155,33 @@ jobs:
       # остаток, который оценка принимает за фон.
       # Диагностика (не заменяет проверку ниже): разборчивость микса ДО мастеринга — показывает, вносит ли компрессор/лимитер
       # остаток, который оценка принимает за фон.
+      - name: Review frames (push to review-frames branch)
+        if: ${{ !inputs.scout && hashFiles('out/video.mp4') != '' }}
+        continue-on-error: true
+        run: |
+          set -e
+          rm -rf rf && mkdir rf
+          ffmpeg -v error -i out/video.mp4 -vf "fps=1/2,scale=360:-2" rf/f_%03d.jpg
+          n=$(ls rf/f_*.jpg | wc -l)
+          i=0; s=1
+          while [ $i -lt $n ]; do
+            ffmpeg -v error -y -start_number $((i+1)) -i rf/f_%03d.jpg -frames:v 12 -update 1 -vf "tile=6x2" rf/sheet_$(printf %02d $s).jpg
+            i=$((i+12)); s=$((s+1))
+          done
+          git config user.name "render-bot"; git config user.email "bot@users.noreply.github.com"
+          git checkout --orphan review-frames
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add -f rf/sheet_*.jpg
+          git commit -q -m "review frames for ${GITHUB_SHA}"
+          git push -f origin review-frames
+
+      # Жёсткая проверка: у каждой реплики запас голоса над музыкой/эффектами не меньше 8 дБ (оценка по форме волны).
+      # Оценка по форме волны (analyze-av) внесла бы в «фон» остаток декодирования/ресемплинга и занижала запас на 15–25 дБ
+      # (точное измерение выше: худшая реплика ≥ 11 дБ, оценка показывала 4–8 дБ). Поэтому блокирующей остаётся прямая проверка,
+      # а оценка идёт только в отчёт (шаг «Audio/video analysis report»).
+      # ── Анализ готового MP4: отчёт с таймкодами. Не меняет видео и не влияет на проверки выше. ──
+      # Earshot ставится на раннере (локально ничего ставить не нужно). MCP-сервер Earshot для CI не нужен:
+      # он создан для интерактивных агентов; здесь достаточно CLI с extras listen/measure/images.
       - name: Diagnostic - speech clarity before mastering
         continue-on-error: true
         run: node scripts/analyze-av.mjs out/video-premaster.mp4 --out out/analysis-premaster | sed -n '1,60p'
@@ -195,33 +222,6 @@ jobs:
       - name: Verify motion in final MP4
         run: node scripts/verify-motion.mjs out/video.mp4
 
-      - name: Review frames (push to review-frames branch)
-        if: ${{ always() && !inputs.scout && hashFiles('out/video.mp4') != '' }}
-        continue-on-error: true
-        run: |
-          set -e
-          rm -rf rf && mkdir rf
-          ffmpeg -v error -i out/video.mp4 -vf "fps=1/2,scale=360:-2" rf/f_%03d.jpg
-          n=$(ls rf/f_*.jpg | wc -l)
-          i=0; s=1
-          while [ $i -lt $n ]; do
-            ffmpeg -v error -y -start_number $((i+1)) -i rf/f_%03d.jpg -frames:v 12 -vf "tile=6x2" rf/sheet_$(printf %02d $s).jpg
-            i=$((i+12)); s=$((s+1))
-          done
-          git config user.name "render-bot"; git config user.email "bot@users.noreply.github.com"
-          git checkout --orphan review-frames
-          git rm -rf --cached . >/dev/null 2>&1 || true
-          git add -f rf/sheet_*.jpg
-          git commit -q -m "review frames for ${GITHUB_SHA}"
-          git push -f origin review-frames
-
-      # Жёсткая проверка: у каждой реплики запас голоса над музыкой/эффектами не меньше 8 дБ (оценка по форме волны).
-      # Оценка по форме волны (analyze-av) внесла бы в «фон» остаток декодирования/ресемплинга и занижала запас на 15–25 дБ
-      # (точное измерение выше: худшая реплика ≥ 11 дБ, оценка показывала 4–8 дБ). Поэтому блокирующей остаётся прямая проверка,
-      # а оценка идёт только в отчёт (шаг «Audio/video analysis report»).
-      # ── Анализ готового MP4: отчёт с таймкодами. Не меняет видео и не влияет на проверки выше. ──
-      # Earshot ставится на раннере (локально ничего ставить не нужно). MCP-сервер Earshot для CI не нужен:
-      # он создан для интерактивных агентов; здесь достаточно CLI с extras listen/measure/images.
       - name: Set up Python (Earshot)
         if: ${{ always() && inputs.earshot != 'off' && hashFiles('out/video.mp4') != '' }}
         uses: actions/setup-python@v5
