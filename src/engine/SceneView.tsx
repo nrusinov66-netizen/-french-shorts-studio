@@ -136,7 +136,7 @@ export const SceneView: React.FC<{ scene: ResolvedScene; story: StoryData }> = (
       >
         <svg width={WORLD_W} height={WORLD_H} viewBox={`0 0 ${WORLD_W} ${WORLD_H}`} style={{ position: "absolute", left: 0, top: 0 }}>
           {premium && <PremiumDefs />}
-          <g transform={backT} filter={premium ? "url(#pm-dof)" : undefined}>
+          <g transform={backT}>
             <layers.Back time={time} fx={fx} clock={clock} eta={eta} />
           </g>
           <g filter={premium ? "url(#pm-light)" : undefined}>

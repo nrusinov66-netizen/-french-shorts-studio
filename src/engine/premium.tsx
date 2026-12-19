@@ -75,12 +75,12 @@ export const PremiumGrade: React.FC<{ time: number; tension: number; warm: boole
       {/* затемнение пола и верха — композиционная глубина */}
       <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(5,3,15,0.35) 0%, rgba(5,3,15,0) 22%, rgba(5,3,15,0) 62%, rgba(5,3,15,0.32) 100%)" }} />
       {/* плёночное зерно */}
-      <svg width={1080} height={1920} style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "overlay", opacity: 0.16, pointerEvents: "none" }}>
+      <svg width={1080} height={1920} viewBox="0 0 540 960" style={{ position: "absolute", left: 0, top: 0, mixBlendMode: "overlay", opacity: 0.16, pointerEvents: "none" }}>
         <filter id="pm-grain" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed={seed} stitchTiles="stitch" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed={seed} stitchTiles="stitch" />
           <feColorMatrix type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  1.2 1.2 1.2 0 -0.6" />
         </filter>
-        <rect width={1080} height={1920} filter="url(#pm-grain)" />
+        <rect width={540} height={960} filter="url(#pm-grain)" />
       </svg>
     </>
   );
