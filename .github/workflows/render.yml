@@ -161,13 +161,7 @@ jobs:
         run: |
           set -e
           rm -rf rf && mkdir rf
-          ffmpeg -v error -i out/video.mp4 -vf "fps=1/2,scale=360:-2" rf/f_%03d.jpg
-          n=$(ls rf/f_*.jpg | wc -l)
-          i=0; s=1
-          while [ $i -lt $n ]; do
-            ffmpeg -v error -y -start_number $((i+1)) -i rf/f_%03d.jpg -frames:v 12 -update 1 -vf "tile=6x2" rf/sheet_$(printf %02d $s).jpg
-            i=$((i+12)); s=$((s+1))
-          done
+          ffmpeg -v error -i out/video.mp4 -vf "fps=1/2,scale=360:-2,tile=6x2" -qscale:v 3 rf/sheet_%02d.jpg
           git config user.name "render-bot"; git config user.email "bot@users.noreply.github.com"
           git checkout --orphan review-frames
           git rm -rf --cached . >/dev/null 2>&1 || true
