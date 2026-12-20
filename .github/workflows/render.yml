@@ -142,6 +142,9 @@ jobs:
       - name: Check audio files exist
         run: npm run check:audio
 
+      - name: Verify unique locations
+        run: node scripts/verify-locations.mjs
+
       - name: Render MP4
         run: npm run render
 
@@ -168,6 +171,15 @@ jobs:
           git add -f rf/sheet_*.jpg
           git commit -q -m "review frames for ${GITHUB_SHA}"
           git push -f origin review-frames
+          # готовое видео — в ветку latest-video, чтобы его можно было забрать через git (≤ 95 МБ)
+          mkdir -p /tmp/lv && cp out/video.mp4 /tmp/lv/video.mp4
+          if [ $(stat -c %s /tmp/lv/video.mp4) -gt 95000000 ]; then ffmpeg -v error -y -i out/video.mp4 -vf fps=30 -c:v libx264 -crf 24 -preset veryfast -c:a copy /tmp/lv/video.mp4; fi
+          git checkout --orphan latest-video
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          cp /tmp/lv/video.mp4 ./latest-video.mp4
+          git add -f latest-video.mp4
+          git commit -q -m "latest video for ${GITHUB_SHA}"
+          git push -f origin latest-video
 
       # Жёсткая проверка: у каждой реплики запас голоса над музыкой/эффектами не меньше 8 дБ (оценка по форме волны).
       # Оценка по форме волны (analyze-av) внесла бы в «фон» остаток декодирования/ресемплинга и занижала запас на 15–25 дБ

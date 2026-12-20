@@ -61,7 +61,8 @@ const add = (buf, start, len, fn, gain = 1) => {
 const saw = (ph) => (ph % 1) * 2 - 1;
 
 // ── гармония: Dm | Bb | Gm | A7, 1 такт = 4 доли ──
-const BPM = 92, beat = 60 / BPM, bar = beat * 4, eighth = beat / 2;
+const comedy = story.meta.musicStyle === "comedy-suspense"; // комедийный саспенс: игривое пиццикато → триллер по мере роста напряжения
+const BPM = comedy ? 104 : 92, beat = 60 / BPM, bar = beat * 4, eighth = beat / 2;
 const chords = [
   { pad: [146.83, 174.61, 220], bass: 73.42, mel: [293.66, 0, 349.23, 329.63, 293.66, 0, 277.18, 0] },
   { pad: [116.54, 146.83, 174.61], bass: 58.27, mel: [233.08, 0, 293.66, 261.63, 233.08, 0, 220, 0] },
@@ -71,6 +72,7 @@ const chords = [
 
 for (let b = 0; b * bar < total; b++) {
   const t0 = b * bar, ch = chords[b % 4], tn = tension(t0 + bar / 2);
+  const cl = comedy ? 1 - smooth(0.42, 0.78, tn) : 0; // доля «комедии» в этом такте
   // Подушка: мягко входит и выходит внахлёст соседних тактов.
   for (const f of ch.pad) {
     for (const det of [0.997, 1.003]) {
@@ -79,12 +81,25 @@ for (let b = 0; b * bar < total; b++) {
         ph += (f * det) / SR;
         const w = Math.min(1, t / 0.5, (bar + 0.8 - t) / 0.5);
         return saw(ph) * w * 0.07;
-      }, 0.6 + 0.8 * tn);
+      }, (0.6 + 0.8 * tn) * (1 - 0.8 * cl));
     }
   }
   // Низкий дрон.
   let pb = 0;
-  add(dry, t0 - 0.2, bar + 0.4, (t) => { pb += ch.bass / SR; return Math.sin(TAU * pb) * Math.min(1, t / 0.3, (bar + 0.4 - t) / 0.3) * 0.22; }, 0.7 + 0.5 * tn);
+  add(dry, t0 - 0.2, bar + 0.4, (t) => { pb += ch.bass / SR; return Math.sin(TAU * pb) * Math.min(1, t / 0.3, (bar + 0.4 - t) / 0.3) * 0.22; }, (0.7 + 0.5 * tn) * (1 - 0.7 * cl));
+  // Комедийный слой: «крадущийся» ходящий бас-пиццикато, подпрыгивающий мотив и деревянный блок.
+  if (cl > 0.02) {
+    [1, 1.5, 1, 1.335].forEach((m, k) => {
+      let ph = 0;
+      add(dry, t0 + k * beat, 0.3, (t) => { ph += (ch.bass * 2 * m) / SR; return (Math.sin(TAU * ph) + 0.35 * Math.sin(TAU * 2 * ph)) * Math.exp(-9 * t) * 0.55; }, cl);
+    });
+    ch.mel.forEach((f, k) => {
+      if (!f) return;
+      let ph = 0;
+      add(dry, t0 + k * eighth, 0.22, (t) => { ph += (f * 2) / SR; const tri = Math.asin(Math.sin(TAU * ph)) / (Math.PI / 2); return tri * Math.exp(-16 * t) * 0.22; }, cl * (k % 4 === 0 ? 1 : 0.7));
+    });
+    for (const k of [1, 3]) { let ph = 0; add(dry, t0 + k * beat, 0.07, (t) => { ph += 880 / SR; return Math.sin(TAU * ph) * Math.exp(-65 * t) * 0.3; }, cl); }
+  }
   // Бас-остинато (восьмые, с ростом напряжения).
   const gb = smooth(0.22, 0.6, tn);
   if (gb > 0.01) {
@@ -96,7 +111,7 @@ for (let b = 0; b * bar < total; b++) {
     });
   }
   // Пиццикато-мотив «детектив».
-  const gm = smooth(0.12, 0.45, tn);
+  const gm = smooth(0.12, 0.45, tn) * (1 - 0.5 * cl);
   if (gm > 0.01) {
     ch.mel.forEach((f, k) => {
       if (!f) return;

@@ -8,6 +8,7 @@ import { ElevatorCabBack, ElevatorPanelBack, PlaqueBack, PhoneMsgBack } from "./
 import { BuildingNightBack, StairwellBack, DoorCloseBack, PhoneScreenBack, BedroomWideBack } from "./voisin";
 import { LivingRoomBack, DrawingBack, CalendarBack } from "./famille";
 import { GamerRoomBack } from "./odette";
+import { SalonOdetteBack, PalierDecoBack, HallBoitesBack, BoulangerieJourBack } from "./odette_set";
 import { BakeryInsideBack, BakeryInsideFront, BakeryOutsideBack } from "./bakery";
 
 type Layers = { Back: React.FC<BgProps>; Front?: React.FC<BgProps> };
@@ -27,6 +28,10 @@ export const BACKGROUND_LAYERS: Record<BackgroundName, Layers> = {
   drawing: { Back: DrawingBack },
   calendar: { Back: CalendarBack },
   gamer_room: { Back: GamerRoomBack },
+  salon_odette: { Back: SalonOdetteBack },
+  palier_deco: { Back: PalierDecoBack },
+  hall_boites: { Back: HallBoitesBack },
+  boulangerie_jour: { Back: BoulangerieJourBack },
   elevator_cab: { Back: ElevatorCabBack },
   elevator_panel: { Back: ElevatorPanelBack },
   plaque: { Back: PlaqueBack },

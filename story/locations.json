@@ -1,0 +1,135 @@
+{
+  "rule": "Каждый новый ролик (meta.uniqueLocations=true) обязан использовать фоны, которых не было в предыдущих выпусках. Проверка: scripts/verify-locations.mjs (запускается в CI).",
+  "videos": [
+    {
+      "title": "L'ascenseur du 13e étage",
+      "source": "story/archive/story-ascenseur-13e.json",
+      "backgrounds": [
+        {
+          "name": "elevator_cab",
+          "look": "кабина лифта"
+        },
+        {
+          "name": "elevator_panel",
+          "look": "панель лифта"
+        },
+        {
+          "name": "hallway",
+          "look": "коридор с плиткой и дверями"
+        },
+        {
+          "name": "phone_msg",
+          "look": "сообщение на экране"
+        },
+        {
+          "name": "plaque",
+          "look": "табличка"
+        }
+      ]
+    },
+    {
+      "title": "La baguette de 3h07",
+      "source": "story/archive/story-baguette-3h07.json",
+      "backgrounds": [
+        {
+          "name": "bakery_inside",
+          "look": "булочная ночью, печь и звёздное окно"
+        },
+        {
+          "name": "bakery_outside",
+          "look": "булочная снаружи, ночь"
+        },
+        {
+          "name": "bedroom_night",
+          "look": "ночная спальня, лунное окно"
+        },
+        {
+          "name": "hallway",
+          "look": "коридор с плиткой и дверями"
+        },
+        {
+          "name": "street_night",
+          "look": "ночная улица"
+        }
+      ]
+    },
+    {
+      "title": "Le père qui marque toute une vie",
+      "source": "story/archive/story-pere-classic.json",
+      "backgrounds": [
+        {
+          "name": "bedroom_wide",
+          "look": "спальня, общий план"
+        },
+        {
+          "name": "calendar",
+          "look": "календарь/часы"
+        },
+        {
+          "name": "drawing",
+          "look": "детский рисунок"
+        },
+        {
+          "name": "hallway",
+          "look": "коридор с плиткой и дверями"
+        },
+        {
+          "name": "living_room",
+          "look": "гостиная с обеденным столом"
+        }
+      ]
+    },
+    {
+      "title": "Le père qui marque toute une vie",
+      "source": "story/archive/story-pere-premium.json",
+      "backgrounds": [
+        {
+          "name": "bedroom_wide",
+          "look": "спальня, общий план"
+        },
+        {
+          "name": "calendar",
+          "look": "календарь/часы"
+        },
+        {
+          "name": "drawing",
+          "look": "детский рисунок"
+        },
+        {
+          "name": "hallway",
+          "look": "коридор с плиткой и дверями"
+        },
+        {
+          "name": "living_room",
+          "look": "гостиная с обеденным столом"
+        }
+      ]
+    },
+    {
+      "title": "Le voisin d'en face",
+      "source": "story/archive/story-voisin-d-en-face.json",
+      "backgrounds": [
+        {
+          "name": "bedroom_wide",
+          "look": "спальня, общий план"
+        },
+        {
+          "name": "building_night",
+          "look": "фасад дома ночью"
+        },
+        {
+          "name": "door_close",
+          "look": "крупный план двери"
+        },
+        {
+          "name": "phone_screen",
+          "look": "экран телефона"
+        },
+        {
+          "name": "stairwell",
+          "look": "лестничная клетка, зелёные стены"
+        }
+      ]
+    }
+  ]
+}
