@@ -69,7 +69,7 @@ const EcgLine: React.FC<{ y: number; amp: number; phase: number; color: string; 
 /** Хук: красная кардиолиния ускоряется рядом с «15» и уходит в чёрный. */
 export const EcgHookBack: React.FC<BgProps> = ({ time }) => {
   const phase = time * 1.1 + 0.55 * time * time;
-  const fade = 1 - smooth(4.0, 4.9, time);
+  const fade = 1 - smooth(5.0, 5.8, time);
   const pulse = 1 + 0.06 * Math.max(0, ecgVal(phase - 0.4)) ;
   return (
     <g>
@@ -320,7 +320,7 @@ export const StadeEuroBack: React.FC<BgProps> = ({ time }) => {
         {Array.from({ length: 6 }, (_, i) => <g key={i} transform={`translate(${i * 36 - 90} ${(i % 2) * 6}) scale(0.34)`}><path d="M -30 0 L -30 -150 Q 0 -190 30 -150 L 30 0 Z" fill="#c4202f" /><circle cy={-186} r={26} fill="#10101a" /></g>)}
         <g transform={`translate(0 ${-110 - lift * 60})`}><path d="M -16 0 L 16 0 L 22 -40 L -22 -40 Z M -10 -40 L 10 -40 L 8 -70 L -8 -70 Z" fill="#f4c542" stroke="#6a4a08" strokeWidth={3} /><circle cy={-80} r={18} fill="#f4c542" stroke="#6a4a08" strokeWidth={3} /></g>
       </g>
-      <Sil x={sx} y={1760} s={1.5} pose="walk" time={time} flip />
+      <Sil x={sx} y={1760} s={1.2} pose="walk" time={time} flip />
     </g>
   );
 };
@@ -382,7 +382,8 @@ export const BoucleCoeurBack: React.FC<BgProps> = ({ time }) => {
       <path d={`M 0 1250 L ${W} 1250`} stroke="#fff" strokeWidth={8} opacity={smooth(2.8, 3.8, time) * 0.8} />
       <ellipse cx={W / 2} cy={900} rx={560} ry={420} fill="#b01a2c" opacity={0.18} />
       <EcgLine y={960 + flat * 290} amp={330} phase={phase} color={flat > 0.9 ? "#fff" : "#ff2e44"} flat={flat} />
-      <circle cx={W / 2} cy={1250} r={150 * smooth(2.8, 3.8, time)} fill="none" stroke="#fff" strokeWidth={8} opacity={0.7} />
+      <circle cx={W / 2} cy={1250} r={(150 + 22 * Math.max(0, ecgVal(time * 1.2 + 0.2))) * smooth(2.8, 3.8, time)} fill="none" stroke="#fff" strokeWidth={8} opacity={0.7} />
+      {time > 3.0 && <g opacity={smooth(3.0, 3.6, time)}><ellipse cx={120 + ((time - 3.0) * 170) % 900} cy={1470} rx={46} ry={10} fill="#000" opacity={0.3} /><Ball x={120 + ((time - 3.0) * 170) % 900} y={1430} r={44} rot={time * 260} /></g>}
     </g>
   );
 };
