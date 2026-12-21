@@ -130,6 +130,32 @@
           "look": "лестничная клетка, зелёные стены"
         }
       ]
+    },
+    {
+      "title": "Mamie Odette ne comprend rien à la technologie",
+      "source": "story/story.json",
+      "backgrounds": [
+        {
+          "name": "salon_odette",
+          "look": ""
+        },
+        {
+          "name": "palier_deco",
+          "look": ""
+        },
+        {
+          "name": "hall_boites",
+          "look": ""
+        },
+        {
+          "name": "boulangerie_jour",
+          "look": ""
+        },
+        {
+          "name": "gamer_room",
+          "look": ""
+        }
+      ]
     }
   ]
 }

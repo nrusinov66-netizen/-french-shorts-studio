@@ -166,7 +166,8 @@ export type BackgroundName =
   | "bedroom_night" | "hallway" | "street_night" | "bakery_outside" | "bakery_inside"
   | "building_night" | "stairwell" | "door_close" | "phone_screen" | "bedroom_wide"
   | "elevator_cab" | "elevator_panel" | "plaque" | "phone_msg"
-  | "living_room" | "drawing" | "calendar" | "gamer_room" | "salon_odette" | "palier_deco" | "hall_boites" | "boulangerie_jour";
+  | "living_room" | "drawing" | "calendar" | "gamer_room" | "salon_odette" | "palier_deco" | "hall_boites" | "boulangerie_jour"
+  | "ecg_hook" | "funchal_ocean" | "quai_nuit" | "dortoir_vide" | "hopital_abstrait" | "vestiaire_vide" | "terrain_aube" | "tunnel_stade" | "stade_euro" | "tableau_900" | "entrainement_nuit" | "boucle_coeur";
 
 export type SfxName =
   | "whoosh" | "impact" | "riser" | "pop" | "sting" | "heartbeat" | "creak" | "ding" | "steps" | "siren"
