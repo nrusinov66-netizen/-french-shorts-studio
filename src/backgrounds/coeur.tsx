@@ -380,10 +380,11 @@ export const BoucleCoeurBack: React.FC<BgProps> = ({ time }) => {
       <rect width={W} height={H} fill="#060509" />
       <rect y={1250} width={W} height={670} fill="#2d6a38" opacity={smooth(2.4, 3.8, time)} />
       <path d={`M 0 1250 L ${W} 1250`} stroke="#fff" strokeWidth={8} opacity={smooth(2.8, 3.8, time) * 0.8} />
-      <ellipse cx={W / 2} cy={900} rx={560} ry={420} fill="#b01a2c" opacity={0.18} />
+      <ellipse cx={W / 2} cy={900} rx={700} ry={620} fill="#b01a2c" opacity={0.14 + 0.5 * Math.max(0, ecgVal(phase + 0.1)) * (1 - 0.35 * flat)} />
+      <rect x={((time * 420) % 1700) - 400} y={1250} width={300} height={670} fill="#fff" opacity={0.1 * smooth(2.6, 3.6, time)} transform={`skewX(-14)`} />
       <EcgLine y={960 + flat * 290} amp={330} phase={phase} color={flat > 0.9 ? "#fff" : "#ff2e44"} flat={flat} />
       <circle cx={W / 2} cy={1250} r={(150 + 22 * Math.max(0, ecgVal(time * 1.2 + 0.2))) * smooth(2.8, 3.8, time)} fill="none" stroke="#fff" strokeWidth={8} opacity={0.7} />
-      {time > 3.0 && <g opacity={smooth(3.0, 3.6, time)}><ellipse cx={120 + ((time - 3.0) * 170) % 900} cy={1470} rx={46} ry={10} fill="#000" opacity={0.3} /><Ball x={120 + ((time - 3.0) * 170) % 900} y={1430} r={44} rot={time * 260} /></g>}
+      {time > 3.0 && <g opacity={smooth(3.0, 3.6, time)}><ellipse cx={120 + ((time - 3.0) * 420) % 900} cy={1470} rx={46} ry={10} fill="#000" opacity={0.3} /><Ball x={120 + ((time - 3.0) * 420) % 900} y={1430} r={44} rot={time * 260} /></g>}
     </g>
   );
 };
